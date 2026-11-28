@@ -34,6 +34,7 @@ from src.models.perfil import Perfil
 from src.routers.auth import router as auth_router
 from src.routers.dashboard import router as dashboard_router
 from src.routers.vehiculos import router as vehiculos_router
+from src.routers.usuarios import router as usuarios_router
 
 
 logger = logging.getLogger("turalimpia.main")
@@ -268,6 +269,7 @@ async def security_headers(request: Request, call_next):
 app.include_router(auth_router)
 app.include_router(dashboard_router)
 app.include_router(vehiculos_router)
+app.include_router(usuarios_router)
 
 
 @app.get("/", tags=["Root"])

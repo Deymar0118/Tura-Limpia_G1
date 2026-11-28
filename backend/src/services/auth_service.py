@@ -22,7 +22,6 @@ from src.security import (
 
 from src.schemas import (
     CambioPasswordRequest,
-    AsignarRolRequest,
     LoginRequest,
     LogoutRequest,
     RefreshRequest,
