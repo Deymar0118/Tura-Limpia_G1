@@ -1,3 +1,4 @@
+    import { Pencil, Trash2 } from 'lucide-react'
     import './ConductorTable.css'
 
     function ConductorTable({
@@ -114,7 +115,7 @@
                         }
                         title="Editar conductor"
                         >
-                        ✎
+                        <Pencil size={16} aria-hidden="true" />
                         </button>
 
                         {/* ELIMINAR */}
@@ -126,7 +127,7 @@
                         }
                         title="Eliminar conductor"
                         >
-                        🗑
+                        <Trash2 size={16} aria-hidden="true" />
                         </button>
 
                     </div>

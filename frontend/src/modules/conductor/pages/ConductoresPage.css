@@ -1,502 +1,294 @@
-    /* =========================================
-    EDITAR CONDUCTOR - TURA LIMPIA
-    ========================================= */
-
-    .editar-conductor-page {
-    min-height: 100vh;
-    background: #f3f7fa;
-    padding: 32px 40px 50px;
-    box-sizing: border-box;
-    color: #123b63;
-    }
-
-    /* =========================================
-    ENCABEZADO
-    ========================================= */
-
-    .editar-conductor-header {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto 25px;
-
-    background: linear-gradient(
-        135deg,
-        #eaf4fa 0%,
-        #f8fbfd 100%
-    );
-
-    border: 1px solid #dce8ef;
-    border-radius: 18px;
-
-    padding: 28px 32px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    box-sizing: border-box;
-
-    position: relative;
-    overflow: hidden;
-    }
-
-    /* Línea zapote superior */
-
-    .editar-conductor-header::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: #e85d04;
-    }
-
-    /* Contenido */
-
-    .editar-conductor-header > div:first-child {
-    display: flex;
-    flex-direction: column;
-    }
-
-    .editar-conductor-tag {
-    color: #e85d04;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 7px;
-    }
-
-    .editar-conductor-header h1 {
-    margin: 0;
-    color: #123b63;
-    font-size: 32px;
-    font-weight: 800;
-    line-height: 1.2;
-    }
-
-    .editar-conductor-header p {
-    margin: 9px 0 0;
-    color: #63788b;
-    font-size: 15px;
-    }
-
-    /* Icono */
-
-    .editar-conductor-header-icon {
-    width: 82px;
-    height: 82px;
-
-    background: #ffffff;
-    border: 1px solid #dce8ef;
-    border-radius: 18px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    box-shadow: 0 5px 15px rgba(18, 59, 99, 0.08);
-    }
-
-    .editar-conductor-header-icon span {
-    color: #e85d04;
-    font-size: 34px;
-    }
-
-    /* =========================================
-    CONTENEDOR PRINCIPAL
-    ========================================= */
-
-    .editar-conductor-form-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-
-    background: #ffffff;
-
-    border: 1px solid #e1e9ef;
-    border-radius: 18px;
-
-    padding: 32px;
-
-    box-sizing: border-box;
-
-    box-shadow: 0 6px 20px rgba(18, 59, 99, 0.06);
-    }
-
-    /* =========================================
-    SECCIONES DEL FORMULARIO
-    ========================================= */
-
-    .form-section {
-    margin-bottom: 32px;
-    padding-bottom: 30px;
-
-    border-bottom: 1px solid #e8edf1;
-    }
-
-    .form-section:last-of-type {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-    }
-
-    /* =========================================
-    TITULO DE SECCIÓN
-    ========================================= */
-
-    .form-section-title {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    margin-bottom: 25px;
-    }
-
-    .form-section-title > span {
-    width: 44px;
-    height: 44px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #fff1e8;
-    color: #e85d04;
-
-    border-radius: 12px;
-
-    font-size: 19px;
-    }
-
-    .form-section-title h2 {
-    margin: 0;
-
-    color: #123b63;
-
-    font-size: 19px;
-    font-weight: 800;
-    }
-
-    .form-section-title p {
-    margin: 4px 0 0;
-
-    color: #718292;
-
-    font-size: 13px;
-    }
-
-    /* =========================================
-    GRID DE CAMPOS
-    ========================================= */
-
-    .form-grid {
-    display: grid;
-
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    column-gap: 28px;
-    row-gap: 21px;
-    }
-
-    /* =========================================
-    CAMPOS
-    ========================================= */
-
-    .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    }
-
-    .form-group label {
-    color: #123b63;
-
-    font-size: 14px;
-    font-weight: 700;
-    }
-
-    /* Inputs y selects */
-
-    .form-group input,
-    .form-group select {
-    width: 100%;
-    min-height: 46px;
-
-    box-sizing: border-box;
-
-    padding: 0 14px;
-
-    border: 1px solid #d5e0e8;
-    border-radius: 9px;
-
-    background: #ffffff;
-
-    color: #123b63;
-
-    font-size: 14px;
-
-    outline: none;
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        background 0.2s ease;
-    }
-
-    .form-group input::placeholder {
-    color: #9aa8b4;
-    }
-
-    /* Focus */
-
-    .form-group input:focus,
-    .form-group select:focus {
-    border-color: #e85d04;
-
-    box-shadow:
-        0 0 0 3px rgba(232, 93, 4, 0.10);
-
-    background: #ffffff;
-    }
-
-    /* Hover */
-
-    .form-group input:hover,
-    .form-group select:hover {
-    border-color: #b9cbd8;
-    }
-
-    /* =========================================
-    ESTADO
-    ========================================= */
-
-    .estado-container {
-    width: 100%;
-
-    min-height: 72px;
-
-    box-sizing: border-box;
-
-    padding: 16px 19px;
-
-    background: #f7f9fb;
-
-    border: 1px solid #e1e8ed;
-    border-radius: 12px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    }
-
-    .estado-container strong {
-    display: block;
-
-    color: #123b63;
-
-    font-size: 15px;
-    font-weight: 700;
-    }
-
-    .estado-container p {
-    margin: 5px 0 0;
-
-    color: #718292;
-
-    font-size: 13px;
-    }
-
-    /* =========================================
-    SWITCH
-    ========================================= */
-
-    .switch {
-    width: 50px;
-    height: 28px;
-
-    padding: 3px;
-
-    border: none;
-    border-radius: 30px;
-
-    cursor: pointer;
-
-    display: flex;
-    align-items: center;
-
-    transition: background 0.2s ease;
-    }
-
-    .switch span {
-    display: block;
-
-    width: 22px;
-    height: 22px;
-
-    background: #ffffff;
-
-    border-radius: 50%;
-
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-
-    transition: transform 0.2s ease;
-    }
-
-    /* Activo */
-
-    .switch-activo {
-    background: #e85d04;
-    }
-
-    .switch-activo span {
-    transform: translateX(22px);
-    }
-
-    /* Inactivo */
-
-    .switch-inactivo {
-    background: #aebbc5;
-    }
-
-    .switch-inactivo span {
-    transform: translateX(0);
-    }
-
-    /* =========================================
-    BOTONES
-    ========================================= */
-
-    .form-actions {
-    margin-top: 32px;
-    padding-top: 25px;
-
-    border-top: 1px solid #e8edf1;
-
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-
-    gap: 13px;
-    }
-
-    /* Cancelar */
-
-    .btn-cancelar {
-    min-height: 46px;
-
-    padding: 0 24px;
-
-    background: #ffffff;
-
-    color: #123b63;
-
-    border: 1px solid #ccd8e0;
-
-    border-radius: 9px;
-
-    font-size: 14px;
-    font-weight: 700;
-
-    cursor: pointer;
-
-    transition: all 0.2s ease;
-    }
-
-    .btn-cancelar:hover {
-    background: #f3f6f8;
-
-    border-color: #b9c8d2;
-    }
-
-    /* Guardar */
-
-    .btn-guardar {
-    min-height: 46px;
-
-    padding: 0 27px;
-
-    background: #e85d04;
-
-    color: #ffffff;
-
-    border: none;
-
-    border-radius: 9px;
-
-    font-size: 14px;
-    font-weight: 700;
-
-    cursor: pointer;
-
-    box-shadow: 0 5px 12px rgba(232, 93, 4, 0.20);
-
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
-    }
-
-    .btn-guardar:hover {
-    background: #d95100;
-
-    transform: translateY(-1px);
-
-    box-shadow: 0 7px 16px rgba(232, 93, 4, 0.25);
-    }
-
-    /* =========================================
-    RESPONSIVE
-    ========================================= */
-
-    @media (max-width: 900px) {
-    .editar-conductor-page {
-        padding: 25px;
-    }
-
-    .editar-conductor-header {
-        padding: 25px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .editar-conductor-form-container {
-        padding: 26px;
-    }
-    }
-
-    @media (max-width: 600px) {
-    .editar-conductor-page {
-        padding: 18px;
-    }
-
-    .editar-conductor-header {
-        padding: 22px;
-    }
-
-    .editar-conductor-header h1 {
-        font-size: 27px;
-    }
-
-    .editar-conductor-header-icon {
-        display: none;
-    }
-
-    .editar-conductor-form-container {
-        padding: 20px;
-    }
-
-    .form-actions {
-        flex-direction: column-reverse;
-    }
-
-    .btn-cancelar,
-    .btn-guardar {
+    /* =========================
+    PÁGINA
+    ========================= */
+
+    .conductores-page {
         width: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: #f8fafc;
+        color: #0f172a;
+        font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
     }
 
-    .estado-container {
-        gap: 15px;
+    .conductores-container {
+        max-width: none;
+        width: 100%;
+        margin: 0 auto;
+        padding: 24px 24px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
     }
+
+
+    /* =========================
+    ENCABEZADO
+    ========================= */
+
+    .conductores-header {
+        min-height: 180px;
+        background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+        border: 1px solid #bae6fd;
+        border-radius: 16px;
+        padding: 24px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(2, 132, 199, 0.08);
+    }
+
+    .header-content {
+        max-width: 680px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .conductores-tag {
+        background: #ffffff;
+        border: 1px solid #7dd3fc;
+        color: #0369a1;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .conductores-tag-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #0284c7;
+        box-shadow: 0 0 8px #0284c7;
+    }
+
+    .conductores-header h1 {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #0369a1;
+        margin: 0;
+        letter-spacing: -0.02em;
+    }
+
+    .conductores-header p {
+        font-size: 0.95rem;
+        color: #075985;
+        margin: 8px 0 0;
+        max-width: 680px;
+        line-height: 1.5;
+    }
+
+
+    /* =========================
+    IMAGEN DEL ENCABEZADO
+    ========================= */
+
+    .header-icon {
+        width: 230px;
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin-left: auto;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .header-icon img {
+        width: 220px;
+        max-width: 100%;
+        height: auto;
+        max-height: 130px;
+        object-fit: contain;
+        display: block;
+    }
+
+
+    /* =========================
+    BARRA DE ACCIONES
+    ========================= */
+
+    .conductores-toolbar {
+        display: flex;
+
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+
+    /* =========================
+    BOTÓN AGREGAR
+    ========================= */
+
+    .btn-agregar {
+        border: none;
+
+        background: #0284c7;
+        color: #ffffff;
+        border-radius: 10px;
+        padding: 9px 18px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+        white-space: nowrap;
+    }
+
+    .btn-agregar:hover {
+        background: #0369a1;
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-icon {
+        font-size: 18px;
+        line-height: 1;
+    }
+
+
+    /* =========================
+    BUSCADOR
+    ========================= */
+
+    .buscador {
+        position: relative;
+        width: 420px;
+        max-width: 100%;
+        min-width: 280px;
+        flex: 0 1 420px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        transition: all 0.2s ease;
+    }
+
+    .buscador:focus-within {
+        border-color: #0284c7;
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .buscador-icon {
+        color: #94a3b8;
+        flex-shrink: 0;
+    }
+
+    .buscador input {
+        width: 100%;
+        border: none;
+        outline: none;
+        font-size: 0.88rem;
+        color: #0f172a;
+        background: transparent;
+    }
+
+    .buscador input::placeholder {
+        color: #94a3b8;
+    }
+
+
+    /* =========================
+    RESPONSIVE
+    ========================= */
+
+    @media (max-width: 1000px) {
+        .conductores-header {
+            padding: 22px 24px;
+        }
+
+        .header-icon {
+            width: 190px;
+            height: 115px;
+        }
+
+        .header-icon img {
+            width: 180px;
+            max-height: 115px;
+        }
+    }
+
+    @media (max-width: 850px) {
+        .conductores-toolbar {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .buscador {
+            width: 100%;
+            min-width: 0;
+            flex: none;
+        }
+
+        .btn-agregar {
+            justify-content: center;
+            align-self: flex-end;
+        }
+    }
+
+    @media (max-width: 768px) {
+
+        .conductores-page {
+            padding: 0;
+        }
+
+        .conductores-container {
+            padding: 20px 16px 40px;
+            gap: 20px;
+        }
+
+        .conductores-header {
+            min-height: auto;
+            padding: 20px 16px;
+            border-radius: 14px;
+        }
+
+        .conductores-header h1 {
+            font-size: 1.35rem;
+        }
+
+        .conductores-header p {
+            font-size: 0.88rem;
+        }
+
+        .header-icon {
+            width: 100px;
+            height: 90px;
+            margin-left: 8px;
+        }
+
+        .header-icon img {
+            width: 100px;
+            max-height: 90px;
+        }
+
+        .header-content {
+            min-width: 0;
+        }
+
+        .conductores-tag {
+            margin-bottom: 10px;
+        }
+
+        .btn-agregar {
+            align-self: stretch;
+        }
     }

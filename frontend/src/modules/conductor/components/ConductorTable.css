@@ -7,13 +7,13 @@
 
     background: #ffffff;
 
-    border: 1px solid #e1e6ed;
+    border: 1px solid #e2e8f0;
 
-    border-radius: 20px;
+    border-radius: 12px;
 
-    overflow: hidden;
+    overflow-x: auto;
 
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
     }
 
 
@@ -26,7 +26,7 @@
 
     border-collapse: collapse;
 
-    font-size: 15px;
+    font-size: 0.88rem;
     }
 
 
@@ -35,21 +35,25 @@
     ========================================= */
 
     .conductores-table thead {
-    background: #f1f4f9;
+    background: #f8fafc;
     }
 
     .conductores-table th {
-    padding: 18px 16px;
+    padding: 14px 16px;
 
     text-align: left;
 
-    color: #111827;
+    color: #475569;
 
-    font-size: 15px;
+    font-size: 0.8rem;
 
     font-weight: 600;
 
+    letter-spacing: 0.03em;
+
     white-space: nowrap;
+
+    border-bottom: 1px solid #e2e8f0;
     }
 
 
@@ -58,15 +62,17 @@
     ========================================= */
 
     .conductores-table td {
-    padding: 15px 16px;
+    padding: 14px 16px;
 
-    border-top: 1px solid #edf0f4;
+    border-bottom: 1px solid #f1f5f9;
 
-    color: #27364a;
+    color: #334155;
 
-    font-size: 15px;
+    font-size: 0.88rem;
 
     white-space: nowrap;
+
+    vertical-align: middle;
     }
 
     .conductores-table tbody tr {
@@ -74,7 +80,7 @@
     }
 
     .conductores-table tbody tr:hover {
-    background: #fafcff;
+    background: #f8fafc;
     }
 
 
@@ -199,25 +205,23 @@
 
     align-items: center;
 
-    gap: 10px;
+    gap: 6px;
     }
 
 
     /* BOTÓN EDITAR */
 
     .btn-editar {
-    width: 46px;
-    height: 42px;
+    width: 34px;
+    height: 34px;
 
-    border: none;
+    border: 1px solid #bae6fd;
 
-    border-radius: 12px;
+    border-radius: 8px;
 
-    background: #e6f0ff;
+    background: #e0f2fe;
 
-    color: #1769d5;
-
-    font-size: 21px;
+    color: #0369a1;
 
     cursor: pointer;
 
@@ -230,27 +234,25 @@
     }
 
     .btn-editar:hover {
-    background: #d5e5ff;
+    background: #bae6fd;
 
-    transform: translateY(-1px);
+    color: #0284c7;
     }
 
 
     /* BOTÓN ELIMINAR */
 
     .btn-eliminar {
-    width: 46px;
-    height: 42px;
+    width: 34px;
+    height: 34px;
 
-    border: none;
+    border: 1px solid #fecaca;
 
-    border-radius: 12px;
+    border-radius: 8px;
 
-    background: #fde5e5;
+    background: #fef2f2;
 
     color: #dc2626;
-
-    font-size: 19px;
 
     cursor: pointer;
 
@@ -263,9 +265,7 @@
     }
 
     .btn-eliminar:hover {
-    background: #fbd1d1;
-
-    transform: translateY(-1px);
+    background: #fee2e2;
     }
 
 

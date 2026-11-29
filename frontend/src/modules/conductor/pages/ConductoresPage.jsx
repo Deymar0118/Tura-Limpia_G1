@@ -1,7 +1,8 @@
     import { useState } from 'react'
     import { useNavigate } from 'react-router-dom'
+    import { Search } from 'lucide-react'
     import ConductorTable from '../components/ConductorTable'
-    import licenciaConductores from '../../../shared/assets/licencia_conductorespages.png'
+    import licenciaConductores from '../../../shared/assets/licencia_conductorespages1.png'
     import './ConductoresPage.css'
     import ConfirmarEliminacion from '../components/ConfirmarEliminacion'
 
@@ -88,7 +89,7 @@
 
     return (
         <main className="conductores-page">
-
+        <div className="conductores-container">
         {/* =========================
             ENCABEZADO
         ========================= */}
@@ -97,7 +98,8 @@
             <div className="header-content">
 
             <span className="conductores-tag">
-                👥 Gestión de Conductores
+                <span className="conductores-tag-dot" aria-hidden="true" />
+                Gestión de Conductores
             </span>
 
             <h1>Gestión de Conductores</h1>
@@ -122,23 +124,10 @@
         {/* =========================
             CONTROLES
         ========================= */}
-        <section className="conductores-controls">
-
-            <button
-            type="button"
-            className="btn-agregar"
-            onClick={handleAgregarConductor}
-            >
-            <span className="btn-icon">＋</span>
-            Agregar conductor
-            </button>
-
-
+        <section className="conductores-toolbar">
             <div className="buscador">
 
-            <span className="buscador-icon">
-                🔍
-            </span>
+            <Search className="buscador-icon" size={18} aria-hidden="true" />
 
             <input
                 type="text"
@@ -148,6 +137,15 @@
             />
 
             </div>
+
+            <button
+            type="button"
+            className="btn-agregar"
+            onClick={handleAgregarConductor}
+            >
+            <span className="btn-icon" aria-hidden="true">+</span>
+            Agregar conductor
+            </button>
 
         </section>
 
@@ -161,6 +159,7 @@
             onEliminar={handleEliminar}
             onCambiarEstado={handleCambiarEstado}
         />
+        </div>
         <ConfirmarEliminacion
         conductor={conductorAEliminar}
         onCancelar={() => setConductorAEliminar(null)}
