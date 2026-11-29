@@ -9,12 +9,17 @@ function AdminDashboardPage() {
 
   const [metricas, setMetricas] = useState(null)
   const [cargandoMetricas, setCargandoMetricas] = useState(true)
+  const [errorMetricas, setErrorMetricas] = useState(false)
+  const [recarga, setRecarga] = useState(0)
 
   const nombreUsuario =
     sesion?.nombre || sesion?.nombre_usuario || 'Administrador'
 
   useEffect(() => {
     let activo = true
+
+    setCargandoMetricas(true)
+    setErrorMetricas(false)
 
     cargarMetricasAdmin()
       .then((datos) => {
@@ -24,6 +29,7 @@ function AdminDashboardPage() {
       .catch(() => {
         if (!activo) return
         setMetricas(null)
+        setErrorMetricas(true)
       })
       .finally(() => {
         if (!activo) return
@@ -33,7 +39,22 @@ function AdminDashboardPage() {
     return () => {
       activo = false
     }
-  }, [])
+  }, [recarga])
+
+  // '...' mientras carga, '—' si falló o no llegó el dato, y el valor real si llegó.
+  const valor = (dato) => {
+    if (cargandoMetricas) return '...'
+    if (errorMetricas || dato === undefined || dato === null) return '—'
+    return dato
+  }
+
+  const tarjetasFlota = [
+    { etiqueta: 'Vehículos Totales', dato: metricas?.vehiculosTotal, tag: 'Registrados', color: 'amber', claseValor: '' },
+    { etiqueta: 'Vehículos Disponibles', dato: metricas?.vehiculosDisponibles, tag: 'Operativos', color: 'green', claseValor: 'admin-stat-value--green' },
+    { etiqueta: 'Vehículos en Mantenimiento', dato: metricas?.vehiculosMantenimiento, tag: 'Fuera de servicio', color: 'red', claseValor: 'admin-stat-value--red' },
+    { etiqueta: 'Conductores Totales', dato: metricas?.conductoresTotal, tag: 'Registrados', color: 'blue', claseValor: '' },
+    { etiqueta: 'Conductores Activos', dato: metricas?.conductoresActivos, tag: 'Habilitados', color: 'green', claseValor: 'admin-stat-value--green' },
+  ]
 
   return (
     <div className="admin-dash-page">
@@ -60,8 +81,23 @@ function AdminDashboardPage() {
           <div className="admin-section-header">
             <h2 className="admin-section-title">Resumen Operativo</h2>
             <p className="admin-section-subtitle">
-              Estado general de usuarios, personal y cobertura en Buenaventura
+              Estado general de usuarios, vehículos y conductores en Buenaventura
             </p>
+            <div className="admin-stats-actions">
+              {errorMetricas && (
+                <span className="admin-stats-error">
+                  No se pudieron cargar los indicadores.
+                </span>
+              )}
+              <button
+                type="button"
+                className="admin-stats-refresh"
+                onClick={() => setRecarga((n) => n + 1)}
+                disabled={cargandoMetricas}
+              >
+                {cargandoMetricas ? 'Actualizando...' : 'Actualizar'}
+              </button>
+            </div>
           </div>
 
           <div className="admin-stats-grid">
@@ -79,7 +115,7 @@ function AdminDashboardPage() {
               </div>
               <div className="admin-stat-body">
                 <span className="admin-stat-value">
-                  {cargandoMetricas ? '...' : metricas?.usuariosTotal ?? 0}
+                  {valor(metricas?.usuariosTotal)}
                 </span>
                 <span className="admin-stat-tag admin-stat-tag--neutral">Registrados</span>
               </div>
@@ -97,7 +133,7 @@ function AdminDashboardPage() {
               </div>
               <div className="admin-stat-body">
                 <span className="admin-stat-value admin-stat-value--green">
-                  {cargandoMetricas ? '...' : metricas?.usuariosActivos ?? 0}
+                  {valor(metricas?.usuariosActivos)}
                 </span>
                 <span className="admin-stat-tag admin-stat-tag--green">Habilitados</span>
               </div>
@@ -115,50 +151,35 @@ function AdminDashboardPage() {
               </div>
               <div className="admin-stat-body">
                 <span className="admin-stat-value admin-stat-value--red">
-                  {cargandoMetricas ? '...' : metricas?.usuariosInactivos ?? 0}
+                  {valor(metricas?.usuariosInactivos)}
                 </span>
                 <span className="admin-stat-tag admin-stat-tag--red">Sin acceso</span>
               </div>
             </div>
 
-            <div className="admin-stat-card">
-              <div className="admin-stat-header">
-                <span className="admin-stat-label">Flota en Servicio</span>
-                <span className="admin-stat-icon-wrap admin-stat-icon-wrap--amber">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="1" y="3" width="15" height="13" />
-                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-                    <circle cx="5.5" cy="18.5" r="2.5" />
-                    <circle cx="18.5" cy="18.5" r="2.5" />
-                  </svg>
-                </span>
+            {tarjetasFlota.map((item) => (
+              <div className="admin-stat-card" key={item.etiqueta}>
+                <div className="admin-stat-header">
+                  <span className="admin-stat-label">{item.etiqueta}</span>
+                  <span className={`admin-stat-icon-wrap admin-stat-icon-wrap--${item.color}`}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="1" y="3" width="15" height="13" />
+                      <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                      <circle cx="5.5" cy="18.5" r="2.5" />
+                      <circle cx="18.5" cy="18.5" r="2.5" />
+                    </svg>
+                  </span>
+                </div>
+                <div className="admin-stat-body">
+                  <span className={`admin-stat-value ${item.claseValor}`}>
+                    {valor(item.dato)}
+                  </span>
+                  <span className={`admin-stat-tag admin-stat-tag--${item.color}`}>
+                    {item.tag}
+                  </span>
+                </div>
               </div>
-              <div className="admin-stat-body">
-                <span className="admin-stat-value">
-                  {cargandoMetricas ? '...' : metricas?.flotaOperativa ?? '0 / 0'}
-                </span>
-                <span className="admin-stat-tag admin-stat-tag--amber">Compactadores</span>
-              </div>
-            </div>
-
-            <div className="admin-stat-card">
-              <div className="admin-stat-header">
-                <span className="admin-stat-label">Rutas del Día</span>
-                <span className="admin-stat-icon-wrap admin-stat-icon-wrap--blue">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
-                    <line x1="8" y1="2" x2="8" y2="18" />
-                    <line x1="16" y1="6" x2="16" y2="22" />
-                  </svg>
-                </span>
-              </div>
-              <div className="admin-stat-body">
-                <span className="admin-stat-value">
-                  {cargandoMetricas ? '...' : metricas?.rutasHoy ?? 0}
-                </span>
-                <span className="admin-stat-tag admin-stat-tag--blue">Programadas</span>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 

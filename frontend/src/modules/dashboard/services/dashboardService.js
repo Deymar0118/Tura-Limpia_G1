@@ -84,8 +84,11 @@ export async function cargarMetricasAdmin() {
     usuariosActivos: resumen.activos,
     usuariosInactivos: resumen.inactivos,
 
-    // Pendientes de implementar en sus respectivos módulos.
-    flotaOperativa: '—',
-    rutasHoy: '—',
+    vehiculosTotal: resumen.vehiculos?.total,
+    vehiculosDisponibles: resumen.vehiculos?.disponibles,
+    vehiculosMantenimiento: resumen.vehiculos?.en_mantenimiento,
+
+    conductoresTotal: resumen.conductores?.total,
+    conductoresActivos: resumen.conductores?.activos,
   }
 }
