@@ -338,4 +338,36 @@
     width: 100%;
     justify-content: center;
   }
+  .admin-stats-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .admin-stats-error {
+    color: #b91c1c;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .admin-stats-refresh {
+    padding: 8px 16px;
+    border: 1px solid var(--color-btn-bg);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--color-tl-green-dark);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .admin-stats-refresh:hover:not(:disabled) {
+    background: var(--color-btn-bg);
+    color: #ffffff;
+  }
+
+  .admin-stats-refresh:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
 }
