@@ -69,6 +69,33 @@ function AdminSidebar({ colapsado, onToggle }) {
         </svg>
       ),
     },
+
+    {
+      to: '/admin/conductores',
+      etiqueta: 'Gestión de Conductores',
+      enConstruccion: false,
+      icono: (
+  <svg
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="8" cy="7" r="3" />
+    <path d="M3 19a5 5 0 0 1 10 0" />
+
+    <circle cx="17" cy="16" r="4" />
+    <circle cx="17" cy="16" r="1" />
+    <path d="M13.5 14.5L17 16l3.5-1.5" />
+    <path d="M17 17v3" />
+  </svg>
+),
+    },
+
     {
       to: '/construccion/personal',
       etiqueta: 'Personal y Cuadrillas',

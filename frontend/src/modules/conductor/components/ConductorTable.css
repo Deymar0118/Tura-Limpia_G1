@@ -1,0 +1,315 @@
+    /* =========================================
+    CONTENEDOR DE LA TABLA
+    ========================================= */
+
+    .conductores-table-container {
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #e1e6ed;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+    }
+
+
+    /* =========================================
+    TABLA
+    ========================================= */
+
+    .conductores-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 15px;
+    }
+
+
+    /* =========================================
+    ENCABEZADOS
+    ========================================= */
+
+    .conductores-table thead {
+    background: #f1f4f9;
+    }
+
+    .conductores-table th {
+    padding: 18px 16px;
+
+    text-align: left;
+
+    color: #111827;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+    }
+
+
+    /* =========================================
+    CELDAS
+    ========================================= */
+
+    .conductores-table td {
+    padding: 15px 16px;
+
+    border-top: 1px solid #edf0f4;
+
+    color: #27364a;
+
+    font-size: 15px;
+
+    white-space: nowrap;
+    }
+
+    .conductores-table tbody tr {
+    transition: background 0.2s ease;
+    }
+
+    .conductores-table tbody tr:hover {
+    background: #fafcff;
+    }
+
+
+    /* =========================================
+    INFORMACIÓN DEL CONDUCTOR
+    ========================================= */
+
+    .conductor-info {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 190px;
+    }
+
+
+    /* CÍRCULO CON INICIALES */
+
+    .conductor-avatar {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    background: #e4efff;
+
+    color: #1769d5;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    flex-shrink: 0;
+    }
+
+    .conductor-info span {
+    color: #111827;
+
+    font-size: 16px;
+
+    font-weight: 700;
+    }
+
+
+    /* =========================================
+    SWITCH DE ESTADO
+    ========================================= */
+
+    .switch {
+    position: relative;
+
+    width: 58px;
+    height: 32px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    padding: 0;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+    }
+
+
+    /* CÍRCULO DEL SWITCH */
+
+    .switch span {
+    position: absolute;
+
+    top: 4px;
+
+    width: 24px;
+    height: 24px;
+
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+    transition: left 0.2s ease;
+    }
+
+
+    /* ACTIVO */
+
+    .switch-activo {
+    background: #16a34a;
+    }
+
+    .switch-activo span {
+    left: 30px;
+    }
+
+
+    /* INACTIVO */
+
+    .switch-inactivo {
+    background: #9ca3af;
+    }
+
+    .switch-inactivo span {
+    left: 4px;
+    }
+
+
+    /* =========================================
+    ACCIONES
+    ========================================= */
+
+    .acciones {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+    }
+
+
+    /* BOTÓN EDITAR */
+
+    .btn-editar {
+    width: 46px;
+    height: 42px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #e6f0ff;
+
+    color: #1769d5;
+
+    font-size: 21px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.2s ease;
+    }
+
+    .btn-editar:hover {
+    background: #d5e5ff;
+
+    transform: translateY(-1px);
+    }
+
+
+    /* BOTÓN ELIMINAR */
+
+    .btn-eliminar {
+    width: 46px;
+    height: 42px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #fde5e5;
+
+    color: #dc2626;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.2s ease;
+    }
+
+    .btn-eliminar:hover {
+    background: #fbd1d1;
+
+    transform: translateY(-1px);
+    }
+
+
+    /* =========================================
+    TABLA VACÍA
+    ========================================= */
+
+    .tabla-vacia {
+    height: 180px;
+
+    text-align: center !important;
+
+    color: #718096 !important;
+
+    font-size: 16px !important;
+    }
+
+
+    /* =========================================
+    PIE DE TABLA
+    ========================================= */
+
+    .tabla-footer {
+    padding: 20px;
+
+    border-top: 1px solid #edf0f4;
+
+    color: #53627a;
+
+    font-size: 14px;
+    }
+
+
+    /* =========================================
+    RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 1000px) {
+
+    .conductores-table-container {
+        overflow-x: auto;
+    }
+
+    .conductores-table {
+        min-width: 950px;
+    }
+    }
