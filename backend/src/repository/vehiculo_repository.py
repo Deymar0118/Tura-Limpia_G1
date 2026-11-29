@@ -94,3 +94,27 @@ class VehiculoRepository:
             "activos": row.activos,
             "inactivos": row.inactivos,
         }
+
+    async def get_resumen_dashboard(self) -> dict[str, int]:
+        activo = Vehiculo.is_active.is_(True)
+
+        stmt = select(
+            func.count(Vehiculo.id_vehiculo)
+            .filter(activo)
+            .label("total"),
+            func.count(Vehiculo.id_vehiculo)
+            .filter(activo, Vehiculo.estado_operativo == "operativo")
+            .label("disponibles"),
+            func.count(Vehiculo.id_vehiculo)
+            .filter(activo, Vehiculo.estado_operativo == "en_mantenimiento")
+            .label("en_mantenimiento"),
+        )
+
+        result = await self.db.execute(stmt)
+        row = result.one()
+
+        return {
+            "total": row.total,
+            "disponibles": row.disponibles,
+            "en_mantenimiento": row.en_mantenimiento,
+        }
