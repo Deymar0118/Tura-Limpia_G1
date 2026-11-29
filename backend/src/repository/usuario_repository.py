@@ -70,6 +70,31 @@ class UsuarioRepository:
             "inactivos": row.inactivos,
         }
 
+    async def get_conductores_count(self) -> dict[str, int]:
+        stmt = (
+            select(
+                func.count(Usuario.id).label("total"),
+                func.count(Usuario.id)
+                .filter(
+                    Usuario.is_active.is_(True),
+                    Perfil.is_active.is_(True),
+                )
+                .label("activos"),
+            )
+            .select_from(Usuario)
+            .join(Perfil, Perfil.usuario_id == Usuario.id)
+            .join(Rol, Rol.id == Perfil.rol_id)
+            .where(Rol.nombre == "trabajador")
+        )
+
+        result = await self.db.execute(stmt)
+        row = result.one()
+
+        return {
+            "total": row.total,
+            "activos": row.activos,
+        }
+
     async def update_usuario(self, usuario: Usuario) -> Usuario:
         await self.db.commit()
         await self.db.refresh(usuario)
