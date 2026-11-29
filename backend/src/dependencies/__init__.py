@@ -3,4 +3,5 @@ from .depends import (
     get_auth_service,
     get_dashboard_service,
     get_vehiculo_service,
+    get_conductor_service,
 )

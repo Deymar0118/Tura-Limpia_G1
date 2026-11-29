@@ -9,12 +9,14 @@ from src.repository import (
     PerfilRepository,
     CodigoVerificacionRepository,
     VehiculoRepository,
+    ConductorRepository,
 )
 from src.services import (
     UsuarioService,
     AuthService,
     DashboardService,
     VehiculoService,
+    ConductorService,
 )
 
 
@@ -29,7 +31,6 @@ def get_usuario_service(
         perfil_repository=perfil_repo,
         rol_repository=rol_repo,
     )
-
 
 def get_auth_service(db: AsyncSession = Depends(get_db)) -> AuthService:
     usuario_repo = UsuarioRepository(db)
@@ -46,7 +47,6 @@ def get_auth_service(db: AsyncSession = Depends(get_db)) -> AuthService:
         codigo_verificacion_repository=codigo_Verificacion_repo
     )
 
-
 def get_dashboard_service(
     db: AsyncSession = Depends(get_db),
 ) -> DashboardService:
@@ -55,7 +55,6 @@ def get_dashboard_service(
     return DashboardService(
         usuario_repository=usuario_repo
     )
-
 
 def get_vehiculo_service(
     db: AsyncSession = Depends(get_db),
@@ -66,3 +65,10 @@ def get_vehiculo_service(
         vehiculo_repository=vehiculo_repo
     )
 
+def get_conductor_service(db: AsyncSession = Depends(get_db)) -> ConductorService:
+    conductor_repository = ConductorRepository(db)
+    usuario_repository = UsuarioRepository(db)
+    return ConductorService(
+        conductor_repository=conductor_repository,
+        usuario_repository=usuario_repository,
+    )

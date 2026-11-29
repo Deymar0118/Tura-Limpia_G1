@@ -43,7 +43,7 @@ from src.repository import (
 import secrets
 import logging
 
-logger = logging.getLogger("mediflow.auth_service")
+logger = logging.getLogger("turalimpia.auth_service")
 
 
 class AuthService:

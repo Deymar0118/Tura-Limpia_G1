@@ -19,7 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.middleware.audit import AuditMiddleware
 from src.schemas.auth import RolEnum
 from src.core.config import get_settings
-from src.core.database import AsyncSessionLocal, get_db
+from src.core.database import crear_tablas, AsyncSessionLocal, get_db
 
 from src.security import (
     limiter,
@@ -35,6 +35,7 @@ from src.routers.auth import router as auth_router
 from src.routers.dashboard import router as dashboard_router
 from src.routers.vehiculos import router as vehiculos_router
 from src.routers.usuarios import router as usuarios_router
+from src.routers.conductor import router as conductor_router
 
 
 logger = logging.getLogger("turalimpia.main")
@@ -138,19 +139,20 @@ async def lifespan(app: FastAPI):
 
     try:
         if settings.es_produccion:
-            log.info(
-                "Validando credenciales de entorno de producción..."
-            )
+
+            log.info("Validando credenciales de entorno de producción...")
             settings.validar_produccion()
 
-        log.info(
-            "Verificando conexión con la base de datos..."
-        )
+            log.info("Verificando conexión con la base de datos..." )
 
-        async with AsyncSessionLocal() as session:
-            await session.execute(text("SELECT 1"))
+            async with AsyncSessionLocal() as session:
+                await session.execute(text("SELECT 1"))
 
-        log.info("Conexión con la base de datos establecida.")
+            log.info("Conexión con la base de datos establecida.")
+
+        else:
+            log.info("Creando tablas...")
+            await crear_tablas()
 
         eliminados = await purgar_tokens_expirados()
 
@@ -270,6 +272,7 @@ app.include_router(auth_router)
 app.include_router(dashboard_router)
 app.include_router(vehiculos_router)
 app.include_router(usuarios_router)
+app.include_router(conductor_router)
 
 
 @app.get("/", tags=["Root"])

@@ -11,11 +11,15 @@ from .auth import (
     VerificarCodigoRequest,
     TokenEmail,
 )
-
 from .usuario import (
     UsuarioPaginadoResponse,
     UsuarioResponse,
     GestionPerfilRequest,
 )
-
 from .dashboard import DashboardResumenResponse
+from .conductor import (
+    ConductorRequest,
+    ConductorResponse,
+    ConductorEstadoUpdate,
+    ConductorPaginadoResponse,
+)
