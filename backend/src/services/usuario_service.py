@@ -17,6 +17,7 @@ from src.schemas import(
     RolEnum,
     GestionPerfilRequest,
     TokenPayload,
+    UsuarioEstadoUpdate,
 )
 
 class UsuarioService:
@@ -217,6 +218,88 @@ class UsuarioService:
                 detail="Error interno al desactivar el perfil del usuario",
             ) from exc
 
+    async def cambiar_estado_usuario(
+            self,
+            usuario_id: str,
+            data: UsuarioEstadoUpdate,
+            token_payload: TokenPayload,
+        ) -> UsuarioResponse:
+            if usuario_id == token_payload.sub:
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="No puedes cambiar el estado de tu propio usuario",
+                )
+
+            try:
+                usuario = await self.usuario_repository.find_usuario_by_id(usuario_id)
+                if usuario is None:
+                    raise HTTPException(
+                        status_code=status.HTTP_404_NOT_FOUND,
+                        detail="Usuario no encontrado",
+                    )
+
+                usuario.is_active = data.is_active
+                actualizado = await self.usuario_repository.update_usuario(usuario)
+
+                roles_activos = await self.rol_repository.get_active_roles_by_user(
+                    actualizado.id
+                )
+                lista_roles = [RolEnum(r.nombre) for r in roles_activos]
+
+                return self._to_usuario_response(actualizado, lista_roles)
+            except HTTPException:
+                raise
+            except ValueError as exc:
+                raise HTTPException(
+                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    detail="Rol no válido configurado para el usuario",
+                ) from exc
+            except SQLAlchemyError as exc:
+                raise HTTPException(
+                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    detail="Error interno al actualizar el estado del usuario",
+                ) from exc
+
+    async def listar_usuarios_por_rol_paginados(
+            self,
+            rol: RolEnum,
+            offset: int,
+            limit: int,
+        ) -> UsuarioPaginadoResponse:
+            try:
+                usuarios, total = await self.usuario_repository.get_usuarios_by_rol_paginated(
+                    rol_nombre=rol.value,
+                    offset=offset,
+                    limit=limit,
+                )
+                total_seguro = total or 0
+
+                items: list[UsuarioResponse] = []
+                for usuario in usuarios:
+                    roles_activos = await self.rol_repository.get_active_roles_by_user(
+                        usuario.id
+                    )
+                    lista_roles = [RolEnum(r.nombre) for r in roles_activos]
+                    items.append(self._to_usuario_response(usuario, lista_roles))
+
+                has_next = (offset + len(items)) < total_seguro
+
+                return UsuarioPaginadoResponse(
+                    items=items,
+                    total=total_seguro,
+                    has_next=has_next,
+                )
+            except ValueError as exc:
+                raise HTTPException(
+                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    detail="Rol no válido configurado para el usuario",
+                ) from exc
+            except SQLAlchemyError as exc:
+                raise HTTPException(
+                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    detail="Error interno al consultar los usuarios por rol",
+                ) from exc
+
     def _to_usuario_response(
         self,
         usuario: Usuario,
@@ -228,7 +311,7 @@ class UsuarioService:
             nombre=usuario.nombre,
             email=usuario.email,
             roles=lista_roles,
-            activo=usuario.is_active,
+            is_active=usuario.is_active,
             created_at=usuario.created_at,
             last_login=usuario.last_login,
         )

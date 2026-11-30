@@ -8,7 +8,7 @@ class UsuarioResponse(BaseModel):
     nombre: str
     email: str
     roles: list[RolEnum]
-    is_active: bool = True
+    is_active: bool
     created_at: datetime | None = None
     last_login: datetime | None = None
 
@@ -21,3 +21,6 @@ class UsuarioPaginadoResponse(BaseModel):
 class GestionPerfilRequest(BaseModel):
     usuario_id: str = Field(..., min_length=1, description="ID del usuario objetivo")
     rol: RolEnum = Field(..., description="Rol o perfil a gestionar en el usuario")
+
+class UsuarioEstadoUpdate(BaseModel):
+    is_active: bool = Field(..., description="Estado activo o inactivo del usuario")
