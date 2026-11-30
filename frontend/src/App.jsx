@@ -5,6 +5,9 @@ import AdminLayout from './modules/dashboard/layouts/AdminLayout'
 import { VerificarCodigoPage } from './modules/auth/pages/VerificarCodigoPage'
 import DashboardPage from './modules/dashboard/pages/DashboardPage'
 import VehiculosPage from './modules/vehiculos/pages/VehiculosPage'
+import ConductoresPage from "./modules/conductor/pages/ConductoresPage.jsx";
+import RegistrarConductor from './modules/conductor/pages/RegistrarConductor.jsx'
+import EditarConductor from './modules/conductor/pages/EditarConductor.jsx'
 
 function App() {
   return (
@@ -24,6 +27,9 @@ function App() {
           <Route path="/admin/vehiculos" element={<VehiculosPage />} />
           <Route path="/construccion/flota" element={<Navigate to="/admin/vehiculos" replace />} />
           <Route path="/construccion/:modulo" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/admin/conductores" element={<ConductoresPage />} />
+          <Route path="/admin/conductores/registrar" element={<RegistrarConductor />} />
+          <Route path="/admin/conductores/editar/:id" element={<EditarConductor />} />
         </Route>
 
         {/* Redirección por defecto */}

@@ -15,21 +15,6 @@ if TYPE_CHECKING:
 
 class Rol(Base):
     __tablename__ = "roles"
-
-    id: Mapped[str] = mapped_column(
-        String(36),
-        primary_key=True,
-        default=lambda: str(uuid.uuid4()),
-        nullable=False,
-    )
-
-    nombre: Mapped[str] = mapped_column(
-        String(50),
-        unique=True,
-        nullable=False,
-    )
-
-    perfiles: Mapped[list["Perfil"]] = relationship(
-        "Perfil",
-        back_populates="roles",
-    )
+    id: Mapped[str] = mapped_column(String(36),primary_key=True,default=lambda: str(uuid.uuid4()),nullable=False,)
+    nombre: Mapped[str] = mapped_column(String(50),unique=True,nullable=False,)
+    perfiles: Mapped[list["Perfil"]] = relationship("Perfil", back_populates="roles",)

@@ -1,9 +1,6 @@
 
 from fastapi import APIRouter, Depends, Query, status
-from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.core.database import get_db
-from src.repository import VehiculoRepository
 from src.schemas import RolEnum
 from src.schemas.vehiculo import (
     VehiculoCreate,
@@ -13,17 +10,7 @@ from src.schemas.vehiculo import (
 )
 from src.security import requiere_rol
 from src.services.vehiculo_service import VehiculoService
-
-
-def get_vehiculo_service(
-    db: AsyncSession = Depends(get_db),
-) -> VehiculoService:
-    vehiculo_repo = VehiculoRepository(db)
-
-    return VehiculoService(
-        vehiculo_repository=vehiculo_repo
-    )
-
+from src.dependencies import get_vehiculo_service
 
 router = APIRouter(
     prefix="/vehiculos",

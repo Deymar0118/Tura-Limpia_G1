@@ -1,20 +1,10 @@
-from fastapi import APIRouter, Query, Request, status, Depends
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import APIRouter, Request, status, Depends
 
 from src.services.auth_service import AuthService
+from src.dependencies import get_auth_service
 
-from src.repository import (
-    UsuarioRepository,
-    RolRepository,
-    TokenRevocadoRepository,
-    PerfilRepository,
-    CodigoVerificacionRepository
-)
-
-from src.core.database import get_db
 from src.security import (
     obtener_usuario_actual,
-    requiere_rol,
     limiter,
     obtener_email_token_actual,
 )
@@ -24,7 +14,6 @@ from src.schemas import (
     RefreshRequest,
     LogoutRequest,
     CambioPasswordRequest,
-    AsignarRolRequest,
     TokenResponse,
     TokenPayload,
     UsuarioResponse,
@@ -33,20 +22,6 @@ from src.schemas import (
     TokenEmail,
 )
 
-def get_auth_service(db: AsyncSession = Depends(get_db)) -> AuthService:
-    usuario_repo = UsuarioRepository(db)
-    rol_repo = RolRepository(db)
-    perfil_repo = PerfilRepository(db)
-    token_revocado_repo = TokenRevocadoRepository(db)
-    codigo_Verificacion_repo = CodigoVerificacionRepository(db)
-
-    return AuthService(
-        usuario_repository=usuario_repo,
-        rol_repository=rol_repo,
-        perfil_repository=perfil_repo,
-        token_revocado_repository=token_revocado_repo,
-        codigo_verificacion_repository=codigo_Verificacion_repo
-    )
 
 router = APIRouter(prefix="/auth", tags=["Autenticacion"])
 
@@ -107,6 +82,20 @@ async def verificar_codigo(
         codigo=datos.codigo,
     )
 
+@router.post(
+    "/refresh",
+    response_model=TokenResponse,
+    summary="Renovar tokens",
+    description="Genera un nuevo par de tokens a partir de un refresh token valido.",
+    responses={
+        200: {"description": "Tokens renovados"},
+        401: {"description": "Refresh token invalido, expirado o revocado"},
+        429: {"description": "Limite de solicitudes excedido (10/min)"},
+    },
+)
+@limiter.limit("10/minute")
+async def refresh_token(request: Request, datos: RefreshRequest, auth_service: AuthService = Depends(get_auth_service)):
+    return await auth_service.refresh_token(datos)
 
 @router.post(
     "/logout",
@@ -118,6 +107,7 @@ async def verificar_codigo(
         401: {"description": "Token invalido"},
     },
 )
+
 async def logout(datos: LogoutRequest, auth_service: AuthService = Depends(get_auth_service)):
     return await auth_service.logout(datos)
 

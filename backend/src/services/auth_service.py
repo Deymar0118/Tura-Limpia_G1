@@ -22,7 +22,6 @@ from src.security import (
 
 from src.schemas import (
     CambioPasswordRequest,
-    AsignarRolRequest,
     LoginRequest,
     LogoutRequest,
     RefreshRequest,
@@ -44,7 +43,7 @@ from src.repository import (
 import secrets
 import logging
 
-logger = logging.getLogger("mediflow.auth_service")
+logger = logging.getLogger("turalimpia.auth_service")
 
 
 class AuthService:
