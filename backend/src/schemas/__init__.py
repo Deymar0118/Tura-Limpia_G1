@@ -16,6 +16,7 @@ from .usuario import (
     UsuarioPaginadoResponse,
     UsuarioResponse,
     GestionPerfilRequest,
+    UsuarioEstadoUpdate,
 )
 
 from .dashboard import DashboardResumenResponse
