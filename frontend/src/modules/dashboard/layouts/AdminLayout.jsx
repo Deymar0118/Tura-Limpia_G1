@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { requiereRol, ROLES, getSession } from '../../../app/session'
 import AdminSidebar from '../components/AdminSidebar'
+import AdminTopbar from '../components/AdminTopbar'
 import './AdminLayout.css'
 
 /**
@@ -40,6 +41,7 @@ function AdminLayout() {
 
       {/* Área de contenido dinámico principal */}
       <div className={`admin-layout__content ${colapsado ? 'admin-layout__content--collapsed' : ''}`}>
+        <AdminTopbar />
         <Outlet />
       </div>
     </div>

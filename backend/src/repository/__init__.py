@@ -5,6 +5,7 @@ from .token_revocado_repository import TokenRevocadoRepository
 from .perfil_repository import PerfilRepository
 from .codigo_verificacion_repository import CodigoVerificacionRepository
 from .vehiculo_repository import VehiculoRepository
+from .conductor_repository import ConductorRepository
 
 
 __all__ = [

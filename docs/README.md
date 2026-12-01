@@ -12,7 +12,6 @@ Este directorio reúne la documentación del proyecto y enlaza las evidencias pu
 
 - [Guía visual del frontend](../frontend/docs/guia-visual-frontend.md)
 - [Guía visual de Tura Limpia](../frontend/docs/guia-visual-turalimpia.md)
-
 ## Entrega 2
 
 - [Matriz de requisitos y evidencias](../frontend/docs/matriz-entregables-1-2.md): seguimiento de requisitos de las entregas 1 y 2.

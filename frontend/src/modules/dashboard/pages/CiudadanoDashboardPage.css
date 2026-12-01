@@ -5,128 +5,11 @@
   font-family: var(--font-sans);
 }
 
-/* Header superior */
-.ciudadano-topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-6);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.ciudadano-topbar__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.ciudadano-topbar__badge {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--space-1) var(--space-3);
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.875rem;
-  color: var(--color-tl-green-dark);
-  background: var(--color-success-bg);
-}
-
-.ciudadano-topbar__subtitle {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-text-body);
-}
-
-.ciudadano-topbar__user-area {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.ciudadano-avatar {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--color-surface);
-  background: linear-gradient(
-    135deg,
-    var(--color-tl-green-primary),
-    var(--color-tl-blue-primary)
-  );
-  flex-shrink: 0;
-}
-
-.ciudadano-topbar__meta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.ciudadano-topbar__name {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--color-text-main);
-  line-height: 1.2;
-}
-
-.ciudadano-roles-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.ciudadano-role-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.125rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-text-highlight-blue);
-  background: var(--color-info-bg);
-  border: 1px solid var(--color-border);
-}
-
-.ciudadano-role-pill--muted {
-  color: var(--color-text-body);
-  background: var(--color-tl-bg);
-}
-
-.ciudadano-logout-btn {
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-control);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-error);
-  font-weight: 600;
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.ciudadano-logout-btn:hover {
-  background: var(--color-error-bg);
-  border-color: var(--color-error);
-}
-
 /* Contenedor principal */
 .ciudadano-dash-container {
   max-width: 1120px;
   margin: 0 auto;
-  padding: var(--space-6) var(--space-4) var(--space-8);
+  padding: var(--space-8) var(--space-5) var(--space-8);
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
@@ -135,13 +18,36 @@
 /* Banner de bienvenida */
 .ciudadano-welcome-banner {
   background: linear-gradient(
-    120deg,
+    125deg,
     var(--color-info-bg) 0%,
+    var(--color-surface) 52%,
     var(--color-tl-glow-green) 100%
   );
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   padding: var(--space-6);
+  box-shadow: 0 10px 26px rgba(11, 37, 69, 0.05);
+}
+
+.ciudadano-welcome-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.ciudadano-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-tl-blue-primary);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .ciudadano-welcome-badge {
@@ -150,12 +56,11 @@
   gap: var(--space-2);
   padding: var(--space-1) var(--space-3);
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--color-success-bg);
   color: var(--color-tl-green-dark);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  margin-bottom: var(--space-3);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .ciudadano-welcome-dot {
@@ -168,14 +73,17 @@
 .ciudadano-welcome-text h1 {
   margin: 0 0 var(--space-2);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  font-weight: 800;
   color: var(--color-text-main);
+  line-height: 1.2;
 }
 
 .ciudadano-welcome-text p {
   margin: 0;
   max-width: 68ch;
   color: var(--color-text-body);
+  line-height: 1.55;
 }
 
 /* Tarjeta de información del usuario y estado en diseño */
@@ -187,12 +95,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+  box-shadow: 0 10px 26px rgba(11, 37, 69, 0.05);
 }
 
 .ciudadano-profile-card__top {
   display: flex;
   align-items: center;
   gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .ciudadano-profile-avatar-lg {
@@ -205,14 +116,19 @@
   font-weight: 700;
   font-size: 1.35rem;
   color: var(--color-surface);
-  background: var(--color-tl-blue-primary);
+  background: linear-gradient(
+    135deg,
+    var(--color-tl-green-primary),
+    var(--color-tl-blue-primary)
+  );
   flex-shrink: 0;
 }
 
 .ciudadano-section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.18rem;
+  font-weight: 800;
   color: var(--color-text-main);
 }
 
@@ -225,7 +141,7 @@
 .ciudadano-user-grid {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
   gap: var(--space-4);
 }
 
@@ -234,15 +150,21 @@
   border-radius: var(--radius-control);
   background: var(--color-tl-bg);
   border: 1px solid var(--color-border);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ciudadano-user-item:hover {
+  border-color: var(--color-tl-blue-sky);
+  transform: translateY(-1px);
 }
 
 .ciudadano-user-item dt {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--color-text-muted);
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-2);
 }
 
 .ciudadano-user-item dd {
@@ -252,13 +174,40 @@
   word-break: break-word;
 }
 
+.ciudadano-roles-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.ciudadano-role-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-tl-blue-primary);
+  background: var(--color-info-bg);
+  border: 1px solid var(--color-border);
+}
+
 .ciudadano-status-tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.15rem 0.6rem;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.ciudadano-status-tag::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: currentColor;
 }
 
 .ciudadano-status-tag--active {
@@ -272,12 +221,31 @@
 }
 
 .ciudadano-design-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
   padding: var(--space-4);
   border-radius: var(--radius-control);
   background: var(--color-info-bg);
   border: 1px solid var(--color-tl-blue-sky);
   color: var(--color-text-body);
   font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.ciudadano-design-notice__icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--color-surface);
+  background: var(--color-tl-blue-primary);
+  margin-top: 0.1rem;
 }
 
 .ciudadano-dash-footer {
@@ -285,4 +253,15 @@
   font-size: 0.8125rem;
   color: var(--color-text-muted);
   padding-top: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .ciudadano-dash-container {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+  }
+
+  .ciudadano-welcome-banner,
+  .ciudadano-profile-card {
+    padding: var(--space-4);
+  }
 }

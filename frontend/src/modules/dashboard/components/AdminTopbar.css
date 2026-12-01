@@ -1,0 +1,103 @@
+/* src/modules/dashboard/components/AdminTopbar.css */
+.tl-admin-topbar {
+  height: 4.5rem;
+  padding: 0 1.75rem;
+  background: var(--color-surface, #ffffff);
+  border-bottom: 1px solid var(--color-border, #d7e5e9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tl-admin-topbar__izquierda {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.tl-admin-topbar__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--color-text-body, #086a83);
+}
+
+.tl-admin-topbar__marca {
+  color: var(--color-tl-blue-primary, #0077b6);
+  font-weight: 700;
+}
+
+.tl-admin-topbar__titulo {
+  margin: 0;
+  font-family: var(--font-display, 'Manrope', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-text-main, #0B2545);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl-admin-topbar__derecha {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.tl-admin-topbar__usuario-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+.tl-admin-topbar__nombre {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text-main, #0B2545);
+  max-width: 190px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl-admin-topbar__rol {
+  font-size: 0.76rem;
+  color: var(--color-text-body, #086a83);
+}
+
+.tl-admin-topbar__avatar {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--color-info-bg, #eff8ff);
+  color: var(--color-tl-blue-primary, #0077b6);
+  border: 1px solid rgba(0, 119, 182, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.tl-admin-topbar__logout {
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-control, 0.75rem);
+  border: 1px solid var(--color-border, #d7e5e9);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-text-main, #0B2545);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tl-admin-topbar__logout:hover {
+  background: var(--color-error-bg, #fef3f2);
+  color: var(--color-error, #b42318);
+  border-color: rgba(180, 35, 24, 0.25);
+}

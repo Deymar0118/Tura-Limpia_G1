@@ -1,5 +1,5 @@
 /* =========================================================================
-   ESTILOS VISUALES: MÓDULO DE GESTIÓN DE VEHÍCULOS (TURA LIMPIA)
+  ESTILOS VISUALES: MÓDULO DE GESTIÓN DE VEHÍCULOS (TURA LIMPIA)
    ========================================================================= */
 
 .vehiculos-page {
@@ -12,13 +12,13 @@
 }
 
 .vehiculos-container {
-  max-width: 1240px;
+  max-width: none;
   width: 100%;
   margin: 0 auto;
-  padding: 32px 32px 60px;
+  padding: 24px 24px 40px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 }
 
 /* Header Principal */

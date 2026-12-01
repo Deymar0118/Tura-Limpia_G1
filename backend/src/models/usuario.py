@@ -6,7 +6,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from src.core.database import Base
 
 if TYPE_CHECKING:
-    from .perfil import Perfil  
+    from .perfil import Perfil
+    from .conductor import Conductor
 
 class Usuario(Base):
     __tablename__ = "usuarios"
@@ -21,3 +22,10 @@ class Usuario(Base):
     email_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
     perfiles: Mapped[List["Perfil"]] = relationship("Perfil", back_populates="usuarios")
+    perfiles: Mapped[List["Perfil"]] = relationship("Perfil", back_populates="usuarios")
+    conductor: Mapped["Conductor | None"] = relationship(
+        "Conductor",
+        foreign_keys="[Conductor.usuario_id]",
+        back_populates="usuario",
+        uselist=False,
+    )
