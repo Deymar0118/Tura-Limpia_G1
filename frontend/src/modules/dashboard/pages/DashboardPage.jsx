@@ -7,9 +7,9 @@ import CiudadanoDashboardPage from './CiudadanoDashboardPage'
  * Evalúa el rol del usuario autenticado y delega a la página correspondiente.
  */
 function DashboardPage() {
-  if (requiereRol([ROLES.ADMIN])) {
-    return <AdminDashboardPage />
-  }
+if (requiereRol([ROLES.ADMIN, ROLES.GERENTE])) {
+  return <AdminDashboardPage />
+}
 
   return <CiudadanoDashboardPage />
 }

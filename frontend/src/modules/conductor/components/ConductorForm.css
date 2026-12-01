@@ -1,0 +1,115 @@
+/* components/ConductorForm.css */
+.tl-conductor-form-card {
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #d7e5e9);
+  border-radius: var(--radius-card, 1.25rem);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 10px 28px rgba(11, 37, 69, 0.05);
+}
+
+.tl-conductor-form-error {
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-control, 0.75rem);
+  background: var(--color-error-bg, #fef3f2);
+  color: var(--color-error, #b42318);
+  border: 1px solid rgba(180, 35, 24, 0.25);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.tl-conductor-bloque-usuario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.1rem;
+  border-radius: var(--radius-control, 0.75rem);
+  background: #f4f9fb;
+  border: 1px solid var(--color-border, #d7e5e9);
+}
+
+.tl-trabajador-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.86rem;
+  color: var(--color-text-main, #0B2545);
+  padding-top: 0.25rem;
+}
+
+.tl-conductor-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.tl-conductor-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.tl-conductor-campo label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-text-main, #0B2545);
+}
+
+.tl-conductor-campo input,
+.tl-conductor-campo select {
+  height: 2.6rem;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-control, 0.75rem);
+  border: 1px solid var(--color-border, #d7e5e9);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-text-main, #0B2545);
+  font-size: 0.9rem;
+}
+
+.tl-conductor-campo input:focus,
+.tl-conductor-campo select:focus {
+  outline: none;
+  border-color: var(--color-tl-blue-primary, #0077b6);
+  box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.12);
+}
+
+.tl-conductor-form-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.tl-btn-form-cancelar {
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-control, 0.75rem);
+  border: 1px solid var(--color-border, #d7e5e9);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-text-main, #0B2545);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.tl-btn-form-guardar {
+  padding: 0.65rem 1.3rem;
+  border-radius: var(--radius-control, 0.75rem);
+  border: none;
+  background: var(--color-btn-bg, #10b981);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.tl-btn-form-guardar:hover:not(:disabled) {
+  background: var(--color-btn-hover, #047857);
+}
+
+.tl-btn-form-guardar:disabled,
+.tl-btn-form-cancelar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

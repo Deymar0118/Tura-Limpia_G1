@@ -1,0 +1,167 @@
+/* pages/UsuariosPage.css */
+.usuarios-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.usuarios-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.usuarios-badge-modulo {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-info-bg);
+  color: var(--color-tl-blue-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.usuarios-page-header h1 {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--color-text-main);
+}
+
+.usuarios-page-header p {
+  margin: 0;
+  color: var(--color-text-body);
+  font-size: 0.95rem;
+}
+
+.btn-recargar-usuarios {
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-main);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-recargar-usuarios:hover:not(:disabled) {
+  background: var(--color-info-bg);
+}
+
+.usuarios-alerta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.usuarios-alerta.exito {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid rgba(6, 118, 71, 0.25);
+}
+
+.usuarios-alerta.error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid rgba(180, 35, 24, 0.25);
+}
+
+.usuarios-alerta-cerrar {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.usuarios-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.usuarios-filtro-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.usuarios-select-filtro,
+.usuarios-input-busqueda {
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-main);
+  font-size: 0.92rem;
+}
+
+.usuarios-input-busqueda {
+  min-width: 260px;
+  flex: 1;
+  max-width: 380px;
+}
+
+.usuarios-contador-total {
+  font-size: 0.9rem;
+  color: var(--color-text-body);
+}
+
+.usuarios-paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.usuarios-paginacion-info {
+  font-size: 0.88rem;
+  color: var(--color-text-body);
+}
+
+.usuarios-paginacion-botones {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.btn-paginacion {
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-main);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-paginacion:hover:not(:disabled) {
+  background: var(--color-info-bg);
+}
+
+.btn-paginacion:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}

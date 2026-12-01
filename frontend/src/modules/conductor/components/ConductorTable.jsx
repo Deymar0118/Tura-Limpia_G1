@@ -1,161 +1,158 @@
-    import { Pencil, Trash2 } from 'lucide-react'
-    import './ConductorTable.css'
+import './ConductorTable.css'
 
-    function ConductorTable({
-    conductores = [],
-    onEditar,
-    onEliminar,
-    onCambiarEstado,
-    }) {
+function obtenerIniciales(nombre = '') {
+  return nombre
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((parte) => parte[0]?.toUpperCase() || '')
+    .join('')
+}
+
+function formatearFechaCorta(fechaStr) {
+  if (!fechaStr) return '—'
+  const [anio, mes, dia] = String(fechaStr).split('T')[0].split('-')
+  if (!anio || !mes || !dia) return fechaStr
+  return `${dia}/${mes}/${anio}`
+}
+
+function estaLicenciaVencida(fechaStr) {
+  if (!fechaStr) return false
+  const hoy = new Date()
+  hoy.setHours(0, 0, 0, 0)
+  const vencimiento = new Date(`${String(fechaStr).split('T')[0]}T00:00:00`)
+  return !Number.isNaN(vencimiento.getTime()) && vencimiento < hoy
+}
+
+export default function ConductorTable({
+  conductores,
+  cargando,
+  procesandoId,
+  onEditar,
+  onCambiarEstado,
+}) {
+  if (cargando) {
     return (
-        <section className="conductores-table-container">
+      <div className="tl-conductores-vacio">
+        <p>Cargando conductores...</p>
+      </div>
+    )
+  }
 
-        <table className="conductores-table">
+  if (!conductores.length) {
+    return (
+      <div className="tl-conductores-vacio">
+        <p>No se encontraron conductores con los filtros actuales.</p>
+      </div>
+    )
+  }
 
-            <thead>
-            <tr>
-                <th>Conductor</th>
-                <th>Documento</th>
-                <th>Correo electrónico</th>
-                <th>Licencia</th>
-                <th>Vence licencia</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-            </tr>
-            </thead>
+  return (
+    <div className="tl-conductores-card">
+      <table className="tl-conductores-table">
+        <thead>
+          <tr>
+            <th>Conductor</th>
+            <th>Documento</th>
+            <th>Licencia</th>
+            <th>Vencimiento</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {conductores.map((conductor) => {
+            const estaOcupado = procesandoId === conductor.id
+            const vencida = estaLicenciaVencida(conductor.fecha_vencimiento_licencia)
 
-            <tbody>
-
-            {conductores.length === 0 ? (
-
-                <tr>
-                <td colSpan="7" className="tabla-vacia">
-                    No hay conductores registrados.
-                </td>
-                </tr>
-
-            ) : (
-
-                conductores.map((conductor) => (
-
-                <tr key={conductor.id}>
-
-                    {/* CONDUCTOR */}
-                    <td>
-                    <div className="conductor-info">
-
-                        <div className="conductor-avatar">
-                        {conductor.nombre
-                            ?.charAt(0)
-                            .toUpperCase()}
-                        </div>
-
-                        <span>
-                        {conductor.nombre}
-                        </span>
-
+            return (
+              <tr
+                key={conductor.id}
+                className={!conductor.is_active ? 'tl-conductores-fila--inactiva' : ''}
+              >
+                <td>
+                  <div className="tl-conductor-info">
+                    <span className="tl-conductor-avatar" aria-hidden="true">
+                      {obtenerIniciales(conductor.nombre)}
+                    </span>
+                    <div className="tl-conductor-textos">
+                      <span className="tl-conductor-nombre">{conductor.nombre}</span>
+                      <span className="tl-conductor-email">{conductor.email}</span>
                     </div>
-                    </td>
+                  </div>
+                </td>
 
-                    {/* DOCUMENTO */}
-                    <td>
-                    {conductor.documento}
-                    </td>
+                <td className="tl-conductor-dato">
+                  <strong>{conductor.tipo_documento || 'CC'}</strong> {conductor.numero_documento}
+                </td>
 
-                    {/* CORREO */}
-                    <td>
-                    {conductor.correo}
-                    </td>
+                <td>
+                  <div className="tl-licencia-grupo">
+                    <span className="tl-licencia-num">{conductor.numero_licencia}</span>
+                    <span className="tl-licencia-cat">Cat. {conductor.categoria_licencia}</span>
+                  </div>
+                </td>
 
-                    {/* LICENCIA */}
-                    <td>
-                    {conductor.licencia}
-                    </td>
+                <td>
+                  <span
+                    className={`tl-vencimiento-texto ${
+                      vencida ? 'tl-vencimiento-texto--vencida' : ''
+                    }`}
+                  >
+                    {formatearFechaCorta(conductor.fecha_vencimiento_licencia)}
+                    {vencida ? ' (Vencida)' : ''}
+                  </span>
+                </td>
 
-                    {/* VENCIMIENTO */}
-                    <td>
-                    {conductor.fechaVencimiento}
-                    </td>
+                <td>
+                  <span
+                    className={`tl-estado-pill ${
+                      conductor.is_active ? 'tl-estado-pill--activo' : 'tl-estado-pill--inactivo'
+                    }`}
+                  >
+                    {conductor.is_active ? 'Activo' : 'Inactivo'}
+                  </span>
+                </td>
 
-                    {/* ESTADO */}
-                    <td>
-
+                <td>
+                  <div className="tl-conductor-acciones">
                     <button
-                        type="button"
-                        className={`switch ${
-                        conductor.activo
-                            ? 'switch-activo'
-                            : 'switch-inactivo'
-                        }`}
-                        onClick={() =>
-                        onCambiarEstado(conductor)
-                        }
-                        title={
-                        conductor.activo
-                            ? 'Desactivar conductor'
-                            : 'Activar conductor'
-                        }
+                      type="button"
+                      className="tl-btn-editar"
+                      disabled={estaOcupado || !conductor.is_active}
+                      title={
+                        !conductor.is_active
+                          ? 'Activa el conductor para poder editarlo'
+                          : 'Editar datos del conductor'
+                      }
+                      onClick={() => onEditar(conductor.id)}
                     >
-                        <span></span>
+                      Editar
                     </button>
 
-                    </td>
-
-                    {/* ACCIONES */}
-                    <td>
-
-                    <div className="acciones">
-
-                        {/* EDITAR */}
-                        <button
-                        type="button"
-                        className="btn-editar"
-                        onClick={() =>
-                            onEditar(conductor)
-                        }
-                        title="Editar conductor"
-                        >
-                        <Pencil size={16} aria-hidden="true" />
-                        </button>
-
-                        {/* ELIMINAR */}
-                        <button
-                        type="button"
-                        className="btn-eliminar"
-                        onClick={() =>
-                            onEliminar(conductor)
-                        }
-                        title="Eliminar conductor"
-                        >
-                        <Trash2 size={16} aria-hidden="true" />
-                        </button>
-
-                    </div>
-
-                    </td>
-
-                </tr>
-
-                ))
-
-            )}
-
-            </tbody>
-
-        </table>
-
-
-        {/* PIE DE TABLA */}
-        <div className="tabla-footer">
-
-            <span>
-            Mostrando {conductores.length} conductores
-            </span>
-
-        </div>
-
-        </section>
-    )
-    }
-
-    export default ConductorTable
+                    <button
+                      type="button"
+                      className={`tl-btn-estado ${
+                        conductor.is_active
+                          ? 'tl-btn-estado--desactivar'
+                          : 'tl-btn-estado--activar'
+                      }`}
+                      disabled={estaOcupado}
+                      onClick={() => onCambiarEstado(conductor)}
+                    >
+                      {estaOcupado
+                        ? 'Actualizando...'
+                        : conductor.is_active
+                          ? 'Desactivar'
+                          : 'Activar'}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}

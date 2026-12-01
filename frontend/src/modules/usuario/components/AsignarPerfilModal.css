@@ -1,0 +1,108 @@
+/* components/AsignarPerfilModal.css */
+.usuario-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 37, 69, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: 1000;
+}
+
+.usuario-modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  box-shadow: 0 20px 40px rgba(11, 37, 69, 0.16);
+}
+
+.usuario-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.usuario-modal-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-text-main);
+}
+
+.usuario-modal-cerrar {
+  border: none;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-text-body);
+  cursor: pointer;
+}
+
+.usuario-modal-descripcion {
+  margin: 0 0 var(--space-4);
+  font-size: 0.92rem;
+  color: var(--color-text-body);
+}
+
+.usuario-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.usuario-modal-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.usuario-modal-select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-main);
+}
+
+.usuario-modal-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.btn-modal-secundario {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-main);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-modal-primario {
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-control);
+  border: none;
+  background: var(--color-btn-bg);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-modal-primario:hover:not(:disabled) {
+  background: var(--color-btn-hover);
+}
+
+.btn-modal-primario:disabled,
+.btn-modal-secundario:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
