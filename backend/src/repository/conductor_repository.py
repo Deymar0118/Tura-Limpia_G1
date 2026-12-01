@@ -57,7 +57,7 @@ class ConductorRepository:
         await self.db.commit()
         await self.db.refresh(conductor)
         return conductor
-    
+
     async def get_all_conductores_paginated(
         self,
         offset: int = 0,
@@ -78,4 +78,3 @@ class ConductorRepository:
         result = await self.db.execute(stmt)
 
         return list(result.unique().scalars().all()), total
-    

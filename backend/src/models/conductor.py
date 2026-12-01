@@ -19,10 +19,10 @@ class Conductor(Base):
     usuario_id: Mapped[str] = mapped_column(
         String(36), ForeignKey("usuarios.id", ondelete="CASCADE"),
         unique=True, nullable=False, index=True,)
-    
+
     created_by: Mapped[str | None] = mapped_column(String(36),
         ForeignKey("usuarios.id", ondelete="SET NULL"), nullable=True,)
-    
+
     updated_by: Mapped[str | None] = mapped_column(String(36),
         ForeignKey("usuarios.id", ondelete="SET NULL"),nullable=True,)
 
@@ -35,12 +35,12 @@ class Conductor(Base):
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False)
-    
+
     updated_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), onupdate=func.now(), nullable=True)
 
     usuario: Mapped["Usuario"] = relationship(
         "Usuario", foreign_keys=[usuario_id], back_populates="conductor")
-    
+
     creador: Mapped["Usuario | None"] = relationship("Usuario", foreign_keys=[created_by])
     editor: Mapped["Usuario | None"] = relationship("Usuario", foreign_keys=[updated_by])

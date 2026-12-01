@@ -81,7 +81,7 @@ class UsuarioService:
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="No puedes asignar un perfil a tu propio usuario",
             )
-    
+
         if request.rol == RolEnum.ADMIN:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,

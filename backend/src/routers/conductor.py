@@ -8,7 +8,7 @@ from src.models import Usuario
 from src.repository import ConductorRepository, UsuarioRepository
 from src.dependencies import get_conductor_service
 from src.schemas import (
-    ConductorRequest, 
+    ConductorRequest,
     ConductorResponse,
     TokenPayload,
     RolEnum,

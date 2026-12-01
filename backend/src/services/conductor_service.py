@@ -26,7 +26,7 @@ class ConductorService:
 
     async def registrar_conductor(self, data: ConductorRequest, actor_id: str) -> ConductorResponse:
 
-        try:  
+        try:
             usuario = await self.usuario_repository.find_usuario_by_id(data.usuario_id)
 
             if usuario is None:
@@ -42,12 +42,12 @@ class ConductorService:
                 )
             usuario_registrado = await self.conductor_repository.find_by_usuario(usuario.id)
 
-            if usuario_registrado: 
+            if usuario_registrado:
                 raise HTTPException(
                     status_code=status.HTTP_409_CONFLICT,
                     detail="Este usuario ya fue fue asigandao como conductor",
                 )
-            
+
             numero_documento = data.numero_documento.strip()
             numero_licencia = data.numero_licencia.strip()
             categoria_licencia = data.categoria_licencia.strip().upper()
@@ -60,7 +60,7 @@ class ConductorService:
                     status_code=status.HTTP_409_CONFLICT,
                     detail="esta numero de liencia ya fue registrado",
                 )
-           
+
             documento =  await self.conductor_repository.find_by_numero_documento(numero_documento)
 
             if documento is not None:
@@ -86,7 +86,7 @@ class ConductorService:
                 actor_id,
             )
             return self._to_response(conductor=created, usuario=usuario)
-        
+
         except HTTPException:
              raise
         except SQLAlchemyError as e:

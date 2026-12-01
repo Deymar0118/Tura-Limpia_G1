@@ -7,7 +7,7 @@ from src.core.database import Base
 
 if TYPE_CHECKING:
     from .perfil import Perfil
-    from .conductor import Conductor 
+    from .conductor import Conductor
 
 class Usuario(Base):
     __tablename__ = "usuarios"

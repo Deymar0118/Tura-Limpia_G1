@@ -11,16 +11,16 @@ class ConductorRequest(BaseModel):
 
     tipo_documento: str = Field(default="CC",min_length=2,
         max_length=20,description="Tipo de documento de identidad",)
-    
+
     numero_documento: str = Field(...,min_length=5,
         max_length=20, description="Número de documento del conductor",)
-    
+
     numero_licencia: str = Field(...,min_length=5,
         max_length=30,description="Número de licencia de conducción",)
-    
+
     categoria_licencia: str = Field(...,min_length=2,
         max_length=5, description="Categoría de la licencia de conducción",)
-    
+
     fecha_vencimiento_licencia: date = Field(...,
         description="Fecha de vencimiento de la licencia de conducción",)
 

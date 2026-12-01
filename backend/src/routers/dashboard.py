@@ -1,18 +1,15 @@
 
 from fastapi import APIRouter, Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from src.services.dashboard_service import DashboardService
-
 from src.repository import UsuarioRepository, VehiculoRepository
-
 from src.core.database import get_db
-
 from src.security import requiere_rol
-
 from src.schemas import (
     RolEnum,
     DashboardResumenResponse,
 )
-from src.dependencies import get_dashboard_service
 
 
 def get_dashboard_service(
