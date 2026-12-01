@@ -63,7 +63,10 @@ AsyncSessionLocal = async_sessionmaker(
 class Base(DeclarativeBase):
     pass
 
-
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
     async with AsyncSessionLocal() as session:
         yield session
+
+async def crear_tablas():
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)

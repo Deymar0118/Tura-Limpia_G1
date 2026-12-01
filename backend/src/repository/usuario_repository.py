@@ -50,6 +50,41 @@ class UsuarioRepository:
 
         return result.scalars().all(), total
 
+    async def get_usuarios_by_rol_paginated(
+            self,
+            rol_nombre: str,
+            offset: int = 0,
+            limit: int = 50,
+        ) -> tuple[list[Usuario], int]:
+            total_result = await self.db.execute(
+                select(func.count(func.distinct(Usuario.id)))
+                .select_from(Usuario)
+                .join(Perfil, Perfil.usuario_id == Usuario.id)
+                .join(Rol, Rol.id == Perfil.rol_id)
+                .where(
+                    Rol.nombre == rol_nombre,
+                    Perfil.is_active.is_(True),
+                )
+            )
+            total = total_result.scalar() or 0
+
+            stmt = (
+                select(Usuario)
+                .join(Perfil, Perfil.usuario_id == Usuario.id)
+                .join(Rol, Rol.id == Perfil.rol_id)
+                .where(
+                    Rol.nombre == rol_nombre,
+                    Perfil.is_active.is_(True),
+                )
+                .distinct()
+                .order_by(Usuario.nombre.asc())
+                .offset(offset)
+                .limit(limit)
+            )
+            result = await self.db.execute(stmt)
+
+            return result.scalars().all(), total
+
     async def get_usuarios_count_by_estado(self) -> dict[str, int]:
         stmt = select(
             func.count(Usuario.id).label("total"),
@@ -68,6 +103,31 @@ class UsuarioRepository:
             "total": row.total,
             "activos": row.activos,
             "inactivos": row.inactivos,
+        }
+
+    async def get_conductores_count(self) -> dict[str, int]:
+        stmt = (
+            select(
+                func.count(Usuario.id).label("total"),
+                func.count(Usuario.id)
+                .filter(
+                    Usuario.is_active.is_(True),
+                    Perfil.is_active.is_(True),
+                )
+                .label("activos"),
+            )
+            .select_from(Usuario)
+            .join(Perfil, Perfil.usuario_id == Usuario.id)
+            .join(Rol, Rol.id == Perfil.rol_id)
+            .where(Rol.nombre == "trabajador")
+        )
+
+        result = await self.db.execute(stmt)
+        row = result.one()
+
+        return {
+            "total": row.total,
+            "activos": row.activos,
         }
 
     async def update_usuario(self, usuario: Usuario) -> Usuario:

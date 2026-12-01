@@ -1,0 +1,9 @@
+.tl-editar-conductor-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.75rem 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--color-tl-bg, #F7FBFC);
+}

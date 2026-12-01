@@ -45,10 +45,6 @@ class LogoutRequest(BaseModel):
     refresh_token: str
 
 
-class AsignarRolRequest(BaseModel):
-    rol: RolEnum
-
-
 class CambioPasswordRequest(BaseModel):
     password_actual: str
     password_nueva: str = Field(..., min_length=8, max_length=128)
@@ -57,10 +53,6 @@ class CambioPasswordRequest(BaseModel):
     @classmethod
     def validar_fortaleza(cls, v: str) -> str:
         return _validar_fortaleza_password(v)
-
-
-class CambioEstadoRequest(BaseModel):
-    activo: bool
 
 
 class TokenResponse(BaseModel):
@@ -79,13 +71,3 @@ class TokenPayload(BaseModel):
     sub: str
     roles: list[RolEnum]
     exp: int
-
-
-class UsuarioResponse(BaseModel):
-    id: str
-    nombre: str
-    email: str
-    roles: list[RolEnum]
-    is_active: bool = True
-    created_at: datetime | None = None
-    last_login: datetime | None = None

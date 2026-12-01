@@ -6,6 +6,7 @@ from src.models.codigo_verificacion import CodigoVerificacion
 from src.models.token_revocado import TokenRevocado
 from src.models.registro_auditoria import RegistroAuditoria
 from src.models.vehiculo import Vehiculo
+from .conductor import Conductor
 
 __all__ = [
     "Rol",

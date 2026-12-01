@@ -7,11 +7,20 @@ from .auth import (
     RefreshRequest,
     LogoutRequest,
     RegistroRequest,
-    UsuarioResponse,
-    AsignarRolRequest,
     CambioPasswordRequest,
     VerificarCodigoRequest,
     TokenEmail,
 )
-
+from .usuario import (
+    UsuarioPaginadoResponse,
+    UsuarioResponse,
+    GestionPerfilRequest,
+    UsuarioEstadoUpdate,
+)
 from .dashboard import DashboardResumenResponse
+from .conductor import (
+    ConductorRequest,
+    ConductorResponse,
+    ConductorEstadoUpdate,
+    ConductorPaginadoResponse,
+)
