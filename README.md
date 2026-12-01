@@ -193,3 +193,22 @@ Esta versión incluye autenticación y verificación de usuarios por correo, con
 ### Evidencias
 
 - **Video de demostración**, realizado por Harold Stewar Viveros y Luis David Cabezas: [Ver video de la primera entrega](https://github.com/Deymar0118/Tura-Limpia_G1/releases/download/semana-1/Evidencias.video.primera.entrega.mp4)
+
+## Entrega 2 — Vehículos, conductores y dashboard
+
+### Aportes de integrantes
+
+Los aportes se describen a partir de cambios identificables en commits y Pull Requests. Cuando la información revisada no permite atribuir una tarea completada con certeza, se indica como pendiente de confirmar.
+
+| Integrante | GitHub | Aporte en la entrega 2 | Referencia |
+|---|---|---|---|
+| Ivan Arlex Buenaventura | [Ivan-Arlex](https://github.com/Ivan-Arlex) | Implementación de gestión de usuarios y conductores, con listados, edición, cambio de estado y ajustes de autenticación para la integración con el frontend. | [PR #8](https://github.com/Deymar0118/Tura-Limpia_G1/pull/8), [gestión de usuarios](https://github.com/Deymar0118/Tura-Limpia_G1/commit/e850118), [estados y paginación](https://github.com/Deymar0118/Tura-Limpia_G1/commit/c11c2ad) |
+| Deymar Andres Ampudia Rivas | [Deymar0118](https://github.com/Deymar0118) | Implementación del frontend de gestión de vehículos, con vistas de consulta y edición, filtros y ajustes para mostrar información de matrícula. | [módulo frontend](https://github.com/Deymar0118/Tura-Limpia_G1/commit/a77a2aa), [ajustes de consultas](https://github.com/Deymar0118/Tura-Limpia_G1/commit/9d81e0c), [ajustes de matrícula](https://github.com/Deymar0118/Tura-Limpia_G1/commit/bf9a24e) |
+| Viviana Hurtado | [vivihv013](https://github.com/vivihv013) | Implementación de la interfaz de gestión de conductores. | [PR #8](https://github.com/Deymar0118/Tura-Limpia_G1/pull/8), [interfaz de conductores](https://github.com/Deymar0118/Tura-Limpia_G1/commit/e2c927c) |
+| Luis David Cabezas | [l-Zamas](https://github.com/l-Zamas) | Publicación del release de la entrega 2 con los archivos de evidencia. | [Release Semana-2](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/Semana-2) |
+| Harold Stewar Viveros | [hstewart11](https://github.com/hstewart11) | Aporte específico de la entrega 2 pendiente de confirmar con el integrante. | Pendiente de confirmar |
+| Jesus Edwuardo Zapata | [JesusZapata13](https://github.com/JesusZapata13) | Implementación del frontend del dashboard con indicadores de vehículos y conductores conectados a datos reales. | [indicadores del dashboard](https://github.com/Deymar0118/Tura-Limpia_G1/commit/3e5b44c) |
+| Leonardo Javier Mercado | [Javimercad](https://github.com/Javimercad) | Documentación de requisitos y evidencias de las entregas 1 y 2, actualización del índice y organización de evidencias en el repositorio. | [PR #16](https://github.com/Deymar0118/Tura-Limpia_G1/pull/16), [PR #17](https://github.com/Deymar0118/Tura-Limpia_G1/pull/17) |
+| Santiago Andres Guarnizo | [sagp3](https://github.com/sagp3) | Implementación del backend del módulo de vehículos y sus validaciones, incluida la información de año y ciudad de matrícula. | [gestión de vehículos](https://github.com/Deymar0118/Tura-Limpia_G1/commit/fcce70f), [validaciones de matrícula](https://github.com/Deymar0118/Tura-Limpia_G1/commit/f2b5610) |
+| Ildemar Molano Castillo | [ildemar218](https://github.com/ildemar218) | Implementación del resumen del dashboard en el backend con métricas de vehículos y conductores. | [resumen del dashboard](https://github.com/Deymar0118/Tura-Limpia_G1/commit/9f7b5c1) |
+| Frank Viveros Barros | [frankbarros29](https://github.com/frankbarros29) | Estructura inicial del manual funcional y la matriz de evidencias. | [documentación funcional](https://github.com/Deymar0118/Tura-Limpia_G1/commit/9ac328c) |
