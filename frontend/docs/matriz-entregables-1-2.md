@@ -14,8 +14,8 @@ Esta matriz relaciona los requisitos de las entregas 1 y 2 con el código y las 
 
 | Entrega | Requisito | Estado | Dónde se comprueba | Evidencia | Responsable |
 |---|---|---|---|---|---|
-| 1 | El backend inicia y responde | Integrado y comprobado | `backend/src/main.py` — aplicación FastAPI y configuración de `/docs` | [Swagger de Tura Limpia](https://tura-limpia-unipacifico-production.up.railway.app/docs) | Leonardo |
-| 1 | El backend se conecta a PostgreSQL | Por verificar | `backend/src/core/config.py` y `backend/src/core/database.py` | Pendiente de comprobar la conexión a PostgreSQL | Leonardo |
+| 1 | El backend inicia y responde | Integrado y comprobado | `backend/src/main.py` — aplicación FastAPI y configuración de `/docs` | [Captura de FastAPI](evidencias/entrega-1/backend-fastapi-app.png); [Swagger de Tura Limpia](https://tura-limpia-unipacifico-production.up.railway.app/docs) | Leonardo |
+| 1 | El backend se conecta a PostgreSQL | Por verificar | `backend/src/core/config.py` y `backend/src/core/database.py` | [Captura de configuración con valor oculto](evidencias/entrega-1/database-config-redacted.png); conexión activa pendiente de comprobar | Leonardo |
 | 1 | Las migraciones crean la base de datos desde cero | Por verificar | `backend/alembic/versions/` y configuración de Alembic | Se encontraron archivos de migración; falta probarlos en una base de datos vacía | Leonardo |
 | 1 | Hay instrucciones para verificar el acceso administrativo sin publicar credenciales | Integrado sin evidencia | `docs/verificacion-acceso-admin.md` | [Instrucciones de verificación](../../docs/verificacion-acceso-admin.md) | Leonardo |
 | 1 | El inicio y cierre de sesión funcionan | Integrado sin evidencia | Frontend de Tura Limpia | Se verificó el flujo; falta guardar una captura o video en GitHub | Leonardo |
@@ -29,4 +29,3 @@ Esta matriz relaciona los requisitos de las entregas 1 y 2 con el código y las 
 
 - **Entrega 1:** [evidencias de la entrega 1](evidencias/entrega-1/README.md).
 - **Entrega 2:** [evidencias de la entrega 2](evidencias/entrega-2/README.md).
-
