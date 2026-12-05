@@ -9,6 +9,7 @@ import ConductorPage from './modules/conductor/pages/ConductoresPage.jsx'
 import RegistrarConductor from './modules/conductor/pages/RegistrarConductor.jsx'
 import EditarConductor from './modules/conductor/pages/EditarConductor.jsx'
 import UsuariosPage from './modules/usuario/pages/UsuariosPage'
+import RutasDevPage from './modules/rutas/RutasDevPage'
 
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
           <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
           <Route path="/admin/usuarios" element={<UsuariosPage />} />
           <Route path="/admin/vehiculos" element={<VehiculosPage />} />
+          <Route path="/admin/rutas" element={<RutasDevPage />} />
 
           <Route path="/construccion/flota" element={<Navigate to="/admin/vehiculos" replace />}/>
           <Route path="/construccion/:modulo" element={<Navigate to="/dashboard" replace />} />

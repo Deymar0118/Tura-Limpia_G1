@@ -1,0 +1,23 @@
+export default function RutaFilterBar({ busqueda, onBusquedaChange, totalResultados }) {
+  return (
+    <div className="tl-rutas-toolbar">
+      <div className="tl-rutas-filtros">
+        <label className="tl-rutas-search">
+          <span className="tl-rutas-sr-only">Buscar ruta por nombre o identificador</span>
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            placeholder="Buscar por nombre o identificador..."
+            value={busqueda}
+            onChange={(event) => onBusquedaChange(event.target.value)}
+            aria-label="Buscar ruta por nombre o identificador"
+          />
+          {busqueda && (
+            <button type="button" onClick={() => onBusquedaChange('')} aria-label="Limpiar búsqueda">×</button>
+          )}
+        </label>
+      </div>
+      <span className="tl-rutas-total">{totalResultados} {totalResultados === 1 ? 'ruta' : 'rutas'}</span>
+    </div>
+  )
+}
