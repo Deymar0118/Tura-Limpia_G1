@@ -1,6 +1,5 @@
 export default function RutaDetalleModal({ ruta, onCerrar, onEditar }) {
   if (!ruta) return null
-  const identificador = ruta.id ?? ruta.id_ruta ?? ruta.identificador
   const activa = ruta.is_active !== false
 
   return (
@@ -11,7 +10,9 @@ export default function RutaDetalleModal({ ruta, onCerrar, onEditar }) {
           <button type="button" className="tl-rutas-modal-close" onClick={onCerrar} aria-label="Cerrar consulta">×</button>
         </header>
         <div className="tl-rutas-detalle">
-          <div><span>Identificador</span><code>{identificador || 'No disponible'}</code></div>
+          <div><span>Código</span><strong>{ruta.codigo || 'No disponible'}</strong></div>
+          <div><span>Descripción</span><strong>{ruta.descripcion || 'Sin descripción'}</strong></div>
+          <div><span>Tipo de servicio</span><strong>{ruta.tipo_servicio || 'No disponible'}</strong></div>
           <div><span>Estado</span><strong>{activa ? 'Activa' : 'Suspendida'}</strong></div>
         </div>
         <footer className="tl-rutas-modal-actions">
