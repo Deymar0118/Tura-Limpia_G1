@@ -9,6 +9,13 @@ class RutaRepository:
         self.db = db
 
     async def create_ruta(self, ruta: Ruta) -> Ruta:
+        # SQLite no genera Identity en una columna INTEGER independiente de la
+        # clave primaria. MAX(numero) + 1 es deliberadamente una solución local
+        # y no es segura ante inserciones simultáneas.
+        if self.db.get_bind().dialect.name == "sqlite":
+            ultimo_numero = await self.db.scalar(select(func.max(Ruta.numero)))
+            ruta.numero = (ultimo_numero or 0) + 1
+
         self.db.add(ruta)
         await self.db.commit()
         await self.db.refresh(ruta)
