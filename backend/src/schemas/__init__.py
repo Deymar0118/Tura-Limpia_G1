@@ -24,3 +24,11 @@ from .conductor import (
     ConductorEstadoUpdate,
     ConductorPaginadoResponse,
 )
+from .ruta import (
+    EstadoRutaEnum,
+    RutaCreate,
+    RutaUpdate,
+    RutaStatusUpdate,
+    RutaResponse,
+    RutaPaginadaResponse,
+)

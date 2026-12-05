@@ -9,6 +9,7 @@ from src.repository import (
     PerfilRepository,
     CodigoVerificacionRepository,
     VehiculoRepository,
+    RutaRepository,
     ConductorRepository,
 )
 from src.services import (
@@ -16,6 +17,7 @@ from src.services import (
     AuthService,
     DashboardService,
     VehiculoService,
+    RutaService,
     ConductorService,
 )
 
@@ -63,6 +65,15 @@ def get_vehiculo_service(
 
     return VehiculoService(
         vehiculo_repository=vehiculo_repo
+    )
+
+def get_ruta_service(
+    db: AsyncSession = Depends(get_db),
+) -> RutaService:
+    ruta_repo = RutaRepository(db)
+
+    return RutaService(
+        ruta_repository=ruta_repo
     )
 
 def get_conductor_service(db: AsyncSession = Depends(get_db)) -> ConductorService:
