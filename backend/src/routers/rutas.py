@@ -8,6 +8,8 @@ from src.schemas.ruta import (
     EstadoRutaEnum,
     RutaCreate,
     RutaPaginadaResponse,
+    RutaPuntoCreate,
+    RutaPuntoResponse,
     RutaResponse,
     RutaStatusUpdate,
     RutaUpdate,
@@ -99,4 +101,20 @@ async def cambiar_estado_ruta(
     return await ruta_service.cambiar_estado(
         str(ruta_id),
         datos,
+    )
+
+
+@router.put(
+    "/{ruta_id}/puntos",
+    response_model=list[RutaPuntoResponse],
+    summary="Guardar o reemplazar puntos del recorrido",
+)
+async def guardar_puntos_ruta(
+    ruta_id: UUID,
+    puntos: list[RutaPuntoCreate],
+    ruta_service: RutaService = Depends(get_ruta_service),
+):
+    return await ruta_service.guardar_puntos(
+        str(ruta_id),
+        puntos,
     )

@@ -1,58 +1,125 @@
 import { useEffect, useState } from 'react'
+import RutaMapaSelector, {
+  distanciaGrados,
+  esCoordenadaValida,
+  normalizarPuntos,
+} from './RutaMapaSelector'
 
-/* eslint-disable react-hooks/set-state-in-effect */
-export default function RutaFormModal({ ruta, onCerrar, onGuardar }) {
-  const [formulario, setFormulario] = useState({ nombre: '', descripcion: '', tipo_servicio: '' })
-  const estadoRuta = ruta ? ruta.estado : 'activa'
-  const estadoConocido = estadoRuta === 'activa' || estadoRuta === 'suspendida'
-  const [barriosDisponibles] = useState([])
-  const [barriosSeleccionados, setBarriosSeleccionados] = useState([])
+const FORM_INICIAL = { nombre: '', descripcion: '', tipo_servicio: '' }
+const DISTANCIA_MINIMA_DUPLICADO = 0.00025
+
+function construirPuntoBarrio(barrio, orden) {
+  return {
+    orden,
+    latitud: Number(Number(barrio.latitud_centro).toFixed(6)),
+    longitud: Number(Number(barrio.longitud_centro).toFixed(6)),
+    tipo_punto: 'paso',
+    barrio_id: barrio.id,
+    etiqueta: barrio.nombre,
+  }
+}
+
+export default function RutaFormModal({ ruta, barriosDisponibles = [], onCerrar, onGuardar }) {
+  const [form, setForm] = useState(FORM_INICIAL)
+  const [barriosSel, setBarriosSel] = useState([])
+  const [puntos, setPuntos] = useState([])
   const [error, setError] = useState(null)
   const [guardando, setGuardando] = useState(false)
 
   useEffect(() => {
-    // El modal sincroniza el formulario con la ruta que se está editando.
-    setFormulario({
+    setForm({
       nombre: ruta?.nombre || '',
       descripcion: ruta?.descripcion || '',
       tipo_servicio: ruta?.tipo_servicio || '',
     })
-    setBarriosSeleccionados(Array.isArray(ruta?.barrios) ? ruta.barrios : [])
+    setBarriosSel(Array.isArray(ruta?.barrios) ? ruta.barrios : [])
+    setPuntos(normalizarPuntos(ruta?.puntos))
     setError(null)
   }, [ruta])
 
-  const cambiarCampo = (event) => {
-    const { name, value } = event.target
-    setFormulario((actual) => ({ ...actual, [name]: value }))
+  const cambiarCampo = (campo) => (e) => {
+    setForm((prev) => ({ ...prev, [campo]: e.target.value }))
   }
 
-  const seleccionarBarrio = (event) => {
-    const barrioId = event.target.value
-    if (!barrioId) return
-    const barrio = barriosDisponibles.find((item) => String(item.id) === barrioId)
-    if (barrio && !barriosSeleccionados.some((item) => String(item.id) === barrioId)) {
-      setBarriosSeleccionados((actuales) => [...actuales, barrio])
+  const sincronizarPuntosYBarrios = (nuevosPuntos) => {
+    const listaNormalizada = normalizarPuntos(nuevosPuntos)
+    setPuntos(listaNormalizada)
+
+    const idsActivos = new Set(
+      listaNormalizada
+        .map((p) => p.barrio_id)
+        .filter((id) => id != null)
+        .map(String),
+    )
+
+    setBarriosSel((prev) => prev.filter((b) => idsActivos.has(String(b.id))))
+  }
+
+  const seleccionarBarrio = (e) => {
+    const id = e.target.value
+    e.target.value = ''
+    if (!id || guardando) return
+
+    const barrio = barriosDisponibles.find((b) => String(b.id) === String(id))
+    if (!barrio) return
+
+    if (!barriosSel.some((b) => String(b.id) === String(barrio.id))) {
+      setBarriosSel((prev) => [...prev, barrio])
     }
-    event.target.value = ''
+
+    if (!esCoordenadaValida(barrio.latitud_centro, barrio.longitud_centro)) return
+
+    const lat = Number(Number(barrio.latitud_centro).toFixed(6))
+    const lng = Number(Number(barrio.longitud_centro).toFixed(6))
+
+    setPuntos((prev) => {
+      const base = normalizarPuntos(prev)
+      const duplicado = base.some(
+        (p) =>
+          (p.barrio_id != null && String(p.barrio_id) === String(barrio.id)) ||
+          distanciaGrados(lat, lng, p.latitud, p.longitud) <= DISTANCIA_MINIMA_DUPLICADO,
+      )
+      if (duplicado) return base
+
+      return normalizarPuntos([...base, construirPuntoBarrio(barrio, base.length + 1)])
+    })
   }
 
-  const eliminarBarrio = (barrioId) => {
-    setBarriosSeleccionados((actuales) => actuales.filter((item) => String(item.id) !== String(barrioId)))
+  const quitarBarrio = (barrioId) => {
+    if (guardando) return
+    setBarriosSel((prev) => prev.filter((x) => String(x.id) !== String(barrioId)))
+    setPuntos((prev) =>
+      normalizarPuntos(prev.filter((p) => String(p.barrio_id) !== String(barrioId))),
+    )
   }
 
-  async function handleSubmit(event) {
-    event.preventDefault()
-    if (!formulario.nombre.trim() || !formulario.tipo_servicio.trim()) {
+  async function handleSubmit(e) {
+    e.preventDefault()
+    if (guardando) return
+
+    if (!form.nombre.trim() || !form.tipo_servicio.trim()) {
       setError('El nombre y el tipo de servicio son obligatorios.')
       return
     }
+
     setGuardando(true)
     setError(null)
+
     try {
+      const puntosListos = normalizarPuntos(puntos)
+      const barrioIds = Array.from(
+        new Set([
+          ...barriosSel.map((b) => b.id).filter((id) => id != null),
+          ...puntosListos.map((p) => p.barrio_id).filter((id) => id != null),
+        ]),
+      )
+
       await onGuardar({
-        nombre: formulario.nombre.trim(),
-        descripcion: formulario.descripcion.trim() || null,
-        tipo_servicio: formulario.tipo_servicio.trim(),
+        nombre: form.nombre.trim(),
+        descripcion: form.descripcion.trim() || null,
+        tipo_servicio: form.tipo_servicio.trim(),
+        barrio_ids: barrioIds,
+        puntos: puntosListos,
       })
     } catch (err) {
       setError(err?.message || 'No fue posible guardar la ruta.')
@@ -63,43 +130,133 @@ export default function RutaFormModal({ ruta, onCerrar, onGuardar }) {
 
   return (
     <div className="tl-rutas-modal-overlay" onClick={onCerrar}>
-      <section className="tl-rutas-modal" role="dialog" aria-modal="true" aria-labelledby="ruta-formulario-titulo" onClick={(event) => event.stopPropagation()}>
+      <section
+        className="tl-rutas-modal"
+        role="dialog"
+        aria-modal="true"
+        onClick={(e) => e.stopPropagation()}
+      >
         <header className="tl-rutas-modal-header">
-          <div><span className="tl-rutas-badge">Gestión de rutas</span><h2 id="ruta-formulario-titulo">{ruta ? 'Editar ruta' : 'Registrar ruta'}</h2></div>
-          <button type="button" className="tl-rutas-modal-close" onClick={onCerrar} aria-label="Cerrar formulario">×</button>
+          <div>
+            <span className="tl-rutas-badge">Gestión de rutas</span>
+            <h2>{ruta ? 'Editar ruta' : 'Registrar ruta'}</h2>
+          </div>
+          <button
+            type="button"
+            className="tl-rutas-modal-close"
+            onClick={onCerrar}
+            disabled={guardando}
+            aria-label="Cerrar formulario"
+          >
+            ×
+          </button>
         </header>
-        {error && <div className="tl-rutas-form-error" role="alert">{error}</div>}
+
+        {error && (
+          <div className="tl-rutas-form-error" role="alert">
+            {error}
+          </div>
+        )}
+
         <form className="tl-rutas-form" onSubmit={handleSubmit}>
           <label htmlFor="ruta-nombre">Nombre de la ruta</label>
-          <input id="ruta-nombre" name="nombre" type="text" value={formulario.nombre} onChange={cambiarCampo} disabled={guardando} autoFocus maxLength={100} placeholder="Ejemplo: Zona Norte - Centro" />
+          <input
+            id="ruta-nombre"
+            name="nombre"
+            type="text"
+            value={form.nombre}
+            onChange={cambiarCampo('nombre')}
+            disabled={guardando}
+            maxLength={100}
+          />
+
           <label htmlFor="ruta-descripcion">Descripción</label>
-          <textarea id="ruta-descripcion" name="descripcion" value={formulario.descripcion} onChange={cambiarCampo} disabled={guardando} maxLength={500} rows="3" placeholder="Ejemplo: Recorrido de recolección de residuos ordinarios." />
+          <textarea
+            id="ruta-descripcion"
+            name="descripcion"
+            value={form.descripcion}
+            onChange={cambiarCampo('descripcion')}
+            disabled={guardando}
+            maxLength={500}
+            rows="3"
+          />
+
           <label htmlFor="ruta-barrios">Barrios y sectores</label>
           <div className="tl-rutas-barrios-control">
-            <select id="ruta-barrios" defaultValue="" onChange={seleccionarBarrio} disabled={guardando || barriosDisponibles.length === 0}>
-            <option value="">{barriosDisponibles.length ? 'Seleccionar barrio' : 'Catálogo de barrios no disponible'}</option>
-              {barriosDisponibles.map((barrio) => <option key={barrio.id} value={barrio.id}>{barrio.nombre}</option>)}
+            <select
+              id="ruta-barrios"
+              defaultValue=""
+              onChange={seleccionarBarrio}
+              disabled={guardando || !barriosDisponibles.length}
+            >
+              <option value="">
+                {barriosDisponibles.length
+                  ? 'Seleccionar barrio'
+                  : 'Catálogo de barrios no disponible'}
+              </option>
+              {barriosDisponibles.map((b) => {
+                const yaSeleccionado = barriosSel.some((sel) => String(sel.id) === String(b.id))
+                return (
+                  <option key={b.id} value={b.id} disabled={yaSeleccionado}>
+                    {yaSeleccionado ? `${b.nombre} (seleccionado)` : b.nombre}
+                  </option>
+                )
+              })}
             </select>
           </div>
-          {barriosSeleccionados.length > 0 ? (
-            <div className="tl-rutas-chips" aria-label="Barrios y sectores seleccionados">
-              {barriosSeleccionados.map((barrio) => (
-                <span className="tl-rutas-chip" key={barrio.id}>
-                  {barrio.nombre}
-                  <button type="button" onClick={() => eliminarBarrio(barrio.id)} disabled={guardando} aria-label={`Eliminar ${barrio.nombre}`}>×</button>
+
+          {barriosSel.length > 0 && (
+            <div className="tl-rutas-chips">
+              {barriosSel.map((b) => (
+                <span className="tl-rutas-chip" key={b.id}>
+                  {b.nombre}
+                  <button
+                    type="button"
+                    onClick={() => quitarBarrio(b.id)}
+                    disabled={guardando}
+                    aria-label={`Quitar ${b.nombre}`}
+                  >
+                    ×
+                  </button>
                 </span>
               ))}
             </div>
-          ) : <p className="tl-rutas-form-helper">No hay barrios asociados disponibles para seleccionar.</p>}
+          )}
+
+          <RutaMapaSelector
+            barriosDisponibles={barriosDisponibles}
+            puntos={puntos}
+            onChangePuntos={sincronizarPuntosYBarrios}
+            disabled={guardando}
+          />
+
           <label htmlFor="ruta-tipo-servicio">Tipo de servicio</label>
-          <input id="ruta-tipo-servicio" name="tipo_servicio" type="text" value={formulario.tipo_servicio} onChange={cambiarCampo} disabled={guardando} maxLength={50} placeholder="Ejemplo: Recolección de residuos ordinarios" />
-          <div className={`tl-rutas-estado ${estadoConocido ? `tl-rutas-estado--${estadoRuta}` : 'tl-rutas-estado--desconocido'}`}>
-            {estadoConocido && <span className="tl-rutas-estado-dot" aria-hidden="true" />}
-            {estadoConocido ? (estadoRuta === 'activa' ? 'Activa' : 'Suspendida') : 'Estado no disponible'}
-          </div>
+          <input
+            id="ruta-tipo-servicio"
+            name="tipo_servicio"
+            type="text"
+            value={form.tipo_servicio}
+            onChange={cambiarCampo('tipo_servicio')}
+            disabled={guardando}
+            maxLength={50}
+          />
+
           <footer className="tl-rutas-modal-actions">
-            <button type="button" className="tl-rutas-btn tl-rutas-btn--secondary" onClick={onCerrar} disabled={guardando}>Cancelar</button>
-            <button type="submit" className="tl-rutas-btn tl-rutas-btn--primary" disabled={guardando}>{guardando ? 'Guardando...' : ruta ? 'Guardar cambios' : 'Registrar ruta'}</button>
+            <button
+              type="button"
+              className="tl-rutas-btn tl-rutas-btn--secondary"
+              onClick={onCerrar}
+              disabled={guardando}
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              className="tl-rutas-btn tl-rutas-btn--primary"
+              disabled={guardando}
+            >
+              {guardando ? 'Guardando...' : ruta ? 'Guardar cambios' : 'Registrar ruta'}
+            </button>
           </footer>
         </form>
       </section>

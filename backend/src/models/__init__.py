@@ -7,6 +7,8 @@ from src.models.token_revocado import TokenRevocado
 from src.models.registro_auditoria import RegistroAuditoria
 from src.models.vehiculo import Vehiculo
 from src.models.ruta import Ruta
+from src.models.barrio import Barrio
+from src.models.ruta_punto import RutaPunto
 from .conductor import Conductor
 
 __all__ = [
@@ -18,4 +20,6 @@ __all__ = [
     "RegistroAuditoria",
     "Vehiculo",
     "Ruta",
+    "Barrio",
+    "RutaPunto",
 ]

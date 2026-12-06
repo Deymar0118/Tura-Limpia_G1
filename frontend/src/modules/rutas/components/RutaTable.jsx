@@ -1,43 +1,107 @@
 function identificarRuta(ruta) {
-  return ruta.id ?? ruta.id_ruta ?? ruta.identificador ?? ''
+  return ruta?.id ?? ruta?.id_ruta ?? ruta?.identificador ?? ''
 }
 
-function formatearNumeroRuta(ruta) {
-  const numero = ruta.numero ?? ruta.codigo
-  if (numero === undefined || numero === null || numero === '') return null
-  return `#${String(numero).replace(/^#/, '').padStart(2, '0')}`
+function formatearNumero(ruta) {
+  const valor = ruta?.numero ?? ruta?.codigo
+  if (valor === undefined || valor === null || String(valor).trim() === '') return null
+  return `#${String(valor).trim().replace(/^#/, '').padStart(2, '0')}`
 }
 
-export default function RutaTable({ rutas, tieneRutas, procesandoId, onConsultar, onEditar, onCambiarEstado }) {
+function estaActiva(ruta) {
+  if (typeof ruta?.estado === 'string') {
+    return ruta.estado.toLowerCase() === 'activa'
+  }
+  return ruta?.is_active !== false
+}
+
+export default function RutaTable({
+  rutas,
+  tieneRutas,
+  procesandoId,
+  onConsultar,
+  onEditar,
+  onCambiarEstado,
+}) {
   if (!rutas) {
-    return <div className="tl-rutas-vacio"><p>Cargando rutas...</p></div>
+    return (
+      <div className="tl-rutas-vacio">
+        <p>Cargando rutas...</p>
+      </div>
+    )
   }
 
   if (!rutas.length) {
-    return <div className="tl-rutas-vacio"><div className="tl-rutas-vacio-icon" aria-hidden="true">⌖</div><h2>{tieneRutas ? 'No se encontraron rutas asignadas' : 'No se han registrado rutas por el momento'}</h2><p>{tieneRutas ? 'Prueba con otro criterio de búsqueda.' : 'Las rutas registradas aparecerán aquí.'}</p></div>
+    return (
+      <div className="tl-rutas-vacio">
+        <div className="tl-rutas-vacio-icon" aria-hidden="true">⌖</div>
+        <h2>
+          {tieneRutas ? 'No se encontraron rutas asignadas' : 'No se han registrado rutas por el momento'}
+        </h2>
+        <p>{tieneRutas ? 'Prueba con otro criterio de búsqueda.' : 'Las rutas registradas aparecerán aquí.'}</p>
+      </div>
+    )
   }
 
   return (
     <div className="tl-rutas-table-card">
       <table className="tl-rutas-table">
         <thead>
-          <tr><th>Ruta</th><th>Tipo de servicio</th><th>Estado</th><th className="tl-rutas-acciones-heading">Acciones</th></tr>
+          <tr>
+            <th>Ruta</th>
+            <th>Tipo de servicio</th>
+            <th>Estado</th>
+            <th className="tl-rutas-acciones-heading">Acciones</th>
+          </tr>
         </thead>
         <tbody>
           {rutas.map((ruta, index) => {
-            const identificador = identificarRuta(ruta)
-            const numeroFormateado = formatearNumeroRuta(ruta)
-            const ocupado = procesandoId === identificador
-            const activa = ruta.is_active !== false
+            const id = identificarRuta(ruta)
+            const numero = formatearNumero(ruta)
+            const ocupado = procesandoId != null && procesandoId === id
+            const activa = estaActiva(ruta)
+
             return (
-              <tr key={identificador || index} className={!activa ? 'tl-rutas-fila--inactiva' : ''} onClick={() => onConsultar(ruta)}>
-                <td><strong>{numeroFormateado && <span className="tl-rutas-numero">{numeroFormateado} · </span>}{ruta.nombre || 'Sin nombre registrado'}</strong></td>
+              <tr
+                key={id || `ruta-${index}`}
+                className={!activa ? 'tl-rutas-fila--inactiva' : ''}
+                onClick={() => onConsultar?.(ruta)}
+              >
+                <td>
+                  <strong>
+                    {numero && <span className="tl-rutas-numero">{numero} · </span>}
+                    {ruta.nombre || 'Sin nombre registrado'}
+                  </strong>
+                </td>
                 <td>{ruta.tipo_servicio || 'Sin tipo de servicio'}</td>
-                <td><span className={`tl-rutas-estado tl-rutas-estado--${activa ? 'activa' : 'suspendida'}`}><span className="tl-rutas-estado-dot" aria-hidden="true" />{activa ? 'Activa' : 'Suspendida'}</span></td>
+                <td>
+                  <span className={`tl-rutas-estado tl-rutas-estado--${activa ? 'activa' : 'suspendida'}`}>
+                    <span className="tl-rutas-estado-dot" aria-hidden="true" />
+                    {activa ? 'Activa' : 'Suspendida'}
+                  </span>
+                </td>
                 <td className="tl-rutas-acciones-cell">
                   <div className="tl-rutas-acciones">
-                    <button type="button" className="tl-rutas-btn tl-rutas-btn--edit" onClick={(event) => { event.stopPropagation(); onEditar(ruta) }} disabled={ocupado}>Editar</button>
-                    <button type="button" className={`tl-rutas-btn ${activa ? 'tl-rutas-btn--suspend' : 'tl-rutas-btn--activate'}`} onClick={(event) => { event.stopPropagation(); onCambiarEstado(ruta) }} disabled={ocupado}>
+                    <button
+                      type="button"
+                      className="tl-rutas-btn tl-rutas-btn--edit"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        onEditar?.(ruta)
+                      }}
+                      disabled={ocupado}
+                    >
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      className={`tl-rutas-btn ${activa ? 'tl-rutas-btn--suspend' : 'tl-rutas-btn--activate'}`}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        onCambiarEstado?.(ruta)
+                      }}
+                      disabled={ocupado}
+                    >
                       {ocupado ? 'Procesando...' : activa ? 'Suspender' : 'Activar'}
                     </button>
                   </div>

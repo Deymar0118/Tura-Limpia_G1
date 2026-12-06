@@ -1,5 +1,6 @@
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from src.models.ruta import Ruta
 
@@ -9,23 +10,19 @@ class RutaRepository:
         self.db = db
 
     async def create_ruta(self, ruta: Ruta) -> Ruta:
-        # SQLite no genera Identity en una columna INTEGER independiente de la
-        # clave primaria. MAX(numero) + 1 es deliberadamente una solución local
-        # y no es segura ante inserciones simultáneas.
         if self.db.get_bind().dialect.name == "sqlite":
             ultimo_numero = await self.db.scalar(select(func.max(Ruta.numero)))
             ruta.numero = (ultimo_numero or 0) + 1
 
         self.db.add(ruta)
         await self.db.commit()
-        await self.db.refresh(ruta)
-        return ruta
+        return await self.find_ruta_by_id(ruta.id)
 
     async def get_all_rutas(
         self,
         estado: str | None = None,
     ) -> list[Ruta]:
-        stmt = select(Ruta)
+        stmt = select(Ruta).options(selectinload(Ruta.puntos))
 
         if estado is not None:
             stmt = stmt.where(Ruta.estado == estado)
@@ -42,7 +39,7 @@ class RutaRepository:
         limit: int = 50,
     ) -> tuple[list[Ruta], int]:
         count_stmt = select(func.count()).select_from(Ruta)
-        stmt = select(Ruta)
+        stmt = select(Ruta).options(selectinload(Ruta.puntos))
 
         if estado is not None:
             count_stmt = count_stmt.where(Ruta.estado == estado)
@@ -64,7 +61,11 @@ class RutaRepository:
         self,
         ruta_id: str,
     ) -> Ruta | None:
-        stmt = select(Ruta).where(Ruta.id == ruta_id)
+        stmt = (
+            select(Ruta)
+            .options(selectinload(Ruta.puntos))
+            .where(Ruta.id == ruta_id)
+        )
 
         result = await self.db.execute(stmt)
         return result.scalar_one_or_none()
@@ -74,5 +75,4 @@ class RutaRepository:
         ruta: Ruta,
     ) -> Ruta:
         await self.db.commit()
-        await self.db.refresh(ruta)
-        return ruta
+        return await self.find_ruta_by_id(ruta.id)

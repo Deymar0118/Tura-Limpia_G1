@@ -1,6 +1,7 @@
 import { apiClient } from '../../../shared/api/apiClient'
 
 const BASE_URL = '/rutas'
+const BARRIOS_URL = '/barrios'
 
 export const ESTADOS_RUTA = Object.freeze({
   ACTIVA: 'activa',
@@ -16,10 +17,27 @@ export function obtenerMensajeRuta(error) {
 }
 
 export function adaptarRuta(ruta) {
+  const puntosOrdenados = Array.isArray(ruta?.puntos)
+    ? [...ruta.puntos].sort((a, b) => Number(a.orden) - Number(b.orden))
+    : []
+
+  const barriosDerivados = []
+  const vistos = new Set()
+  for (const punto of puntosOrdenados) {
+    if (punto.barrio && !vistos.has(String(punto.barrio.id))) {
+      vistos.add(String(punto.barrio.id))
+      barriosDerivados.push(punto.barrio)
+    }
+  }
+
   return {
     ...ruta,
     identificador: ruta.id,
     is_active: ruta.estado === ESTADOS_RUTA.ACTIVA,
+    puntos: puntosOrdenados,
+    barrios: Array.isArray(ruta?.barrios) && ruta.barrios.length > 0
+      ? ruta.barrios
+      : barriosDerivados,
   }
 }
 
@@ -51,4 +69,42 @@ export async function cambiarEstadoRuta(idRuta, estado) {
     metodo: 'PATCH',
     body: { estado },
   }))
+}
+
+export async function listarBarrios({ offset = 0, limit = 50 } = {}) {
+  const safeOffset = Math.max(0, parseInt(offset, 10) || 0)
+  const safeLimit = Math.min(100, Math.max(1, parseInt(limit, 10) || 50))
+  const data = await apiClient(BARRIOS_URL, {
+    metodo: 'GET',
+    query: {
+      offset: safeOffset,
+      limit: safeLimit,
+    },
+  })
+
+  return {
+    items: data?.items || [],
+    total: data?.total ?? (data?.items?.length || 0),
+    has_next: Boolean(data?.has_next),
+  }
+}
+
+export async function listarBarriosActivos({ offset = 0, limit = 50 } = {}) {
+  const data = await listarBarrios({ offset, limit })
+  return (data.items || []).filter((barrio) => barrio.is_active !== false)
+}
+
+export async function registrarBarrio(datos) {
+  return apiClient(BARRIOS_URL, { metodo: 'POST', body: datos })
+}
+
+export async function actualizarBarrio(barrioId, datos) {
+  return apiClient(`${BARRIOS_URL}/${barrioId}`, { metodo: 'PUT', body: datos })
+}
+
+export async function cambiarEstadoBarrio(barrioId, isActive) {
+  return apiClient(`${BARRIOS_URL}/${barrioId}/estado`, {
+    metodo: 'PATCH',
+    body: { is_active: Boolean(isActive) },
+  })
 }

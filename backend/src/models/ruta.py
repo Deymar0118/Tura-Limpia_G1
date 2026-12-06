@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     CheckConstraint,
@@ -10,9 +11,12 @@ from sqlalchemy import (
     func,
     text,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.core.database import Base
+
+if TYPE_CHECKING:
+    from .ruta_punto import RutaPunto
 
 
 class Ruta(Base):
@@ -72,3 +76,5 @@ class Ruta(Base):
         onupdate=func.now(),
         default=None,
     )
+
+    puntos: Mapped[list["RutaPunto"]] = relationship("RutaPunto", back_populates="ruta", cascade="all, delete-orphan", order_by="RutaPunto.orden")

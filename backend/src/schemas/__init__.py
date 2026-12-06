@@ -32,3 +32,10 @@ from .ruta import (
     RutaResponse,
     RutaPaginadaResponse,
 )
+from .barrio import (
+    BarrioCreate,
+    BarrioUpdate,
+    BarrioEstadoUpdate,
+    BarrioResponse,
+    BarrioPaginadoResponse,
+)
