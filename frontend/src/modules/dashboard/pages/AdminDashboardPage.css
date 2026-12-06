@@ -19,67 +19,79 @@
 
 /* Welcome Banner */
 .admin-welcome-banner {
-  background-color: #e0f2fe;
-  border: 1px solid #bae6fd;
-  border-radius: 16px;
-  padding: 32px;
-  color: #0369a1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 4px 20px rgba(2, 132, 199, 0.08);
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.65rem;
+  border: 1px solid #bae0f7;
+  border-radius: var(--radius-card, 1.25rem);
+  background: linear-gradient(115deg, #e8f4fc 0%, #eef8fe 55%, #dff1fc 100%);
+  box-shadow: 0 10px 26px rgba(11, 37, 69, 0.05);
 }
 
 .admin-welcome-banner::after {
   content: '';
   position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(2, 132, 199, 0.15) 0%, transparent 70%);
-  border-radius: 50%;
+  top: -36px;
+  right: -24px;
+  width: 210px;
+  height: 210px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(2, 132, 199, 0.24) 0%,
+    rgba(56, 189, 248, 0.12) 48%,
+    rgba(255, 255, 255, 0) 75%
+  );
   pointer-events: none;
 }
 
+.admin-welcome-text {
+  position: relative;
+  z-index: 1;
+}
+
 .admin-welcome-text h1 {
-  font-size: 1.6rem;
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display, 'Manrope', sans-serif);
+  font-size: 1.7rem;
   font-weight: 800;
-  margin: 0 0 8px;
-  letter-spacing: -0.02em;
-  color: #0369a1;
+  color: var(--color-text-main, #0b2545);
+  letter-spacing: -0.015em;
 }
 
 .admin-welcome-text p {
-  font-size: 0.95rem;
-  color: #075985;
-  max-width: 650px;
   margin: 0;
-  line-height: 1.5;
+  max-width: 66ch;
+  color: var(--color-text-body, #086a83);
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .admin-welcome-badge {
-  background: #ffffff;
-  border: 1px solid #7dd3fc;
-  color: #0369a1;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #b8e6d3;
+  border-radius: 999px;
+  background: var(--color-surface, #ffffff);
+  color: var(--color-tl-green-dark, #046d4f);
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(11, 37, 69, 0.04);
 }
 
 .admin-welcome-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #0284c7;
-  box-shadow: 0 0 8px #0284c7;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: var(--color-btn-bg, #10b981);
 }
 
 /* Section Header */
@@ -100,6 +112,44 @@
   font-size: 0.88rem;
   color: #64748b;
   margin: 0;
+}
+
+.admin-stats-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.05rem;
+  border: 1px solid #c5deed;
+  border-radius: var(--radius-control, 0.75rem);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-text-main, #0b2545);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+}
+
+.admin-stats-refresh:hover:not(:disabled) {
+  border-color: #93c5fd;
+  background: #f4fafe;
+  box-shadow: 0 3px 8px rgba(11, 37, 69, 0.08);
+  transform: translateY(-1px);
+}
+
+.admin-stats-refresh:focus-visible {
+  outline: 3px solid rgba(0, 119, 182, 0.2);
+  outline-offset: 2px;
+}
+
+.admin-stats-refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 /* Stats Section & Grid */
@@ -318,11 +368,11 @@
   }
 
   .admin-welcome-banner {
-    padding: 24px 20px;
+    padding: 1.25rem;
   }
 
   .admin-welcome-text h1 {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
   }
 
   .admin-stats-grid {
@@ -351,23 +401,4 @@
     font-weight: 600;
   }
 
-  .admin-stats-refresh {
-    padding: 8px 16px;
-    border: 1px solid var(--color-btn-bg);
-    border-radius: 10px;
-    background: #ffffff;
-    color: var(--color-tl-green-dark);
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .admin-stats-refresh:hover:not(:disabled) {
-    background: var(--color-btn-bg);
-    color: #ffffff;
-  }
-
-  .admin-stats-refresh:disabled {
-    opacity: 0.6;
-    cursor: wait;
-  }
 }

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { RefreshCw } from 'lucide-react'
 import { getSession } from '../../../app/session'
 import { cargarMetricasAdmin } from '../services/dashboardService'
 import './AdminDashboardPage.css'
@@ -95,6 +96,7 @@ function AdminDashboardPage() {
                 onClick={() => setRecarga((n) => n + 1)}
                 disabled={cargandoMetricas}
               >
+                <RefreshCw className="admin-stats-refresh-icon" size={16} aria-hidden="true" />
                 {cargandoMetricas ? 'Actualizando...' : 'Actualizar'}
               </button>
             </div>

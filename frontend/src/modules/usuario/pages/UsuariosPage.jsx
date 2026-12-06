@@ -167,23 +167,25 @@ export default function UsuariosPage() {
 
   return (
     <section className="usuarios-page">
-      <header className="usuarios-page-header">
+      <header className="tl-conductores-header">
         <div>
-          <span className="usuarios-badge-modulo">Administración de accesos</span>
+          <span className="tl-conductores-badge">Administración de accesos</span>
           <h1>Gestión de Usuarios</h1>
           <p>
             Administra cuentas registradas, perfiles operativos asignados y estado de acceso al sistema.
           </p>
         </div>
 
-        <button
-          type="button"
-          className="btn-recargar-usuarios"
-          onClick={() => cargarUsuarios()}
-          disabled={cargando}
-        >
-          Actualizar
-        </button>
+        <div className="tl-conductores-header-acciones">
+          <button
+            type="button"
+            className="tl-btn-secundario"
+            onClick={() => cargarUsuarios()}
+            disabled={cargando}
+          >
+            Actualizar
+          </button>
+        </div>
       </header>
 
       {alerta && (

@@ -199,8 +199,7 @@ function VehiculosPage() {
             </div>
             <h1>Parque Automotor de Aseo</h1>
             <p>
-              Supervisa y administra los camiones compactadores, volquetas y vehículos de recolección
-              asignados al servicio en Buenaventura.
+              Supervisa y administra los camiones compactadores, volquetas y vehículos de recolección asignados al servicio en Buenaventura.
             </p>
           </div>
         </header>
