@@ -12,7 +12,6 @@ from src.repository import (
     RutaRepository,
     BarrioRepository,
     ConductorRepository,
-    BarrioRepository,
     RutaPuntoRepository,
 )
 from src.services import (
@@ -57,9 +56,11 @@ def get_dashboard_service(
     db: AsyncSession = Depends(get_db),
 ) -> DashboardService:
     usuario_repo = UsuarioRepository(db)
+    vehiculo_repo = VehiculoRepository(db)
 
     return DashboardService(
-        usuario_repository=usuario_repo
+        usuario_repository=usuario_repo,
+        vehiculo_repository=vehiculo_repo,
     )
 
 def get_vehiculo_service(

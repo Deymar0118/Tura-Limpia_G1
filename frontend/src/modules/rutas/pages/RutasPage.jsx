@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { requiereRol, ROLES } from '../../../app/session'
+import AdminTopbar from '../../dashboard/components/AdminTopbar'
 import {
   actualizarRuta,
   cambiarEstadoRuta,
@@ -8,6 +11,7 @@ import {
   obtenerRuta,
   registrarRuta,
   ESTADOS_RUTA,
+  LIMITE_PAGINACION_RUTAS,
 } from '../services/rutasService'
 import RutaTable from '../components/RutaTable'
 import RutaFilterBar from '../components/RutaFilterBar'
@@ -24,6 +28,7 @@ export default function RutasPage({
   onActualizar,
   onCambiarEstado,
 }) {
+  const puedeGestionar = requiereRol([ROLES.ADMIN, ROLES.GERENTE])
   const [vistaActiva, setVistaActiva] = useState('rutas')
   const [rutas, setRutas] = useState(initialRutas || [])
   const [barriosDisponibles, setBarriosDisponibles] = useState([])
@@ -35,11 +40,11 @@ export default function RutasPage({
   const [procesandoId, setProcesandoId] = useState(null)
   const [error, setError] = useState(null)
   const [notificacion, setNotificacion] = useState(null)
-  const limit = 50
+  const limit = LIMITE_PAGINACION_RUTAS
 
   const cargarBarrios = useCallback(async () => {
     try {
-      const activos = await listarBarriosActivos({ offset: 0, limit: 100 })
+      const activos = await listarBarriosActivos({ offset: 0, limit: LIMITE_PAGINACION_RUTAS })
       setBarriosDisponibles(activos)
     } catch {
       setBarriosDisponibles([])
@@ -51,7 +56,7 @@ export default function RutasPage({
     setError(null)
     try {
       const [data] = await Promise.all([
-        listarRutas({ offset: 0, limit }),
+        listarRutas({ offset: 0, limit: LIMITE_PAGINACION_RUTAS }),
         cargarBarrios(),
       ])
       setRutas(data.items)
@@ -96,6 +101,7 @@ export default function RutasPage({
   }
 
   const guardarRuta = async (datos) => {
+    if (!puedeGestionar) return
     setError(null)
     try {
       const identificador = modal?.ruta?.id
@@ -115,11 +121,14 @@ export default function RutasPage({
       )
       cerrarModal()
     } catch (err) {
-      setError(obtenerMensajeRuta(err))
+      const mensaje = obtenerMensajeRuta(err)
+      setError(mensaje)
+      throw new Error(mensaje, { cause: err })
     }
   }
 
   const cambiarEstado = async (ruta) => {
+    if (!puedeGestionar) return
     setProcesandoId(ruta.id)
     setError(null)
     const nuevoEstado =
@@ -153,12 +162,14 @@ export default function RutasPage({
     }
   }
 
-  if (vistaActiva === 'barrios') {
+  if (puedeGestionar && vistaActiva === 'barrios') {
     return <BarriosRutaPage onVolverARutas={volverARutas} />
   }
 
   return (
-    <section className="tl-rutas-page">
+    <>
+      {!puedeGestionar && <AdminTopbar />}
+      <section className="tl-rutas-page">
       {notificacion && (
         <div
           className={`tl-rutas-alerta tl-rutas-alerta--${notificacion.tipo}`}
@@ -179,23 +190,39 @@ export default function RutasPage({
         <div>
           <span className="tl-rutas-badge">Operación y territorio</span>
           <h1>Territorio y Rutas</h1>
-          <p>Consulta y administra las rutas registradas en el sistema.</p>
+          <p>
+            {puedeGestionar
+              ? 'Consulta y administra las rutas registradas en el sistema.'
+              : 'Consulta las rutas de recolección y sus recorridos en Buenaventura.'}
+          </p>
         </div>
         <div className="tl-rutas-acciones">
-          <button
-            type="button"
-            className="tl-rutas-btn tl-rutas-btn--secondary"
-            onClick={() => setVistaActiva('barrios')}
-          >
-            Gestionar barrios
-          </button>
-          <button
-            type="button"
-            className="tl-rutas-btn tl-rutas-btn--primary"
-            onClick={() => setModal({ tipo: 'formulario' })}
-          >
-            + Registrar ruta
-          </button>
+          {puedeGestionar ? (
+            <>
+              <button
+                type="button"
+                className="tl-rutas-btn tl-rutas-btn--secondary"
+                onClick={() => setVistaActiva('barrios')}
+              >
+                Gestionar barrios
+              </button>
+              <button
+                type="button"
+                className="tl-rutas-btn tl-rutas-btn--primary"
+                onClick={() => setModal({ tipo: 'formulario' })}
+              >
+                + Registrar ruta
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/dashboard"
+              className="tl-rutas-btn tl-rutas-btn--secondary"
+              style={{ textDecoration: 'none' }}
+            >
+              Volver al inicio
+            </Link>
+          )}
         </div>
       </header>
 
@@ -227,9 +254,10 @@ export default function RutasPage({
         rutas={cargando ? null : rutasFiltradas}
         tieneRutas={rutas.length > 0}
         procesandoId={procesandoId}
+        puedeGestionar={puedeGestionar}
         onConsultar={consultarRuta}
-        onEditar={(ruta) => setModal({ tipo: 'formulario', ruta })}
-        onCambiarEstado={cambiarEstado}
+        onEditar={puedeGestionar ? (ruta) => setModal({ tipo: 'formulario', ruta }) : undefined}
+        onCambiarEstado={puedeGestionar ? cambiarEstado : undefined}
       />
 
       <footer className="tl-rutas-footer">
@@ -244,11 +272,15 @@ export default function RutasPage({
         <RutaDetalleModal
           ruta={modal.ruta}
           onCerrar={cerrarModal}
-          onEditar={() => setModal({ tipo: 'formulario', ruta: modal.ruta })}
+          onEditar={
+            puedeGestionar
+              ? () => setModal({ tipo: 'formulario', ruta: modal.ruta })
+              : undefined
+          }
         />
       )}
 
-      {modal?.tipo === 'formulario' && (
+      {puedeGestionar && modal?.tipo === 'formulario' && (
         <RutaFormModal
           ruta={modal.ruta}
           barriosDisponibles={barriosDisponibles}
@@ -257,5 +289,6 @@ export default function RutasPage({
         />
       )}
     </section>
+    </>
   )
 }

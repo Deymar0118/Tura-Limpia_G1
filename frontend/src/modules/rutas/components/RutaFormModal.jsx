@@ -32,10 +32,19 @@ export default function RutaFormModal({ ruta, barriosDisponibles = [], onCerrar,
       descripcion: ruta?.descripcion || '',
       tipo_servicio: ruta?.tipo_servicio || '',
     })
-    setBarriosSel(Array.isArray(ruta?.barrios) ? ruta.barrios : [])
+
+    let barriosIniciales = []
+    if (Array.isArray(ruta?.barrios) && ruta.barrios.length > 0) {
+      barriosIniciales = ruta.barrios
+    } else if (Array.isArray(ruta?.barrio_ids) && ruta.barrio_ids.length > 0) {
+      const ids = new Set(ruta.barrio_ids.map(String))
+      barriosIniciales = barriosDisponibles.filter((b) => ids.has(String(b.id)))
+    }
+
+    setBarriosSel(barriosIniciales)
     setPuntos(normalizarPuntos(ruta?.puntos))
     setError(null)
-  }, [ruta])
+  }, [ruta, barriosDisponibles])
 
   const cambiarCampo = (campo) => (e) => {
     setForm((prev) => ({ ...prev, [campo]: e.target.value }))

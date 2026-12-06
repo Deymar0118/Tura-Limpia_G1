@@ -28,6 +28,7 @@ function App() {
           <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
           <Route path="/admin/usuarios" element={<UsuariosPage />} />
           <Route path="/admin/vehiculos" element={<VehiculosPage />} />
+          <Route path="/rutas" element={<RutasPage />} />
           <Route path="/admin/rutas" element={<RutasPage />} />
           <Route path="/admin/rutas/barrios" element={<BarriosRutaPage />} />
 

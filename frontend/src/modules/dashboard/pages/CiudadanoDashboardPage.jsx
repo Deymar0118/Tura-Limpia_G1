@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { getUsuario, ETIQUETA_ROL } from '../../../app/session'
 import AdminTopbar from '../../dashboard/components/AdminTopbar'
 import './CiudadanoDashboardPage.css'
@@ -115,6 +116,12 @@ function CiudadanoDashboardPage() {
                 ciudadanos aún están en construcción y no muestran métricas ni
                 indicadores operativos en esta etapa.
               </div>
+            </div>
+
+            <div className="ciudadano-actions-row">
+              <Link to="/rutas" className="ciudadano-rutas-btn">
+                Consultar rutas y recorridos &rarr;
+              </Link>
             </div>
           </div>
         </section>

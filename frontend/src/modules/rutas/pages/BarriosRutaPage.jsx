@@ -30,7 +30,7 @@ export default function BarriosRutaPage({ onVolverARutas }) {
     setCargando(true)
     setError(null)
     try {
-      const data = await listarBarrios({ offset: 0, limit: 100 })
+      const data = await listarBarrios({ offset: 0, limit: 50 })
       setBarrios(data.items)
     } catch (err) {
       setError(obtenerMensajeRuta(err))

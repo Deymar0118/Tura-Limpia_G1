@@ -41,9 +41,11 @@ export function adaptarRuta(ruta) {
   }
 }
 
-export async function listarRutas({ estado, offset = 0, limit = 50 } = {}) {
+export const LIMITE_PAGINACION_RUTAS = 50
+
+export async function listarRutas({ estado, offset = 0, limit = LIMITE_PAGINACION_RUTAS } = {}) {
   const safeOffset = Math.max(0, parseInt(offset, 10) || 0)
-  const safeLimit = Math.min(100, Math.max(1, parseInt(limit, 10) || 50))
+  const safeLimit = Math.min(LIMITE_PAGINACION_RUTAS, Math.max(1, parseInt(limit, 10) || LIMITE_PAGINACION_RUTAS))
   const data = await apiClient(BASE_URL, {
     metodo: 'GET',
     query: { estado, offset: safeOffset, limit: safeLimit },
@@ -71,9 +73,9 @@ export async function cambiarEstadoRuta(idRuta, estado) {
   }))
 }
 
-export async function listarBarrios({ offset = 0, limit = 50 } = {}) {
+export async function listarBarrios({ offset = 0, limit = LIMITE_PAGINACION_RUTAS } = {}) {
   const safeOffset = Math.max(0, parseInt(offset, 10) || 0)
-  const safeLimit = Math.min(100, Math.max(1, parseInt(limit, 10) || 50))
+  const safeLimit = Math.min(LIMITE_PAGINACION_RUTAS, Math.max(1, parseInt(limit, 10) || LIMITE_PAGINACION_RUTAS))
   const data = await apiClient(BARRIOS_URL, {
     metodo: 'GET',
     query: {
@@ -89,8 +91,9 @@ export async function listarBarrios({ offset = 0, limit = 50 } = {}) {
   }
 }
 
-export async function listarBarriosActivos({ offset = 0, limit = 50 } = {}) {
-  const data = await listarBarrios({ offset, limit })
+export async function listarBarriosActivos({ offset = 0, limit = LIMITE_PAGINACION_RUTAS } = {}) {
+  const safeLimit = Math.min(LIMITE_PAGINACION_RUTAS, Math.max(1, parseInt(limit, 10) || LIMITE_PAGINACION_RUTAS))
+  const data = await listarBarrios({ offset, limit: safeLimit })
   return (data.items || []).filter((barrio) => barrio.is_active !== false)
 }
 

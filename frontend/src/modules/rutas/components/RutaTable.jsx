@@ -19,6 +19,7 @@ export default function RutaTable({
   rutas,
   tieneRutas,
   procesandoId,
+  puedeGestionar = true,
   onConsultar,
   onEditar,
   onCambiarEstado,
@@ -84,26 +85,41 @@ export default function RutaTable({
                   <div className="tl-rutas-acciones">
                     <button
                       type="button"
-                      className="tl-rutas-btn tl-rutas-btn--edit"
+                      className="tl-rutas-btn tl-rutas-btn--secondary"
                       onClick={(e) => {
                         e.stopPropagation()
-                        onEditar?.(ruta)
+                        onConsultar?.(ruta)
                       }}
                       disabled={ocupado}
                     >
-                      Editar
+                      Ver
                     </button>
-                    <button
-                      type="button"
-                      className={`tl-rutas-btn ${activa ? 'tl-rutas-btn--suspend' : 'tl-rutas-btn--activate'}`}
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        onCambiarEstado?.(ruta)
-                      }}
-                      disabled={ocupado}
-                    >
-                      {ocupado ? 'Procesando...' : activa ? 'Suspender' : 'Activar'}
-                    </button>
+                    {puedeGestionar && (
+                      <>
+                        <button
+                          type="button"
+                          className="tl-rutas-btn tl-rutas-btn--edit"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onEditar?.(ruta)
+                          }}
+                          disabled={ocupado}
+                        >
+                          Editar
+                        </button>
+                        <button
+                          type="button"
+                          className={`tl-rutas-btn ${activa ? 'tl-rutas-btn--suspend' : 'tl-rutas-btn--activate'}`}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onCambiarEstado?.(ruta)
+                          }}
+                          disabled={ocupado}
+                        >
+                          {ocupado ? 'Procesando...' : activa ? 'Suspender' : 'Activar'}
+                        </button>
+                      </>
+                    )}
                   </div>
                 </td>
               </tr>
