@@ -8,6 +8,9 @@ const RADIO_BARRIO = 0.015
 const PASO_PX = 120
 
 export function esCoordenadaValida(lat, lng) {
+  if (lat === null || lat === undefined || lat === '' || lng === null || lng === undefined || lng === '') {
+    return false
+  }
   const nLat = Number(lat)
   const nLng = Number(lng)
   return Number.isFinite(nLat) && Number.isFinite(nLng) && Math.abs(nLat) <= 90 && Math.abs(nLng) <= 180
@@ -57,13 +60,10 @@ function buscarBarrioCercano(lat, lng, barrios = []) {
   return mejor && menorDist <= RADIO_BARRIO ? mejor : null
 }
 
-function yaExistePunto(lat, lng, puntos = [], barrioId = null) {
-  return puntos.some((p) => {
-    if (barrioId != null && p.barrio_id != null && String(p.barrio_id) === String(barrioId)) {
-      return true
-    }
-    return distanciaGrados(lat, lng, p.latitud, p.longitud) <= RADIO_PUNTO_DUPLICADO
-  })
+function yaExistePunto(lat, lng, puntos = []) {
+  return puntos.some(
+    (p) => distanciaGrados(lat, lng, p.latitud, p.longitud) <= RADIO_PUNTO_DUPLICADO,
+  )
 }
 
 async function obtenerRutaPorCarretera(coords, signal) {
@@ -148,7 +148,7 @@ export default function RutaMapaSelector({
       if (!esCoordenadaValida(lat, lng)) return
 
       const barrio = buscarBarrioCercano(lat, lng, barriosDisponibles)
-      if (yaExistePunto(lat, lng, listaPuntos, barrio?.id ?? null)) return
+      if (yaExistePunto(lat, lng, listaPuntos)) return
 
       const nuevo = {
         orden: listaPuntos.length + 1,
