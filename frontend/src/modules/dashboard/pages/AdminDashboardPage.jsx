@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { RefreshCw, Truck, UserRound, Wrench } from 'lucide-react'
+import { RefreshCw, Route, Truck, UserRound, Wrench } from 'lucide-react'
 import { getSession } from '../../../app/session'
 import welcomeLandscape from '../../../shared/assets/Emblema ecológico costero con olas y palmeras.png'
 import { cargarMetricasAdmin } from '../services/dashboardService'
@@ -56,6 +56,9 @@ function AdminDashboardPage() {
     { etiqueta: 'Vehículos en Mantenimiento', dato: metricas?.vehiculosMantenimiento, tag: 'Fuera de servicio', color: 'red', claseValor: 'admin-stat-value--red', icon: Wrench },
     { etiqueta: 'Conductores Totales', dato: metricas?.conductoresTotal, tag: 'Registrados', color: 'blue', claseValor: '', icon: UserRound },
     { etiqueta: 'Conductores Activos', dato: metricas?.conductoresActivos, tag: 'Habilitados', color: 'green', claseValor: 'admin-stat-value--green', icon: UserRound },
+    { etiqueta: 'Rutas Totales', dato: metricas?.rutasTotal, tag: 'Registradas', color: 'blue', claseValor: '', icon: Route },
+    { etiqueta: 'Rutas Activas', dato: metricas?.rutasActivas, tag: 'En operación', color: 'green', claseValor: 'admin-stat-value--green', icon: Route },
+    { etiqueta: 'Rutas Suspendidas', dato: metricas?.rutasSuspendidas, tag: 'Sin operar', color: 'red', claseValor: 'admin-stat-value--red', icon: Route },
   ]
 
   return (
@@ -89,7 +92,7 @@ function AdminDashboardPage() {
           <div className="admin-section-header">
             <h2 className="admin-section-title">Resumen Operativo</h2>
             <p className="admin-section-subtitle">
-              Estado general de usuarios, vehículos y conductores en Buenaventura
+              Estado general de usuarios, vehículos, conductores y rutas en Buenaventura
             </p>
             <div className="admin-stats-actions">
               {errorMetricas && (
@@ -169,22 +172,22 @@ function AdminDashboardPage() {
             {tarjetasFlota.map((item) => {
               const Icon = item.icon
               return (
-              <div className={`admin-stat-card admin-stat-card--${item.color}`} key={item.etiqueta}>
-                <div className="admin-stat-header">
-                  <span className="admin-stat-label">{item.etiqueta}</span>
-                  <span className={`admin-stat-icon-wrap admin-stat-icon-wrap--${item.color}`}>
-                    <Icon size={22} strokeWidth={2} aria-hidden="true" />
-                  </span>
+                <div className={`admin-stat-card admin-stat-card--${item.color}`} key={item.etiqueta}>
+                  <div className="admin-stat-header">
+                    <span className="admin-stat-label">{item.etiqueta}</span>
+                    <span className={`admin-stat-icon-wrap admin-stat-icon-wrap--${item.color}`}>
+                      <Icon size={22} strokeWidth={2} aria-hidden="true" />
+                    </span>
+                  </div>
+                  <div className="admin-stat-body">
+                    <span className={`admin-stat-value ${item.claseValor}`}>
+                      {valor(item.dato)}
+                    </span>
+                    <span className={`admin-stat-tag admin-stat-tag--${item.color}`}>
+                      {item.tag}
+                    </span>
+                  </div>
                 </div>
-                <div className="admin-stat-body">
-                  <span className={`admin-stat-value ${item.claseValor}`}>
-                    {valor(item.dato)}
-                  </span>
-                  <span className={`admin-stat-tag admin-stat-tag--${item.color}`}>
-                    {item.tag}
-                  </span>
-                </div>
-              </div>
               )
             })}
           </div>
@@ -211,6 +214,30 @@ function AdminDashboardPage() {
             </div>
             <Link to="/admin/usuarios" className="admin-quick-card__btn">
               Ir a Gestión de Usuarios &rarr;
+            </Link>
+          </div>
+        </section>
+
+        {/* Acceso Rápido al Módulo de Territorio y Rutas */}
+        <section className="admin-quick-access-section">
+          <div className="admin-quick-card">
+            <div className="admin-quick-card__info">
+              <div className="admin-quick-card__icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                  <line x1="8" y1="2" x2="8" y2="18" />
+                  <line x1="16" y1="6" x2="16" y2="22" />
+                </svg>
+              </div>
+              <div>
+                <h3 className="admin-quick-card__title">Territorio y Rutas</h3>
+                <p className="admin-quick-card__desc">
+                  Administra la división territorial de Buenaventura y las rutas de recolección.
+                </p>
+              </div>
+            </div>
+            <Link to="/admin/rutas" className="admin-quick-card__btn">
+              Ir a Rutas &rarr;
             </Link>
           </div>
         </section>
