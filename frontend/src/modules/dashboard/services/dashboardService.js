@@ -30,13 +30,13 @@ const ACCESOS = {
     },
     {
       id: 'admin-territorio',
-      path: '/construccion',
+      path: '/admin/rutas',
       etiqueta: 'Territorio y Rutas',
       descripcion:
         'Administración de la división territorial de Buenaventura y configuración de las rutas de recolección.',
       icono: 'territorio',
-      activo: false,
-      botonTexto: 'Conocer módulo →',
+      activo: true,
+           botonTexto: 'Ir a Rutas →',
     },
     {
       id: 'admin-flota',
@@ -90,5 +90,9 @@ export async function cargarMetricasAdmin() {
 
     conductoresTotal: resumen.conductores?.total,
     conductoresActivos: resumen.conductores?.activos,
+
+        rutasTotal: resumen.rutas?.total,
+        rutasActivas: resumen.rutas?.activas,
+        rutasSuspendidas: resumen.rutas?.suspendidas,
   }
 }
