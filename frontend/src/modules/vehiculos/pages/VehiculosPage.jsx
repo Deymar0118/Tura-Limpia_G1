@@ -4,6 +4,7 @@ import {
   cambiarEstadoVehiculo,
   obtenerMensajeVehiculo,
 } from '../services/vehiculosService'
+import vehiculosLandscape from '../../../shared/assets/Camión de reciclaje junto al puerto.png'
 import VehiculosFilterBar from '../components/VehiculosFilterBar'
 import VehiculosTable from '../components/VehiculosTable'
 import VehiculoFormModal from '../components/VehiculoFormModal'
@@ -202,6 +203,12 @@ function VehiculosPage() {
               Supervisa y administra los camiones compactadores, volquetas y vehículos de recolección asignados al servicio en Buenaventura.
             </p>
           </div>
+          <img
+            className="vehiculos-header__landscape"
+            src={vehiculosLandscape}
+            alt=""
+            aria-hidden="true"
+          />
         </header>
 
         {/* Tarjetas de Métricas Rápidas */}

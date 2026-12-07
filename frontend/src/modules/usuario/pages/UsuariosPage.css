@@ -10,6 +10,117 @@
   margin: 0 auto;
 }
 
+.usuarios-welcome-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  height: 250px;
+  padding: 2rem 2.25rem;
+  border: 1px solid #b9e2ee;
+  border-radius: var(--radius-card, 1.25rem);
+  background:
+    radial-gradient(ellipse at 82% 12%, rgba(255, 255, 255, 0.72), transparent 38%),
+    radial-gradient(ellipse at 75% 100%, rgba(34, 211, 238, 0.18), transparent 48%),
+    linear-gradient(112deg, #e5f8fb 0%, #d9f3f7 54%, #ccecf2 100%);
+  box-shadow: 0 10px 26px rgba(11, 37, 69, 0.06);
+}
+
+.usuarios-welcome-banner::after {
+  content: '';
+  position: absolute;
+  top: -90px;
+  right: 12%;
+  z-index: 0;
+  width: 360px;
+  height: 280px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.usuarios-welcome-text {
+  position: relative;
+  z-index: 3;
+  width: min(56%, 700px);
+}
+
+.usuarios-welcome-text h1 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display, 'Manrope', sans-serif);
+  font-size: clamp(1.75rem, 2.7vw, 2.3rem);
+  font-weight: 800;
+  color: var(--color-text-main, #0b2545);
+  letter-spacing: -0.025em;
+}
+
+.usuarios-welcome-text p {
+  margin: 0;
+  max-width: 62ch;
+  color: #174263;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.usuarios-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
+  padding: 0.32rem 0.82rem;
+  border: 1px solid #c5ebd7;
+  border-radius: 999px;
+  background: rgba(240, 253, 247, 0.94);
+  color: var(--color-tl-green-dark, #046d4f);
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(11, 37, 69, 0.04);
+}
+
+.usuarios-welcome-badge::before {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: var(--color-btn-bg, #10b981);
+}
+
+.usuarios-welcome-text .tl-conductores-header-acciones {
+  margin-top: 1rem;
+}
+
+.usuarios-welcome-landscape {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 1;
+  width: 82%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 12%,
+    rgba(0, 0, 0, 0.16) 27%,
+    rgba(0, 0, 0, 0.55) 43%,
+    #000 58%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 12%,
+    rgba(0, 0, 0, 0.16) 27%,
+    rgba(0, 0, 0, 0.55) 43%,
+    #000 58%,
+    #000 100%
+  );
+}
+
 .usuarios-alerta {
   display: flex;
   align-items: center;
@@ -120,4 +231,82 @@
   height: 1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .usuarios-welcome-text {
+    width: 56%;
+  }
+
+  .usuarios-welcome-landscape {
+    width: 86%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+}
+
+@media (max-width: 768px) {
+  .usuarios-welcome-banner {
+    align-items: flex-start;
+    height: 365px;
+    padding: 1.25rem 1.25rem 165px;
+  }
+
+  .usuarios-welcome-text {
+    width: calc(100% - 78px);
+  }
+
+  .usuarios-welcome-text h1 {
+    font-size: 1.65rem;
+  }
+
+  .usuarios-welcome-text p {
+    max-width: 100%;
+    font-size: 0.94rem;
+  }
+
+  .usuarios-welcome-landscape {
+    inset: auto 0 0;
+    width: 100%;
+    height: 165px;
+    max-width: none;
+    object-fit: contain;
+    object-position: right bottom;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.12) 14%,
+      rgba(0, 0, 0, 0.52) 34%,
+      #000 55%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.12) 14%,
+      rgba(0, 0, 0, 0.52) 34%,
+      #000 55%,
+      #000 100%
+    );
+  }
+}
+
+@media (max-width: 480px) {
+  .usuarios-welcome-banner {
+    height: 370px;
+    padding-bottom: 150px;
+  }
+
+  .usuarios-welcome-text {
+    width: calc(100% - 66px);
+  }
+
+  .usuarios-welcome-text h1 {
+    font-size: 1.45rem;
+  }
+
+  .usuarios-welcome-landscape {
+    height: 150px;
+  }
 }

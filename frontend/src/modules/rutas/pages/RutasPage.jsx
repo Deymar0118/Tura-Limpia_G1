@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { requiereRol, ROLES } from '../../../app/session'
+import rutasLandscape from '../../../shared/assets/Mapa de rutas con camión ecológico.png'
 import AdminTopbar from '../../dashboard/components/AdminTopbar'
 import {
   actualizarRuta,
@@ -186,8 +187,8 @@ export default function RutasPage({
         </div>
       )}
 
-      <header className="tl-rutas-header">
-        <div>
+      <header className="tl-rutas-header rutas-welcome-banner">
+        <div className="rutas-welcome-text">
           <span className="tl-rutas-badge">Operación y territorio</span>
           <h1>Territorio y Rutas</h1>
           <p>
@@ -195,35 +196,43 @@ export default function RutasPage({
               ? 'Consulta y administra las rutas registradas en el sistema.'
               : 'Consulta las rutas de recolección y sus recorridos en Buenaventura.'}
           </p>
-        </div>
-        <div className="tl-rutas-acciones">
-          {puedeGestionar ? (
-            <>
-              <button
-                type="button"
+
+          <div className="tl-rutas-acciones">
+            {puedeGestionar ? (
+              <>
+                <button
+                  type="button"
+                  className="tl-rutas-btn tl-rutas-btn--secondary"
+                  onClick={() => setVistaActiva('barrios')}
+                >
+                  Gestionar barrios
+                </button>
+                <button
+                  type="button"
+                  className="tl-rutas-btn tl-rutas-btn--primary"
+                  onClick={() => setModal({ tipo: 'formulario' })}
+                >
+                  + Registrar ruta
+                </button>
+              </>
+            ) : (
+              <Link
+                to="/dashboard"
                 className="tl-rutas-btn tl-rutas-btn--secondary"
-                onClick={() => setVistaActiva('barrios')}
+                style={{ textDecoration: 'none' }}
               >
-                Gestionar barrios
-              </button>
-              <button
-                type="button"
-                className="tl-rutas-btn tl-rutas-btn--primary"
-                onClick={() => setModal({ tipo: 'formulario' })}
-              >
-                + Registrar ruta
-              </button>
-            </>
-          ) : (
-            <Link
-              to="/dashboard"
-              className="tl-rutas-btn tl-rutas-btn--secondary"
-              style={{ textDecoration: 'none' }}
-            >
-              Volver al inicio
-            </Link>
-          )}
+                Volver al inicio
+              </Link>
+            )}
+          </div>
         </div>
+
+        <img
+          className="rutas-welcome-landscape"
+          src={rutasLandscape}
+          alt=""
+          aria-hidden="true"
+        />
       </header>
 
       {error && (

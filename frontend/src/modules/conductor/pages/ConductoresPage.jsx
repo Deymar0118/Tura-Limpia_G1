@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import conductoresLandscape from '../../../shared/assets/Gestión de Conductores_ Perfil y Volante.png'
 import ConductorTable from '../components/ConductorTable'
 import {
   cambiarEstadoConductor,
@@ -106,33 +107,40 @@ export default function ConductoresPage() {
 
   return (
     <section className="tl-conductores-page">
-      <header className="tl-conductores-header">
-        <div>
+      <header className="tl-conductores-header conductores-welcome-banner">
+        <div className="conductores-welcome-text">
           <span className="tl-conductores-badge">Operación y flota</span>
           <h1>Gestión de Conductores</h1>
           <p>
             Asigna usuarios con rol trabajador como conductores y administra sus licencias y estados.
           </p>
+
+          <div className="tl-conductores-header-acciones">
+            <button
+              type="button"
+              className="tl-btn-secundario"
+              onClick={() => cargarConductores()}
+              disabled={cargando}
+            >
+              Actualizar
+            </button>
+
+            <button
+              type="button"
+              className="tl-btn-primario"
+              onClick={() => navigate('/admin/conductores/registrar')}
+            >
+              + Asignar Conductor
+            </button>
+          </div>
         </div>
 
-        <div className="tl-conductores-header-acciones">
-          <button
-            type="button"
-            className="tl-btn-secundario"
-            onClick={() => cargarConductores()}
-            disabled={cargando}
-          >
-            Actualizar
-          </button>
-
-          <button
-            type="button"
-            className="tl-btn-primario"
-            onClick={() => navigate('/admin/conductores/registrar')}
-          >
-            + Asignar Conductor
-          </button>
-        </div>
+        <img
+          className="conductores-welcome-landscape"
+          src={conductoresLandscape}
+          alt=""
+          aria-hidden="true"
+        />
       </header>
 
       {alerta && (
