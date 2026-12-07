@@ -1,41 +1,51 @@
-# Registro de Evidencias — Entregas 1 y 2
+# Registro de Evidencias — Entregas 1, 2 y 3
 
-Este documento organiza las capturas de pantalla almacenadas en el repositorio (`docs/assets/evidencias/`) y los enlaces de demostración en video, relacionando cada evidencia con el requisito correspondiente de la lista de chequeo.
+Este documento organiza las evidencias técnicas, capturas de pantalla (`docs/assets/evidencias/`) y enlaces de demostración en video del proyecto **Tura Limpia**, relacionando cada artefacto con los requisitos evaluados.
 
 ---
 
 ## 1. Entrega 1 — Autenticación, Migraciones y Seguridad
 
-| Requisito Evaluado                                               | Evidencia Asociada                                 | Enlace / Archivo                                                          |
-| :--------------------------------------------------------------- | :------------------------------------------------- | :------------------------------------------------------------------------ |
-| Migraciones funcionando en una base de datos limpia              | Ejecución limpia de `alembic upgrade head`         | [Ver `docs/verificacion-acceso-admin.md`](./verificacion-acceso-admin.md) |
-| Inicio de sesión operativo y protección de rutas administrativas | Flujo de login admin y bloqueo de rutas protegidas | [Ver `docs/verificacion-acceso-admin.md`](./verificacion-acceso-admin.md) |
+| Requisito Evaluado                                               | Evidencia Asociada                                               | Enlace / Archivo                                                                                                                     |
+| :--------------------------------------------------------------- | :--------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
+| Migraciones funcionando en una base de datos limpia              | Ejecución limpia de `alembic upgrade head`                       | [Ver `docs/verificacion-acceso-admin.md`](./verificacion-acceso-admin.md)                                                            |
+| Inicio de sesión operativo y protección de rutas administrativas | Flujo de login admin y bloqueo de rutas protegidas (`401`/`403`) | [Ver `docs/verificacion-acceso-admin.md`](./verificacion-acceso-admin.md)                                                            |
+| Despliegue funcional de frontend y backend                       | Aplicación en Vercel y Swagger UI en Railway                     | [Frontend](https://tura-limpia-unipacifico.vercel.app/) · [API Docs](https://tura-limpia-unipacifico-production.up.railway.app/docs) |
 
 ---
 
-## 2. Entrega 2 — Vehículos, Conductores, Dashboard y Calidad
+## 2. Entrega 2 — Vehículos, Conductores y Dashboard
 
-### 2.1. Módulo de Vehículos
+| Requisito de la Lista de Chequeo                                                                                   | Evidencia Visual / Enlace                                                    | Archivo / URL                                                                          |
+| :----------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
+| CRUD de vehículos, unicidad de placa y estados (`disponible`, `en servicio`, `mantenimiento`, `fuera de servicio`) | Gestión completa en `/admin/vehiculos` y validaciones HTTP `400`/`409`/`422` | [Release Semana-2](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/Semana-2) |
+| CRUD de conductores, unicidad de documento/licencia y vigencia                                                     | Gestión completa en `/admin/conductores`                                     | [Release Semana-2](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/Semana-2) |
+| Dashboard con indicadores reales de vehículos y conductores                                                        | Vista de `AdminDashboardPage` conectada a `GET /dashboard/resumen`           | [Release Semana-2](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/Semana-2) |
 
-| Requisito de la Lista de Chequeo                                                               | Evidencia Visual                                               | Archivo en GitHub                                                                |
-| :--------------------------------------------------------------------------------------------- | :------------------------------------------------------------- | :------------------------------------------------------------------------------- |
-| Registrar, listar, consultar, editar y desactivar vehículos                                    | Listado, creación, consulta de detalle y edición en interfaz   | ![CRUD Vehículos](./assets/evidencias/e2-vehiculos-crud.png)                     |
-| Validar que la placa no esté repetida                                                          | Mensaje de error en formulario al ingresar placa duplicada     | ![Placa Duplicada](./assets/evidencias/e2-vehiculo-placa-duplicada.png)          |
-| Registrar estado operativo (`disponible`, `en servicio`, `mantenimiento`, `fuera de servicio`) | Selector con los 4 estados operativos y visualización en tabla | ![Estados Vehículos](./assets/evidencias/e2-vehiculo-estados.png)                |
-| Formularios muestran errores de validación comprensibles                                       | Alertas de validación por campos obligatorios o inválidos      | ![Errores Formulario Vehículo](./assets/evidencias/e2-vehiculo-validaciones.png) |
+---
 
-### 2.2. Módulo de Conductores
+## 3. Entrega 3 — Barrios, Rutas en Mapa e Indicadores del Dashboard
 
-| Requisito de la Lista de Chequeo                               | Evidencia Visual                                             | Archivo en GitHub                                                       |
-| :------------------------------------------------------------- | :----------------------------------------------------------- | :---------------------------------------------------------------------- |
-| Registrar, listar, consultar, editar y desactivar conductores  | Vista administrativa de conductores y operaciones CRUD       | ![CRUD Conductores](./assets/evidencias/e2-conductores-crud.png)        |
-| Validar que documento y número de licencia no estén repetidos  | Alerta de validación por documento o licencia duplicados     | ![Duplicados Conductor](./assets/evidencias/e2-conductor-duplicado.png) |
-| Registrar categoría, fecha de vencimiento de licencia y estado | Formulario con categoría, vencimiento y estado del conductor | ![Licencia Conductor](./assets/evidencias/e2-conductor-licencia.png)    |
+### 3.1. Gestión de Barrios y Sectores
 
-### 2.3. Dashboard y Calidad
+| Requisito de la Lista de Chequeo                                                                        | Evidencia Visual / Funcional                                                         | Archivo / Enlace                                                   |
+| :------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------- | :----------------------------------------------------------------- |
+| Registrar, listar, buscar, editar y activar/desactivar barrios (`POST`, `GET`, `PUT`, `PATCH /barrios`) | Vista `/admin/rutas/barrios` con tabla, filtros y modal de registro                  | ![CRUD Barrios](./assets/evidencias/e3-barrios-crud.png)           |
+| Validación de nombre único y coordenadas centrales en mapa                                              | Alerta HTTP `409` ante barrio duplicado y selección de punto en `BarrioMapaSelector` | ![Mapa Barrios](./assets/evidencias/e3-barrio-mapa-validacion.png) |
 
-| Requisito de la Lista de Chequeo                                                          | Evidencia Visual / Enlace                                                                | Archivo / URL                                                        |
-| :---------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------- | :------------------------------------------------------------------- |
-| Mostrar total de vehículos, disponibles, en mantenimiento, total de conductores y activos | Vista del `AdminDashboardPage` con tarjetas de indicadores                               | ![Dashboard Métricas](./assets/evidencias/e2-dashboard-metricas.png) |
-| Indicadores consumen información real y cambian al actualizar datos                       | Demostración en video creando/editando registros y verificando el cambio en el Dashboard | [Ver video de demostración E2E](PEGA_AQUI_LA_URL_DEL_VIDEO)          |
-| Existen pruebas para los endpoints principales                                            | Ejecución de `pytest -v` en consola con pruebas aprobadas                                | ![Pruebas Pytest](./assets/evidencias/e2-pruebas-pytest.png)         |
+### 3.2. Gestión de Rutas y Trazado en Mapa
+
+| Requisito de la Lista de Chequeo                                                                                           | Evidencia Visual / Funcional                                                        | Archivo / Enlace                                               |
+| :------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- | :------------------------------------------------------------- |
+| Registrar, listar, consultar detalle y editar rutas (`POST`, `GET`, `PUT /rutas`) con código consecutivo (`01`, `02`, ...) | Vista `/admin/rutas` con listado, filtros, detalle y formulario modal               | ![CRUD Rutas](./assets/evidencias/e3-rutas-crud.png)           |
+| Trazar recorrido ordenado en mapa (`inicio`, `paso`, `fin`) y asociar barrios activos                                      | `RutaMapaSelector` con polilínea vial OSRM y asociación de barrios                  | ![Mapa Rutas](./assets/evidencias/e3-ruta-mapa-trazado.png)    |
+| Cambiar estado de la ruta (`activa` / `suspendida`) y validar errores                                                      | Botón de activación/suspensión (`PATCH /rutas/{id}/estado`) y alertas de validación | ![Estados Rutas](./assets/evidencias/e3-ruta-estados.png)      |
+| Consulta de rutas en modo solo lectura para roles no administrativos                                                       | Vista `/rutas` desde sesión con rol `ciudadano` sin acciones de edición             | ![Vista Ciudadano](./assets/evidencias/e3-rutas-ciudadano.png) |
+
+### 3.3. Dashboard Actualizado, Despliegue y Calidad
+
+| Requisito de la Lista de Chequeo                                                    | Evidencia Visual / Funcional                                                                 | Archivo / Enlace                                                                       |
+| :---------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
+| Dashboard muestra Rutas Totales, Rutas Activas y Rutas Suspendidas con datos reales | Tarjetas en `AdminDashboardPage` actualizadas tras crear/suspender una ruta                  | ![Dashboard Rutas](./assets/evidencias/e3-dashboard-rutas.png)                         |
+| Migraciones Alembic hasta `9a4c7e2b1d80` y prueba de consecutivo                    | Ejecución de `alembic upgrade head` y `python backend/tests/test_ruta_sqlite_consecutivo.py` | ![Pruebas Rutas](./assets/evidencias/e3-pruebas-rutas.png)                             |
+| Demostración E2E en producción                                                      | Video publicado en el release `semana-3`                                                     | [Release semana-3](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/semana-3) |
