@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import AsignarPerfilModal from '../components/AsignarPerfilModal'
 import ConfirmarQuitarPerfilModal from '../components/ConfirmarQuitarPerfilModal'
 import UsuarioTable from '../components/UsuarioTable'
+import usuariosLandscape from '../../../shared/assets/Gestión de usuarios en ciudad portuaria.png'
 import {
   asignarPerfilUsuario,
   cambiarEstadoUsuario,
@@ -167,25 +168,32 @@ export default function UsuariosPage() {
 
   return (
     <section className="usuarios-page">
-      <header className="tl-conductores-header">
-        <div>
-          <span className="tl-conductores-badge">Administración de accesos</span>
+      <header className="usuarios-welcome-banner">
+        <div className="usuarios-welcome-text">
+          <span className="usuarios-welcome-badge">Administración de accesos</span>
           <h1>Gestión de Usuarios</h1>
           <p>
             Administra cuentas registradas, perfiles operativos asignados y estado de acceso al sistema.
           </p>
+
+          <div className="tl-conductores-header-acciones">
+            <button
+              type="button"
+              className="tl-btn-secundario"
+              onClick={() => cargarUsuarios()}
+              disabled={cargando}
+            >
+              Actualizar
+            </button>
+          </div>
         </div>
 
-        <div className="tl-conductores-header-acciones">
-          <button
-            type="button"
-            className="tl-btn-secundario"
-            onClick={() => cargarUsuarios()}
-            disabled={cargando}
-          >
-            Actualizar
-          </button>
-        </div>
+        <img
+          className="usuarios-welcome-landscape"
+          src={usuariosLandscape}
+          alt=""
+          aria-hidden="true"
+        />
       </header>
 
       {alerta && (
