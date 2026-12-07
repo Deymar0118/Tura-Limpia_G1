@@ -13,9 +13,16 @@ class ConductoresResumen(BaseModel):
     activos: int
 
 
+class RutasResumen(BaseModel):
+    total: int
+    activas: int
+    suspendidas: int
+
+
 class DashboardResumenResponse(BaseModel):
     total: int
     activos: int
     inactivos: int
     vehiculos: VehiculosResumen
     conductores: ConductoresResumen
+    rutas: RutasResumen
