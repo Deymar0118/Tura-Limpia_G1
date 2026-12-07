@@ -5,7 +5,11 @@ from .token_revocado_repository import TokenRevocadoRepository
 from .perfil_repository import PerfilRepository
 from .codigo_verificacion_repository import CodigoVerificacionRepository
 from .vehiculo_repository import VehiculoRepository
+from .ruta_repository import RutaRepository
+from .barrio_repository import BarrioRepository
 from .conductor_repository import ConductorRepository
+from .barrio_repository import BarrioRepository
+from .ruta_punto_repository import RutaPuntoRepository
 
 
 __all__ = [
@@ -15,4 +19,7 @@ __all__ = [
     "PerfilRepository",
     "CodigoVerificacionRepository",
     "VehiculoRepository",
+    "RutaRepository",
+    "BarrioRepository",
+    "ConductorRepository",
 ]

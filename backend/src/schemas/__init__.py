@@ -24,3 +24,18 @@ from .conductor import (
     ConductorEstadoUpdate,
     ConductorPaginadoResponse,
 )
+from .ruta import (
+    EstadoRutaEnum,
+    RutaCreate,
+    RutaUpdate,
+    RutaStatusUpdate,
+    RutaResponse,
+    RutaPaginadaResponse,
+)
+from .barrio import (
+    BarrioCreate,
+    BarrioUpdate,
+    BarrioEstadoUpdate,
+    BarrioResponse,
+    BarrioPaginadoResponse,
+)

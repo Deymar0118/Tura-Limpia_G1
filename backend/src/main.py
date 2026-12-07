@@ -34,6 +34,8 @@ from src.models.perfil import Perfil
 from src.routers.auth import router as auth_router
 from src.routers.dashboard import router as dashboard_router
 from src.routers.vehiculos import router as vehiculos_router
+from src.routers.rutas import router as rutas_router
+from src.routers.barrios import router as barrios_router
 from src.routers.usuarios import router as usuarios_router
 from src.routers.conductor import router as conductor_router
 
@@ -271,6 +273,8 @@ async def security_headers(request: Request, call_next):
 app.include_router(auth_router)
 app.include_router(dashboard_router)
 app.include_router(vehiculos_router)
+app.include_router(rutas_router)
+app.include_router(barrios_router)
 app.include_router(usuarios_router)
 app.include_router(conductor_router)
 

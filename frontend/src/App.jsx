@@ -9,7 +9,8 @@ import ConductorPage from './modules/conductor/pages/ConductoresPage.jsx'
 import RegistrarConductor from './modules/conductor/pages/RegistrarConductor.jsx'
 import EditarConductor from './modules/conductor/pages/EditarConductor.jsx'
 import UsuariosPage from './modules/usuario/pages/UsuariosPage'
-
+import RutasPage from './modules/rutas/pages/RutasPage'
+import BarriosRutaPage from './modules/rutas/pages/BarriosRutaPage'
 
 function App() {
   return (
@@ -27,16 +28,19 @@ function App() {
           <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
           <Route path="/admin/usuarios" element={<UsuariosPage />} />
           <Route path="/admin/vehiculos" element={<VehiculosPage />} />
+          <Route path="/rutas" element={<RutasPage />} />
+          <Route path="/admin/rutas" element={<RutasPage />} />
+          <Route path="/admin/rutas/barrios" element={<BarriosRutaPage />} />
 
-          <Route path="/construccion/flota" element={<Navigate to="/admin/vehiculos" replace />}/>
+          <Route path="/construccion/flota" element={<Navigate to="/admin/vehiculos" replace />} />
           <Route path="/construccion/:modulo" element={<Navigate to="/dashboard" replace />} />
           <Route path="/admin/conductores" element={<ConductorPage />} />
 
-        {/* Rutas de Gestión de Conductores */}
+          {/* Rutas de Gestión de Conductores */}
           <Route path="/admin/conductores/registrar" element={<RegistrarConductor />} />
           <Route path="/admin/conductores/editar/:id" element={<EditarConductor />} />
-
         </Route>
+
         {/* Redirección por defecto */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { RefreshCw, Truck, UserRound, Wrench } from 'lucide-react'
 import { getSession } from '../../../app/session'
+import welcomeLandscape from '../../../shared/assets/Emblema ecológico costero con olas y palmeras.png'
 import { cargarMetricasAdmin } from '../services/dashboardService'
 import './AdminDashboardPage.css'
 
@@ -49,11 +51,11 @@ function AdminDashboardPage() {
   }
 
   const tarjetasFlota = [
-    { etiqueta: 'Vehículos Totales', dato: metricas?.vehiculosTotal, tag: 'Registrados', color: 'amber', claseValor: '' },
-    { etiqueta: 'Vehículos Disponibles', dato: metricas?.vehiculosDisponibles, tag: 'Operativos', color: 'green', claseValor: 'admin-stat-value--green' },
-    { etiqueta: 'Vehículos en Mantenimiento', dato: metricas?.vehiculosMantenimiento, tag: 'Fuera de servicio', color: 'red', claseValor: 'admin-stat-value--red' },
-    { etiqueta: 'Conductores Totales', dato: metricas?.conductoresTotal, tag: 'Registrados', color: 'blue', claseValor: '' },
-    { etiqueta: 'Conductores Activos', dato: metricas?.conductoresActivos, tag: 'Habilitados', color: 'green', claseValor: 'admin-stat-value--green' },
+    { etiqueta: 'Vehículos Totales', dato: metricas?.vehiculosTotal, tag: 'Registrados', color: 'amber', claseValor: '', icon: Truck },
+    { etiqueta: 'Vehículos Disponibles', dato: metricas?.vehiculosDisponibles, tag: 'Operativos', color: 'green', claseValor: 'admin-stat-value--green', icon: Truck },
+    { etiqueta: 'Vehículos en Mantenimiento', dato: metricas?.vehiculosMantenimiento, tag: 'Fuera de servicio', color: 'red', claseValor: 'admin-stat-value--red', icon: Wrench },
+    { etiqueta: 'Conductores Totales', dato: metricas?.conductoresTotal, tag: 'Registrados', color: 'blue', claseValor: '', icon: UserRound },
+    { etiqueta: 'Conductores Activos', dato: metricas?.conductoresActivos, tag: 'Habilitados', color: 'green', claseValor: 'admin-stat-value--green', icon: UserRound },
   ]
 
   return (
@@ -74,6 +76,12 @@ function AdminDashboardPage() {
               Utiliza la barra lateral izquierda para acceder a los módulos de gestión.
             </p>
           </div>
+          <img
+            className="admin-welcome-landscape"
+            src={welcomeLandscape}
+            alt=""
+            aria-hidden="true"
+          />
         </section>
 
         {/* Sección de Métricas y Estadísticas Rápidas */}
@@ -95,13 +103,14 @@ function AdminDashboardPage() {
                 onClick={() => setRecarga((n) => n + 1)}
                 disabled={cargandoMetricas}
               >
+                <RefreshCw className="admin-stats-refresh-icon" size={16} aria-hidden="true" />
                 {cargandoMetricas ? 'Actualizando...' : 'Actualizar'}
               </button>
             </div>
           </div>
 
           <div className="admin-stats-grid">
-            <div className="admin-stat-card">
+            <div className="admin-stat-card admin-stat-card--blue">
               <div className="admin-stat-header">
                 <span className="admin-stat-label">Total Usuarios</span>
                 <span className="admin-stat-icon-wrap admin-stat-icon-wrap--blue">
@@ -121,7 +130,7 @@ function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="admin-stat-card">
+            <div className="admin-stat-card admin-stat-card--green">
               <div className="admin-stat-header">
                 <span className="admin-stat-label">Usuarios Activos</span>
                 <span className="admin-stat-icon-wrap admin-stat-icon-wrap--green">
@@ -139,7 +148,7 @@ function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="admin-stat-card">
+            <div className="admin-stat-card admin-stat-card--red">
               <div className="admin-stat-header">
                 <span className="admin-stat-label">Suspendidos / Inactivos</span>
                 <span className="admin-stat-icon-wrap admin-stat-icon-wrap--red">
@@ -157,17 +166,14 @@ function AdminDashboardPage() {
               </div>
             </div>
 
-            {tarjetasFlota.map((item) => (
-              <div className="admin-stat-card" key={item.etiqueta}>
+            {tarjetasFlota.map((item) => {
+              const Icon = item.icon
+              return (
+              <div className={`admin-stat-card admin-stat-card--${item.color}`} key={item.etiqueta}>
                 <div className="admin-stat-header">
                   <span className="admin-stat-label">{item.etiqueta}</span>
                   <span className={`admin-stat-icon-wrap admin-stat-icon-wrap--${item.color}`}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="1" y="3" width="15" height="13" />
-                      <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-                      <circle cx="5.5" cy="18.5" r="2.5" />
-                      <circle cx="18.5" cy="18.5" r="2.5" />
-                    </svg>
+                    <Icon size={22} strokeWidth={2} aria-hidden="true" />
                   </span>
                 </div>
                 <div className="admin-stat-body">
@@ -179,7 +185,8 @@ function AdminDashboardPage() {
                   </span>
                 </div>
               </div>
-            ))}
+              )
+            })}
           </div>
         </section>
 

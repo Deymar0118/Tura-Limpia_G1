@@ -23,64 +23,109 @@
 
 /* Header Principal */
 .vehiculos-header {
-  background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
-  border: 1px solid #bae6fd;
-  border-radius: 16px;
-  padding: 32px;
-  color: #0369a1;
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(2, 132, 199, 0.08);
+  display: flex;
+  align-items: center;
+  height: 250px;
+  padding: 2rem 2.25rem;
+  border: 1px solid #b9e2ee;
+  border-radius: var(--radius-card, 1.25rem);
+  background:
+    radial-gradient(ellipse at 82% 12%, rgba(255, 255, 255, 0.72), transparent 38%),
+    radial-gradient(ellipse at 75% 100%, rgba(34, 211, 238, 0.18), transparent 48%),
+    linear-gradient(112deg, #e5f8fb 0%, #d9f3f7 54%, #ccecf2 100%);
+  box-shadow: 0 10px 26px rgba(11, 37, 69, 0.06);
 }
 
 .vehiculos-header::after {
   content: '';
   position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 190px;
-  height: 190px;
-  background: radial-gradient(circle, rgba(2, 132, 199, 0.16) 0%, transparent 70%);
-  border-radius: 50%;
+  top: -90px;
+  right: 12%;
+  z-index: 0;
+  width: 360px;
+  height: 280px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5), transparent 70%);
+  filter: blur(10px);
   pointer-events: none;
 }
 
+.vehiculos-header__text {
+  position: relative;
+  z-index: 3;
+  width: min(56%, 700px);
+}
+
 .vehiculos-header__badge {
-  background: #ffffff;
-  border: 1px solid #7dd3fc;
-  color: #0369a1;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
+  padding: 0.32rem 0.82rem;
+  border: 1px solid #c5ebd7;
+  border-radius: 999px;
+  background: rgba(240, 253, 247, 0.94);
+  color: var(--color-tl-green-dark, #046d4f);
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(11, 37, 69, 0.04);
 }
 
 .vehiculos-header__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #0284c7;
-  box-shadow: 0 0 8px #0284c7;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: var(--color-btn-bg, #10b981);
 }
 
 .vehiculos-header h1 {
-  font-size: 1.6rem;
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display, 'Manrope', sans-serif);
+  font-size: clamp(1.75rem, 2.7vw, 2.3rem);
   font-weight: 800;
-  color: #0369a1;
-  margin: 0 0 8px;
-  letter-spacing: -0.02em;
+  color: var(--color-text-main, #0b2545);
+  letter-spacing: -0.025em;
 }
 
 .vehiculos-header p {
-  font-size: 0.95rem;
-  color: #075985;
   margin: 0;
-  max-width: 680px;
-  line-height: 1.5;
+  max-width: 62ch;
+  color: #174263;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.vehiculos-header__landscape {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 1;
+  width: 82%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 12%,
+    rgba(0, 0, 0, 0.16) 27%,
+    rgba(0, 0, 0, 0.55) 43%,
+    #000 58%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 12%,
+    rgba(0, 0, 0, 0.16) 27%,
+    rgba(0, 0, 0, 0.55) 43%,
+    #000 58%,
+    #000 100%
+  );
 }
 
 /* Grilla de Métricas Rápidas */
@@ -1085,11 +1130,46 @@
   }
 
   .vehiculos-header {
-    padding: 24px 20px;
+    align-items: flex-start;
+    height: 365px;
+    padding: 1.25rem 1.25rem 165px;
+  }
+
+  .vehiculos-header__text {
+    width: calc(100% - 78px);
   }
 
   .vehiculos-header h1 {
-    font-size: 1.35rem;
+    font-size: 1.65rem;
+  }
+
+  .vehiculos-header p {
+    max-width: 100%;
+    font-size: 0.94rem;
+  }
+
+  .vehiculos-header__landscape {
+    inset: auto 0 0;
+    width: 100%;
+    height: 165px;
+    object-fit: contain;
+    object-position: right bottom;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.12) 14%,
+      rgba(0, 0, 0, 0.52) 34%,
+      #000 55%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.12) 14%,
+      rgba(0, 0, 0, 0.52) 34%,
+      #000 55%,
+      #000 100%
+    );
   }
 
   .vehiculos-stats-grid {
@@ -1144,5 +1224,34 @@
     left: 16px;
     right: 16px;
     bottom: 16px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .vehiculos-header__text {
+    width: 56%;
+  }
+
+  .vehiculos-header__landscape {
+    width: 86%;
+  }
+}
+
+@media (max-width: 480px) {
+  .vehiculos-header {
+    height: 370px;
+    padding-bottom: 150px;
+  }
+
+  .vehiculos-header__text {
+    width: calc(100% - 66px);
+  }
+
+  .vehiculos-header h1 {
+    font-size: 1.45rem;
+  }
+
+  .vehiculos-header__landscape {
+    height: 150px;
   }
 }

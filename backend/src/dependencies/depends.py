@@ -9,13 +9,18 @@ from src.repository import (
     PerfilRepository,
     CodigoVerificacionRepository,
     VehiculoRepository,
+    RutaRepository,
+    BarrioRepository,
     ConductorRepository,
+    RutaPuntoRepository,
 )
 from src.services import (
     UsuarioService,
     AuthService,
     DashboardService,
     VehiculoService,
+    RutaService,
+    BarrioService,
     ConductorService,
 )
 
@@ -51,9 +56,11 @@ def get_dashboard_service(
     db: AsyncSession = Depends(get_db),
 ) -> DashboardService:
     usuario_repo = UsuarioRepository(db)
+    vehiculo_repo = VehiculoRepository(db)
 
     return DashboardService(
-        usuario_repository=usuario_repo
+        usuario_repository=usuario_repo,
+        vehiculo_repository=vehiculo_repo,
     )
 
 def get_vehiculo_service(
@@ -63,6 +70,29 @@ def get_vehiculo_service(
 
     return VehiculoService(
         vehiculo_repository=vehiculo_repo
+    )
+
+def get_ruta_service(
+    db: AsyncSession = Depends(get_db),
+) -> RutaService:
+    ruta_repo = RutaRepository(db)
+    barrio_repo = BarrioRepository(db)
+    ruta_punto_repo = RutaPuntoRepository(db)
+
+    return RutaService(
+        ruta_repository=ruta_repo,
+        barrio_repository=barrio_repo,
+        ruta_punto_repository=ruta_punto_repo
+    )
+
+
+def get_barrio_service(
+    db: AsyncSession = Depends(get_db),
+) -> BarrioService:
+    barrio_repo = BarrioRepository(db)
+
+    return BarrioService(
+        barrio_repository=barrio_repo
     )
 
 def get_conductor_service(db: AsyncSession = Depends(get_db)) -> ConductorService:

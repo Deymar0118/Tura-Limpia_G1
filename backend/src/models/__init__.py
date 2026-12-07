@@ -6,6 +6,9 @@ from src.models.codigo_verificacion import CodigoVerificacion
 from src.models.token_revocado import TokenRevocado
 from src.models.registro_auditoria import RegistroAuditoria
 from src.models.vehiculo import Vehiculo
+from src.models.ruta import Ruta
+from src.models.barrio import Barrio
+from src.models.ruta_punto import RutaPunto
 from .conductor import Conductor
 
 __all__ = [
@@ -16,4 +19,7 @@ __all__ = [
     "TokenRevocado",
     "RegistroAuditoria",
     "Vehiculo",
+    "Ruta",
+    "Barrio",
+    "RutaPunto",
 ]
