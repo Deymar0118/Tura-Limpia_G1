@@ -178,6 +178,9 @@ class RutaService:
                     detail="El campo puntos no puede ser nulo",
                 )
             puntos_models = await self._construir_puntos(datos.puntos, ruta_id=ruta.id)
+            if ruta.puntos:
+                ruta.puntos.clear()
+                await self.ruta_repository.db.flush()
             ruta.puntos = puntos_models
             cambios.pop("puntos")
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 
@@ -100,7 +100,7 @@ export default function RutaMapaSelector({
   const [trazoVial, setTrazoVial] = useState([])
 
   const bloqueado = Boolean(disabled || soloLectura)
-  const listaPuntos = normalizarPuntos(puntos)
+  const listaPuntos = useMemo(() => normalizarPuntos(puntos), [puntos])
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return

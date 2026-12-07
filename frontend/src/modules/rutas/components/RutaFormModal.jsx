@@ -111,11 +111,16 @@ export default function RutaFormModal({ ruta, barriosDisponibles = [], onCerrar,
       return
     }
 
+    const puntosListos = normalizarPuntos(puntos)
+    if (puntosListos.length < 2) {
+      setError('Selecciona al menos 2 puntos en el mapa (inicio y fin) para trazar la ruta.')
+      return
+    }
+
     setGuardando(true)
     setError(null)
 
     try {
-      const puntosListos = normalizarPuntos(puntos)
       const barrioIds = Array.from(
         new Set([
           ...barriosSel.map((b) => b.id).filter((id) => id != null),
