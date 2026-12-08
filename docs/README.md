@@ -49,6 +49,8 @@ Este directorio reúne la documentación técnica, funcional y de evidencias del
 
 ### Verificación de la Entrega 3
 
+Las credenciales de demostración se deben solicitar al líder por Teams. No deben guardarse en este repositorio.
+
 1. **Acceso y despliegue:** Ingresar a [https://tura-limpia-unipacifico.vercel.app/login](https://tura-limpia-unipacifico.vercel.app/login) con las credenciales de administrador y confirmar el acceso al panel en `/dashboard`.
 2. **Gestión de barrios y sectores:** Entrar en **Territorio y Rutas → Gestionar barrios** (`/admin/rutas/barrios`), registrar o editar un barrio con ubicación en el mapa y comprobar que persiste al recargar la página.
 3. **Creación y trazado de rutas en mapa:** Volver a **Territorio y Rutas** (`/admin/rutas`), pulsar **+ Registrar ruta**, completar nombre, descripción y tipo de servicio, marcar al menos dos puntos en el mapa de Buenaventura (inicio a fin) y guardar.

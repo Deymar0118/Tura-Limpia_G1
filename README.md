@@ -212,3 +212,55 @@ Los aportes se describen a partir de cambios identificables en commits y Pull Re
 | Santiago Andres Guarnizo | [sagp3](https://github.com/sagp3) | Implementación del backend del módulo de vehículos y sus validaciones, incluida la información de año y ciudad de matrícula. | [gestión de vehículos](https://github.com/Deymar0118/Tura-Limpia_G1/commit/fcce70f), [validaciones de matrícula](https://github.com/Deymar0118/Tura-Limpia_G1/commit/f2b5610) |
 | Ildemar Molano Castillo | [ildemar218](https://github.com/ildemar218) | Implementación del resumen del dashboard en el backend con métricas de vehículos y conductores. | [resumen del dashboard](https://github.com/Deymar0118/Tura-Limpia_G1/commit/9f7b5c1) |
 | Frank Viveros Barros | [frankbarros29](https://github.com/frankbarros29) | Estructura inicial del manual funcional y la matriz de evidencias. | [documentación funcional](https://github.com/Deymar0118/Tura-Limpia_G1/commit/9ac328c) |
+
+## Entrega 3 — Barrios, rutas y mapa
+
+### Enlaces de la aplicación
+
+- **Repositorio:** [Tura-Limpia_G1](https://github.com/Deymar0118/Tura-Limpia_G1)
+- **Frontend:** [Tura Limpia](https://tura-limpia-unipacifico.vercel.app/)
+- **Backend y documentación de la API:** [Swagger UI](https://tura-limpia-unipacifico-production.up.railway.app/docs)
+- **Release:** pendiente de publicación en GitHub con la etiqueta `semana-3`.
+- **Credenciales de demostración:** el líder las comparte por Teams. No se publican en este repositorio.
+
+### Funcionalidades documentadas
+
+- Gestión de barrios y sectores, con ubicación central en el mapa.
+- Creación, consulta, edición y activación o suspensión de rutas.
+- Selección ordenada de puntos en el mapa, almacenamiento y reconstrucción del recorrido.
+- Indicadores de rutas totales, activas y suspendidas en el dashboard.
+
+### Aportes de integrantes (entrega 3)
+
+La tabla se preparó contrastando los mensajes del chat del equipo con los commits y Pull Requests visibles en GitHub. Los enlaces permiten revisar el trabajo registrado para cada aporte.
+
+| Integrante | GitHub | Aporte en la entrega 3 | Evidencia en GitHub |
+|---|---|---|---|
+| Ivan Arlex Buenaventura | [Ivan-Arlex](https://github.com/Ivan-Arlex) | Backend de barrios y rutas; modelo de puntos del recorrido y persistencia asociada. | [PR #19](https://github.com/Deymar0118/Tura-Limpia_G1/pull/19), [commit `eecfb55`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/eecfb55) |
+| Deymar Andres Ampudia Rivas | [Deymar0118](https://github.com/Deymar0118) | Mapa interactivo para seleccionar y editar puntos de ruta, reconstruir el recorrido y validar el mínimo de puntos. | [PR #19](https://github.com/Deymar0118/Tura-Limpia_G1/pull/19), [commit `f28c83e`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/f28c83e), [commit `01fdc65`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/01fdc65) |
+| Viviana Hurtado | [vivihv013](https://github.com/vivihv013) | Rediseño visual del dashboard y apoyo visual a los módulos operativos y de rutas. | [PR #20](https://github.com/Deymar0118/Tura-Limpia_G1/pull/20), [commit `9693c2e`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/9693c2e) |
+| Luis David Cabezas | [l-Zamas](https://github.com/l-Zamas) | Interfaz frontend para consultar y administrar rutas; ajuste del consecutivo de rutas en SQLite. | [commit `86d5e79`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/86d5e79), [commit `6b71473`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/6b71473), [commit `7790b0b`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/7790b0b) |
+| Harold Stewar Viveros | [hstewart11](https://github.com/hstewart11) | Backend del módulo de rutas, esquemas y migración inicial de la tabla de rutas. | [commit `21248bc`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/21248bc) |
+| Jesus Edwuardo Zapata | [JesusZapata13](https://github.com/JesusZapata13) | Indicadores de rutas en el dashboard y acceso directo al módulo de rutas desde el frontend. | [commit `7ea6219`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/7ea6219) |
+| Leonardo Javier Mercado | [Javimercad](https://github.com/Javimercad) | Documentación de la entrega 3 en el README, organización del índice y corrección de referencias de evidencias. | [PR #25](https://github.com/Deymar0118/Tura-Limpia_G1/pull/25), [commit `e4f3818`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/e4f3818) |
+| Santiago Andres Guarnizo | [sagp3](https://github.com/sagp3) | Mantenimiento del despliegue, según lo reportado por él en el chat del equipo. No se identificó un commit o PR de este aporte en `main`. | Aporte reportado en el chat del equipo; falta respaldo asociado en GitHub. |
+| Ildemar Molano Castillo | [ildemar218](https://github.com/ildemar218) | Lógica backend para calcular los indicadores de rutas totales, activas y suspendidas. | [commit `822f49b`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/822f49b) |
+| Frank Viveros Barros | [frankbarros29](https://github.com/frankbarros29) | Actualización del manual funcional y organización del registro de evidencias de la entrega 3. | [commit `8336032`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/8336032) |
+
+**Pendiente de respaldo:** el mantenimiento del despliegue atribuido a Santiago se informó en el chat, pero no encontramos un PR o commit correspondiente en `main`. Si el profesor requiere que todos los aportes queden visibles en GitHub, agreguen el respaldo del despliegue antes de presentar la entrega.
+
+### Cambios y correcciones posteriores a la entrega 2
+
+- Se ajustó el modelo y el acceso por roles para la consulta de rutas, y se limitó la paginación a 50 registros ([`1dac0b8`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/1dac0b8)).
+- Se corrigieron el trazado en bucle, la edición de puntos y la validación de un mínimo de dos puntos ([`f28c83e`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/f28c83e)).
+- Se permitió asociar varios puntos a un barrio y se validaron coordenadas vacías o nulas ([`01fdc65`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/01fdc65)).
+
+### Pasos de verificación
+
+1. Abrir el [frontend](https://tura-limpia-unipacifico.vercel.app/login) e iniciar sesión con las credenciales compartidas por Teams.
+2. En **Territorio y Rutas**, registrar o consultar un barrio y revisar su ubicación.
+3. Crear una ruta con al menos dos puntos; abrir su detalle y comprobar que el recorrido se reconstruye.
+4. Cambiar el estado de la ruta y revisar los indicadores del dashboard.
+5. Consultar los endpoints de barrios, rutas y dashboard en la [documentación de la API](https://tura-limpia-unipacifico-production.up.railway.app/docs).
+
+El [manual funcional](docs/manual-funcional.md), el [registro de evidencias](docs/evidencias-entregas.md) y los [aportes individuales de la entrega 3](docs/README.md#aportes-de-integrantes-entrega-3) contienen el detalle de operación, evidencias y referencias a los Pull Requests.
