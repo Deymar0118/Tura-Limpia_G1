@@ -23,7 +23,7 @@ Este directorio reúne la documentación técnica, funcional y de evidencias del
 
 - [Manual funcional y operativo (Secciones 4, 5 y 6)](manual-funcional.md): gestión de barrios, rutas, puntos de recorrido en mapa y consulta por rol.
 - [Registro de evidencias — Entregas 1, 2 y 3](evidencias-entregas.md): lista de chequeo y evidencias visuales de la entrega 3.
-- [Release semana-3](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/semana-3): versión publicada y artefactos de la entrega 3.
+- [Release semana-3](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/semana-3): publicación y notas de la entrega 3.
 
 ## Guías visuales del frontend
 

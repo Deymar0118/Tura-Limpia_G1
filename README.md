@@ -220,7 +220,7 @@ Los aportes se describen a partir de cambios identificables en commits y Pull Re
 - **Repositorio:** [Tura-Limpia_G1](https://github.com/Deymar0118/Tura-Limpia_G1)
 - **Frontend:** [Tura Limpia](https://tura-limpia-unipacifico.vercel.app/)
 - **Backend y documentación de la API:** [Swagger UI](https://tura-limpia-unipacifico-production.up.railway.app/docs)
-- **Release:** pendiente de publicación en GitHub con la etiqueta `semana-3`.
+- **Release:** [Semana-3 — Barrios, rutas y mapa](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/semana-3).
 - **Credenciales de demostración:** el líder las comparte por Teams. No se publican en este repositorio.
 
 ### Funcionalidades documentadas
