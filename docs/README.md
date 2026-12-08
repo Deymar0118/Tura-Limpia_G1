@@ -19,11 +19,11 @@ Este directorio reúne la documentación técnica, funcional y de evidencias del
 - [Matriz de requisitos y evidencias (Entregas 1 y 2)](../frontend/docs/matriz-entregables-1-2.md).
 - [Evidencias de la entrega 2](../frontend/docs/evidencias/entrega-2/README.md) y [Release Semana-2](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/Semana-2).
 
-## Entrega 3 — Barrios, rutas en mapa e indicadores del dashboard
+## Índice de documentos por entrega
 
 - [Manual funcional y operativo (Secciones 4, 5 y 6)](manual-funcional.md): gestión de barrios, rutas, puntos de recorrido en mapa y consulta por rol.
 - [Registro de evidencias — Entregas 1, 2 y 3](evidencias-entregas.md): lista de chequeo y evidencias visuales de la entrega 3.
-- [Release semana-3](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/semana-3): versión publicada y artefactos de la entrega 3.
+- **Release semana-3:** pendiente de publicación en GitHub; agregar aquí el enlace directo cuando esté creado.
 
 ## Guías visuales del frontend
 
@@ -35,19 +35,21 @@ Este directorio reúne la documentación técnica, funcional y de evidencias del
 ### Aplicación desplegada y entrega
 
 - **Repositorio:** [Tura-Limpia_G1](https://github.com/Deymar0118/Tura-Limpia_G1)
-- **Release:** [semana-3](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/semana-3)
+- **Release semana-3:** pendiente de publicación en GitHub.
 - **Frontend (Vercel):** [https://tura-limpia-unipacifico.vercel.app/](https://tura-limpia-unipacifico.vercel.app/)
 - **API Backend / Swagger (Railway):** [https://tura-limpia-unipacifico-production.up.railway.app/docs](https://tura-limpia-unipacifico-production.up.railway.app/docs)
 
 ### Funcionalidades incluidas en esta entrega
 
-- **Despliegue y persistencia en producción:** Frontend y backend accesibles públicamente, base de datos PostgreSQL conectada con persistencia tras recargas y variables secretas gestionadas fuera del repositorio.
+- **Disponibilidad de las URL públicas:** frontend y Swagger del backend respondieron con HTTP 200 al revisarlos el 7 de diciembre de 2026. Este chequeo confirma que las páginas responden, pero no verifica por sí solo el inicio de sesión, la persistencia de PostgreSQL ni la configuración de secretos.
 - **Catálogo de barrios y sectores (`/admin/rutas/barrios`):** Creación, listado paginado, búsqueda, edición, activación/desactivación lógica (`is_active`) y selección opcional de coordenadas centrales en mapa interactivo centrado en Buenaventura (`3.8801, -77.0312`).
 - **Gestión de rutas de recolección (`/admin/rutas`):** Creación, listado, consulta de detalle, edición, activación o suspensión (`activa` / `suspendida`), código consecutivo automático (`01`, `02`, ...) y asociación con barrios activos.
 - **Trazado de recorridos en mapa:** Selección ordenada de puntos desde el inicio hasta el final mediante clics en el mapa o asociación de barrios, dibujando, guardando y reconstruyendo el recorrido desde la base de datos.
 - **Dashboard operativo actualizado (`/dashboard`):** Indicadores calculados con datos reales para **Rutas Totales**, **Rutas Activas** y **Rutas Suspendidas**, junto con acceso directo al módulo de rutas.
 
 ### Verificación de la Entrega 3
+
+Las credenciales de demostración se deben solicitar al líder por Teams. No deben guardarse en este repositorio.
 
 1. **Acceso y despliegue:** Ingresar a [https://tura-limpia-unipacifico.vercel.app/login](https://tura-limpia-unipacifico.vercel.app/login) con las credenciales de administrador y confirmar el acceso al panel en `/dashboard`.
 2. **Gestión de barrios y sectores:** Entrar en **Territorio y Rutas → Gestionar barrios** (`/admin/rutas/barrios`), registrar o editar un barrio con ubicación en el mapa y comprobar que persiste al recargar la página.
@@ -60,14 +62,13 @@ Este directorio reúne la documentación técnica, funcional y de evidencias del
 
 | Integrante               | GitHub                                | Aporte en la entrega 3                                                                                                                                               | Referencia                     |
 | ------------------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| Santiago Andres Guarnizo | [sagp3](https://github.com/sagp3)     | Mantenimiento y verificación del despliegue en producción para mantener el frontend, el backend y la base de datos funcionando correctamente (Ítems 1–6).            | Despliegue en Vercel y Railway |
+| Santiago Andres Guarnizo | [sagp3](https://github.com/sagp3)     | Apoyo técnico al mantenimiento del despliegue en Vercel y Railway. La persistencia de datos y el inicio de sesión requieren verificación funcional.                 | Despliegue en Vercel y Railway |
 | Luis David Cabezas       | [l-Zamas](https://github.com/l-Zamas) | Implementación en el frontend de la gestión de barrios/sectores y operaciones de creación, listado, consulta, edición, activación y suspensión de rutas (Ítems 7–9). | Frontend de barrios y rutas    |
-
-| Harold Stewar Viveros | [hstewart11](https://github.com/hstewart11) | Implementación en el backend de la gestión de barrios/sectores y endpoints de creación, listado, consulta, edición, activación y suspensión de rutas (Ítems 7–9). | Backend de barrios y rutas | |
+| Harold Stewar Viveros | [hstewart11](https://github.com/hstewart11) | Implementación en el backend de la gestión de barrios/sectores y endpoints de creación, listado, consulta, edición, activación y suspensión de rutas (Ítems 7–9). | Backend de barrios y rutas |
 | Deymar Andres Ampudia Rivas | [Deymar0118](https://github.com/Deymar0118) | Implementación del mapa centrado en Buenaventura, selección de puntos de inicio a fin y reconstrucción visual del recorrido (Ítems 10–13). | [PR #19](https://github.com/Deymar0118/Tura-Limpia_G1/pull/19), [`f28c83e`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/f28c83e), [`01fdc65`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/01fdc65) |
 | Ivan Arlex Buenaventura | [Ivan-Arlex](https://github.com/Ivan-Arlex) | Implementación backend del mapa, validación de puntos ordenados de inicio a fin y almacenamiento del trazado en la base de datos (Ítems 10–13). | [PR #19](https://github.com/Deymar0118/Tura-Limpia_G1/pull/19), [`eecfb55`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/eecfb55), [`7790b0b`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/7790b0b) |
 | Viviana Hurtado | [vivihv013](https://github.com/vivihv013) | Apoyo en la interfaz del módulo de mapa y rediseño visual global de las vistas operativas (Ítems 10–13). | [PR #20](https://github.com/Deymar0118/Tura-Limpia_G1/pull/20), [`9693c2e`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/9693c2e) |
 | Jesus Edwuardo Zapata | [JesusZapata13](https://github.com/JesusZapata13) | Implementación en el frontend del dashboard de las tarjetas de rutas totales, activas y suspendidas con datos reales y acceso directo al módulo de rutas (Ítems 14–16). | [`7ea6219`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/7ea6219) |
 | Ildemar Molano Castillo | [ildemar218](https://github.com/ildemar218) | Implementación en el backend (`GET /dashboard/resumen`) del cálculo real de rutas totales, activas y suspendidas (Ítems 14–16). | [`822f49b`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/822f49b) |
-| Leonardo Javier Mercado | [Javimercad](https://github.com/Javimercad) | Apoyo en gestión de barrios y rutas (Ítems 7–9), actualización del README con URLs e instrucciones de verificación, revisión de aportes en PRs y cierre del release `semana-3` (Ítems 17–19). | `README.md`, `docs/` |
-| Frank Viveros Barros | [frankbarros29](https://github.com/frankbarros29) | Apoyo en gestión de barrios y rutas (Ítems 7–9), actualización del README con URLs e instrucciones de verificación, manual funcional, evidencias y cierre del release `semana-3` (Ítems 17–19). | `README.md`, `docs/manual-funcional.md`, `docs/evidencias-entregas.md` |
+| Leonardo Javier Mercado | [Javimercad](https://github.com/Javimercad) | Apoyo en gestión de barrios y rutas (Ítems 7–9), documentación de URLs e instrucciones de verificación, y revisión de aportes individuales en los PRs. El release `semana-3` está pendiente de publicación. | `README.md`, `docs/` |
+| Frank Viveros Barros | [frankbarros29](https://github.com/frankbarros29) | Manual funcional, registro de evidencias y actualización de documentación para la entrega 3. El release `semana-3` está pendiente de publicación. | `README.md`, `docs/manual-funcional.md`, `docs/evidencias-entregas.md` |
