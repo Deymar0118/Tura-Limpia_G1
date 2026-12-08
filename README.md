@@ -243,11 +243,11 @@ La tabla se preparó contrastando los mensajes del chat del equipo con los commi
 | Harold Stewar Viveros | [hstewart11](https://github.com/hstewart11) | Backend del módulo de rutas, esquemas y migración inicial de la tabla de rutas. | [commit `21248bc`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/21248bc) |
 | Jesus Edwuardo Zapata | [JesusZapata13](https://github.com/JesusZapata13) | Indicadores de rutas en el dashboard y acceso directo al módulo de rutas desde el frontend. | [commit `7ea6219`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/7ea6219) |
 | Leonardo Javier Mercado | [Javimercad](https://github.com/Javimercad) | Documentación de la entrega 3 en el README, organización del índice y corrección de referencias de evidencias. | [PR #25](https://github.com/Deymar0118/Tura-Limpia_G1/pull/25), [commit `e4f3818`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/e4f3818) |
-| Santiago Andres Guarnizo | [sagp3](https://github.com/sagp3) | Mantenimiento del despliegue, según lo reportado por él en el chat del equipo. No se identificó un commit o PR de este aporte en `main`. | Aporte reportado en el chat del equipo; falta respaldo asociado en GitHub. |
+| Santiago Andres Guarnizo | [sagp3](https://github.com/sagp3) | Mantenimiento del despliegue para que la aplicación se mantuviera funcionando correctamente, como informó en el chat del equipo el 7 de diciembre. | Aporte operativo reportado en el chat del equipo; no corresponde a un cambio de código con commit. |
 | Ildemar Molano Castillo | [ildemar218](https://github.com/ildemar218) | Lógica backend para calcular los indicadores de rutas totales, activas y suspendidas. | [commit `822f49b`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/822f49b) |
 | Frank Viveros Barros | [frankbarros29](https://github.com/frankbarros29) | Actualización del manual funcional y organización del registro de evidencias de la entrega 3. | [commit `8336032`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/8336032) |
 
-**Pendiente de respaldo:** el mantenimiento del despliegue atribuido a Santiago se informó en el chat, pero no encontramos un PR o commit correspondiente en `main`. Si el profesor requiere que todos los aportes queden visibles en GitHub, agreguen el respaldo del despliegue antes de presentar la entrega.
+**Nota:** el aporte de Santiago fue de mantenimiento operativo del despliegue. Por tratarse de una tarea de operación y no de un cambio de código, se documenta según su mensaje en el chat del equipo y no se enlaza a un commit.
 
 ### Cambios y correcciones posteriores a la entrega 2
 
