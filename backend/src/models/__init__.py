@@ -9,6 +9,10 @@ from src.models.vehiculo import Vehiculo
 from src.models.ruta import Ruta
 from src.models.barrio import Barrio
 from src.models.ruta_punto import RutaPunto
+from src.models.turno import Turno
+from src.models.dia_semana import DiaSemana
+from src.models.programacion import Programacion
+from src.models.programacion_dia import ProgramacionDia
 from .conductor import Conductor
 
 __all__ = [
@@ -22,4 +26,8 @@ __all__ = [
     "Ruta",
     "Barrio",
     "RutaPunto",
+    "Turno",
+    "DiaSemana",
+    "Programacion",
+    "ProgramacionDia",
 ]

@@ -1,5 +1,6 @@
 
 import logging
+import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
@@ -30,6 +31,7 @@ from src.models.usuario import Usuario
 from src.models.token_revocado import TokenRevocado
 from src.models.rol import Rol
 from src.models.perfil import Perfil
+from src.models.dia_semana import DiaSemana
 
 from src.routers.auth import router as auth_router
 from src.routers.dashboard import router as dashboard_router
@@ -38,6 +40,7 @@ from src.routers.rutas import router as rutas_router
 from src.routers.barrios import router as barrios_router
 from src.routers.usuarios import router as usuarios_router
 from src.routers.conductor import router as conductor_router
+from src.routers.turno import router as turno_router
 
 
 logger = logging.getLogger("turalimpia.main")
@@ -53,6 +56,17 @@ async def purgar_tokens_expirados():
         )
         await session.commit()
         return resultado.rowcount
+
+
+DIAS_SEMANA_BASE = (
+    (1, "lunes"),
+    (2, "martes"),
+    (3, "miercoles"),
+    (4, "jueves"),
+    (5, "viernes"),
+    (6, "sabado"),
+    (7, "domingo"),
+)
 
 
 async def inicializar_roles() -> None:
@@ -72,6 +86,23 @@ async def inicializar_roles() -> None:
                     print(
                         f"-> Rol creado automáticamente: {rol_enum.value}"
                     )
+
+
+async def inicializar_dias_semana() -> None:
+    """Verifica e inserta los 7 días base de la semana si aún no existen en la BD."""
+    async with AsyncSessionLocal() as session:
+        async with session.begin():
+            existentes = set((await session.execute(select(DiaSemana.nombre))).scalars().all())
+            for numero, nombre in DIAS_SEMANA_BASE:
+                if nombre in existentes:
+                    continue
+                session.add(
+                    DiaSemana(
+                        id=str(uuid.uuid5(uuid.NAMESPACE_DNS, f"turalimpia.dia.{nombre}")),
+                        nombre=nombre,
+                        numero=numero,
+                    )
+                )
 
 
 async def crear_admin_inicial():
@@ -165,6 +196,7 @@ async def lifespan(app: FastAPI):
             )
 
         await inicializar_roles()
+        await inicializar_dias_semana()
         await crear_admin_inicial()
 
         log.info("Startup completo.")
@@ -277,6 +309,7 @@ app.include_router(rutas_router)
 app.include_router(barrios_router)
 app.include_router(usuarios_router)
 app.include_router(conductor_router)
+app.include_router(turno_router)
 
 
 @app.get("/", tags=["Root"])

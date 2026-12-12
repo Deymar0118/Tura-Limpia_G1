@@ -6,4 +6,5 @@ from .depends import (
     get_ruta_service,
     get_barrio_service,
     get_conductor_service,
+    get_turno_service,
 )
