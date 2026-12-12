@@ -1,6 +1,19 @@
-from datetime import time
+from datetime import datetime, time
+from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    computed_field,
+    field_validator,
+    model_validator,
+)
+
+
+class EstadoTurnoEnum(str, Enum):
+    ACTIVO = "activo"
+    INACTIVO = "inactivo"
 
 
 def _limpiar_texto_opcional(valor: str | None) -> str | None:
@@ -73,7 +86,24 @@ class TurnoUpdate(BaseModel):
 
 
 class TurnoEstadoUpdate(BaseModel):
-    is_active: bool
+    is_active: bool | None = None
+    estado: EstadoTurnoEnum | None = None
+
+    @model_validator(mode="after")
+    def validar_estado_entrada(self) -> "TurnoEstadoUpdate":
+        if self.is_active is None and self.estado is None:
+            raise ValueError("Debe enviar 'estado' ('activo' o 'inactivo') o 'is_active'")
+        if self.is_active is not None and self.estado is not None:
+            esperado = self.estado == EstadoTurnoEnum.ACTIVO
+            if self.is_active is not esperado:
+                raise ValueError("Los campos 'estado' e 'is_active' no coinciden")
+        return self
+
+    @property
+    def resolved_is_active(self) -> bool:
+        if self.is_active is not None:
+            return self.is_active
+        return self.estado == EstadoTurnoEnum.ACTIVO
 
 
 class TurnoResponse(BaseModel):
@@ -85,10 +115,16 @@ class TurnoResponse(BaseModel):
     hora_fin: time
     descripcion: str | None
     is_active: bool
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+
+    @computed_field
+    @property
+    def estado(self) -> EstadoTurnoEnum:
+        return EstadoTurnoEnum.ACTIVO if self.is_active else EstadoTurnoEnum.INACTIVO
 
 
 class TurnoPaginadoResponse(BaseModel):
     items: list[TurnoResponse]
     total: int = Field(..., ge=0)
     has_next: bool
-

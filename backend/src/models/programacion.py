@@ -19,18 +19,23 @@ if TYPE_CHECKING:
 class Programacion(Base):
     __tablename__ = "programaciones"
     __table_args__ = (
-        CheckConstraint("estado IN ('programada', 'en_curso', 'completada', 'cancelada')", name="ck_programaciones_estado_valido"),
+        CheckConstraint(
+            "estado IN ('activa', 'cancelada', 'desactivada')",
+            name="ck_programaciones_estado_valido",
+        ),
+        Index("ix_programaciones_fecha_estado", "fecha", "estado"),
         Index("ix_programaciones_fecha_conductor", "fecha", "conductor_id"),
         Index("ix_programaciones_fecha_vehiculo", "fecha", "vehiculo_id"),
     )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()), nullable=False)
+    nombre: Mapped[str] = mapped_column(String(120), nullable=False)
     ruta_id: Mapped[str] = mapped_column(String(36), ForeignKey("rutas.id", ondelete="RESTRICT"), nullable=False, index=True)
     vehiculo_id: Mapped[str] = mapped_column(String(36), ForeignKey("vehiculos.id_vehiculo", ondelete="RESTRICT"), nullable=False, index=True)
     conductor_id: Mapped[str] = mapped_column(String(36), ForeignKey("conductores.id", ondelete="RESTRICT"), nullable=False, index=True)
     turno_id: Mapped[str] = mapped_column(String(36), ForeignKey("turnos.id", ondelete="RESTRICT"), nullable=False, index=True)
     fecha: Mapped[date] = mapped_column(Date, nullable=False, index=True)
-    estado: Mapped[str] = mapped_column(String(20), nullable=False, default="programada", server_default=text("'programada'"))
+    estado: Mapped[str] = mapped_column(String(20), nullable=False, default="activa", server_default=text("'activa'"))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true(), nullable=False)
     observaciones: Mapped[str | None] = mapped_column(String(300), nullable=True, default=None)
     created_by: Mapped[str | None] = mapped_column(String(36), ForeignKey("usuarios.id", ondelete="SET NULL"), nullable=True)

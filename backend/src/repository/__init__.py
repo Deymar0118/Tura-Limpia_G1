@@ -11,6 +11,7 @@ from .conductor_repository import ConductorRepository
 from .barrio_repository import BarrioRepository
 from .ruta_punto_repository import RutaPuntoRepository
 from .turno_repository import TurnoRepository
+from .programacion_repository import ProgramacionRepository
 
 
 __all__ = [
@@ -23,4 +24,5 @@ __all__ = [
     "RutaRepository",
     "BarrioRepository",
     "ConductorRepository",
+    "ProgramacionRepository",
 ]

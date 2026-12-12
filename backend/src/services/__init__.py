@@ -7,3 +7,4 @@ from .barrio_service import BarrioService
 from .conductor_service import ConductorService
 from .email_service import get_email_service
 from .turno_service import TurnoService
+from .programacion_service import ProgramacionService

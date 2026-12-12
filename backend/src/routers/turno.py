@@ -1,7 +1,10 @@
+from uuid import UUID
+
 from fastapi import APIRouter, Depends, Query, Request, status
 
 from src.dependencies import get_turno_service
 from src.schemas import (
+    EstadoTurnoEnum,
     RolEnum,
     TokenPayload,
     TurnoCreate,
@@ -67,12 +70,25 @@ async def crear_turno(
 @limiter.limit("30/minute")
 async def listar_turnos(
     request: Request,
+    estado: EstadoTurnoEnum | None = Query(
+        default=None,
+        description="Filtrar por estado ('activo' o 'inactivo')",
+    ),
+    is_activo: bool | None = Query(
+        default=None,
+        description="Filtrar por estado activo (true) o inactivo (false)",
+    ),
     offset: int = Query(default=0, ge=0, description="Registros a saltar"),
     limit: int = Query(default=50, ge=1, le=200, description="Cantidad maxima de resultados"),
     turno_service: TurnoService = Depends(get_turno_service),
     usuario: TokenPayload = Depends(requiere_rol(*ROLES_LECTURA_GENERAL)),
 ) -> TurnoPaginadoResponse:
-    return await turno_service.listar_turnos_paginados(offset=offset, limit=limit)
+    return await turno_service.listar_turnos_paginados(
+        offset=offset,
+        limit=limit,
+        estado=estado,
+        is_activo=is_activo,
+    )
 
 
 @router.get(
@@ -141,11 +157,11 @@ async def buscar_turno_por_nombre(
 @limiter.limit("30/minute")
 async def obtener_turno_por_id(
     request: Request,
-    turno_id: str,
+    turno_id: UUID,
     turno_service: TurnoService = Depends(get_turno_service),
     usuario: TokenPayload = Depends(requiere_rol(*ROLES_GESTION_TURNOS)),
 ) -> TurnoResponse:
-    return await turno_service.obtener_turno_por_id(turno_id=turno_id)
+    return await turno_service.obtener_turno_por_id(turno_id=str(turno_id))
 
 
 @router.put(
@@ -166,12 +182,12 @@ async def obtener_turno_por_id(
 @limiter.limit("10/minute")
 async def actualizar_turno(
     request: Request,
-    turno_id: str,
+    turno_id: UUID,
     data: TurnoUpdate,
     turno_service: TurnoService = Depends(get_turno_service),
     usuario: TokenPayload = Depends(requiere_rol(*ROLES_GESTION_TURNOS)),
 ) -> TurnoResponse:
-    return await turno_service.actualizar_turno(turno_id=turno_id, data=data)
+    return await turno_service.actualizar_turno(turno_id=str(turno_id), data=data)
 
 
 @router.patch(
@@ -191,9 +207,9 @@ async def actualizar_turno(
 @limiter.limit("10/minute")
 async def cambiar_estado_turno(
     request: Request,
-    turno_id: str,
+    turno_id: UUID,
     data: TurnoEstadoUpdate,
     turno_service: TurnoService = Depends(get_turno_service),
     usuario: TokenPayload = Depends(requiere_rol(*ROLES_GESTION_TURNOS)),
 ) -> TurnoResponse:
-    return await turno_service.cambiar_estado_turno(turno_id=turno_id, data=data)
+    return await turno_service.cambiar_estado_turno(turno_id=str(turno_id), data=data)

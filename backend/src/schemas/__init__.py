@@ -48,9 +48,19 @@ from .vehiculo import (
 )
 
 from .turno import (
+    EstadoTurnoEnum,
     TurnoCreate,
     TurnoUpdate,
     TurnoEstadoUpdate,
     TurnoResponse,
     TurnoPaginadoResponse,
+)
+
+from .programacion import (
+    EstadoProgramacionEnum,
+    ProgramacionCreate,
+    ProgramacionUpdate,
+    ProgramacionEstadoUpdate,
+    ProgramacionResponse,
+    ProgramacionPaginadaResponse,
 )

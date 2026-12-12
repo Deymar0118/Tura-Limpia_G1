@@ -6,6 +6,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from src.models.turno import Turno
 from src.repository.turno_repository import TurnoRepository
 from src.schemas.turno import (
+    EstadoTurnoEnum,
     TurnoCreate,
     TurnoEstadoUpdate,
     TurnoPaginadoResponse,
@@ -100,7 +101,28 @@ class TurnoService:
         self,
         offset: int = 0,
         limit: int = 50,
+        estado: EstadoTurnoEnum | None = None,
+        is_activo: bool | None = None,
     ) -> TurnoPaginadoResponse:
+        if estado is not None and is_activo is not None:
+            estado_bool = estado == EstadoTurnoEnum.ACTIVO
+            if estado_bool is not is_activo:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Los filtros 'estado' e 'is_activo' son contradictorios",
+                )
+
+        filtro_activo = is_activo
+        if filtro_activo is None and estado is not None:
+            filtro_activo = estado == EstadoTurnoEnum.ACTIVO
+
+        if filtro_activo is not None:
+            return await self.listar_turnos_por_estado_paginados(
+                is_activo=filtro_activo,
+                offset=offset,
+                limit=limit,
+            )
+
         try:
             turnos, total = await self.turno_repository.get_all_turnos_paginated(
                 offset=offset,
@@ -232,14 +254,15 @@ class TurnoService:
                     detail="Turno no encontrado",
                 )
 
-            if turno.is_active is data.is_active:
-                estado_texto = "activo" if data.is_active else "inactivo"
+            nuevo_estado = data.resolved_is_active
+            if turno.is_active is nuevo_estado:
+                estado_texto = "activo" if nuevo_estado else "inactivo"
                 raise HTTPException(
                     status_code=status.HTTP_409_CONFLICT,
                     detail=f"El turno ya se encuentra {estado_texto}",
                 )
 
-            turno.is_active = data.is_active
+            turno.is_active = nuevo_estado
             actualizado = await self.turno_repository.update_turno(turno)
             logger.info(
                 "Estado de turno actualizado turno_id=%s is_active=%s",

@@ -41,6 +41,7 @@ from src.routers.barrios import router as barrios_router
 from src.routers.usuarios import router as usuarios_router
 from src.routers.conductor import router as conductor_router
 from src.routers.turno import router as turno_router
+from src.routers.programaciones import router as programaciones_router
 
 
 logger = logging.getLogger("turalimpia.main")
@@ -310,6 +311,7 @@ app.include_router(barrios_router)
 app.include_router(usuarios_router)
 app.include_router(conductor_router)
 app.include_router(turno_router)
+app.include_router(programaciones_router)
 
 
 @app.get("/", tags=["Root"])

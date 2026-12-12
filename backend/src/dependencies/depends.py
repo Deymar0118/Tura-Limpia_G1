@@ -14,6 +14,7 @@ from src.repository import (
     ConductorRepository,
     RutaPuntoRepository,
     TurnoRepository,
+    ProgramacionRepository,
 )
 from src.services import (
     UsuarioService,
@@ -24,6 +25,7 @@ from src.services import (
     BarrioService,
     ConductorService,
     TurnoService,
+    ProgramacionService,
 )
 
 
@@ -107,4 +109,14 @@ def get_conductor_service(db: AsyncSession = Depends(get_db)) -> ConductorServic
 def get_turno_service(db: AsyncSession = Depends(get_db)) -> TurnoService:
     return TurnoService(
         turno_repository=TurnoRepository(db)
+    )
+
+def get_programacion_service(db: AsyncSession = Depends(get_db)) -> ProgramacionService:
+    return ProgramacionService(
+        programacion_repository=ProgramacionRepository(db),
+        ruta_repository=RutaRepository(db),
+        ruta_punto_repository=RutaPuntoRepository(db),
+        vehiculo_repository=VehiculoRepository(db),
+        conductor_repository=ConductorRepository(db),
+        turno_repository=TurnoRepository(db),
     )
