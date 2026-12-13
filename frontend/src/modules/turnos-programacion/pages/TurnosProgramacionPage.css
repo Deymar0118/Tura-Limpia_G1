@@ -532,3 +532,98 @@
     padding-right: 18px;
   }
 }
+
+/* Sección de gestión de turnos */
+.turnos-programacion-page .turnos-section {
+  background: #ffffff;
+  border: 1px solid #d9e6ec;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 10px 26px rgba(15, 47, 68, 0.05);
+}
+
+.turnos-programacion-page .turnos-section__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.turnos-programacion-page .turnos-filter-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f9fb;
+  border: 1px solid #cfe0e8;
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+.turnos-programacion-page .turnos-filter-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #35566b;
+}
+
+.turnos-programacion-page .turnos-filter-select {
+  border: none;
+  background: transparent;
+  color: #0f2f44;
+  font-size: 0.86rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.turnos-programacion-page .turnos-row--inactivo {
+  background: #f8fafb;
+  opacity: 0.82;
+}
+
+.turnos-programacion-page .turno-btn-estado--activar {
+  color: #157347;
+  border-color: #b7e2c9;
+  background: #eefaf3;
+}
+
+.turnos-programacion-page .turno-btn-estado--activar:hover:not(:disabled) {
+  background: #ddf4e7;
+}
+
+.turnos-programacion-page .turno-btn-estado--desactivar {
+  color: #b45309;
+  border-color: #f4d6a8;
+  background: #fff8eb;
+}
+
+.turnos-programacion-page .turno-btn-estado--desactivar:hover:not(:disabled) {
+  background: #ffefd1;
+}
+
+.turnos-programacion-page .turno-modal {
+  max-width: 560px;
+}
+
+.turnos-programacion-page .programacion-field-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #4f6c7d;
+}
+
+.turnos-programacion-page .programacion-field-hint--alerta {
+  color: #b45309;
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .turnos-programacion-page .turnos-section {
+    padding: 16px;
+  }
+
+  .turnos-programacion-page .turnos-section__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

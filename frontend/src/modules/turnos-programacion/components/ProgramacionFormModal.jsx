@@ -106,6 +106,10 @@ export default function ProgramacionFormModal({
   if (!abierto) return null
 
   const sinTurnos = !cargando && opciones.turnos.length === 0
+  const turnoActualInactivo =
+    !cargando &&
+    Boolean(programacionAEditar?.turno_id) &&
+    !opciones.turnos.some((item) => String(item.id) === String(programacionAEditar.turno_id))
   const setCampo = (event) => {
     const { name, value } = event.target
     setForm((prev) => ({ ...prev, [name]: value }))
@@ -305,12 +309,31 @@ export default function ProgramacionFormModal({
                   disabled={sinTurnos}
                 >
                   <option value="">Selecciona un turno activo</option>
+                  {turnoActualInactivo && (
+                    <option value={programacionAEditar.turno_id}>
+                      {programacionAEditar.nombre_turno || 'Turno asignado'} (
+                      {hora(programacionAEditar.hora_inicio)} - {hora(programacionAEditar.hora_fin)}) —
+                      Inactivo
+                    </option>
+                  )}
                   {opciones.turnos.map((item) => (
                     <option key={item.id} value={item.id}>
                       {item.nombre} ({hora(item.hora_inicio)} - {hora(item.hora_fin)})
                     </option>
                   ))}
                 </select>
+                {sinTurnos && (
+                  <small className="programacion-field-hint">
+                    No hay turnos activos. Registra o activa un turno en la sección Gestión de turnos.
+                  </small>
+                )}
+                {!sinTurnos &&
+                  turnoActualInactivo &&
+                  String(form.turno_id) === String(programacionAEditar.turno_id) && (
+                    <small className="programacion-field-hint programacion-field-hint--alerta">
+                      El turno asignado está inactivo. Puedes mantenerlo o elegir otro turno activo.
+                    </small>
+                  )}
               </div>
 
               <div className="programacion-form-group">
