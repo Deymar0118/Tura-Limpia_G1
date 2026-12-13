@@ -6,6 +6,8 @@ import {
   registrarTurno,
 } from '../services/turnosService'
 
+const OPCIONES_NOMBRE_TURNO = ['Mañana', 'Tarde', 'Noche']
+
 /**
  * Modal para crear o editar un turno operativo (nombre, hora inicio/fin y descripción).
  */
@@ -15,6 +17,11 @@ export default function TurnoFormModal({
   onGuardadoExitoso,
 }) {
   const esEdicion = Boolean(turnoAEditar)
+  const nombreActual = turnoAEditar?.nombre?.trim() || ''
+  const opcionesNombre =
+    nombreActual && !OPCIONES_NOMBRE_TURNO.includes(nombreActual)
+      ? [nombreActual, ...OPCIONES_NOMBRE_TURNO]
+      : OPCIONES_NOMBRE_TURNO
 
   const [form, setForm] = useState(() => ({
     nombre: turnoAEditar?.nombre || '',
@@ -38,6 +45,11 @@ export default function TurnoFormModal({
 
     const nombreLimpio = form.nombre.trim()
     const descripcionLimpia = form.descripcion.trim()
+
+    if (!nombreLimpio) {
+      setError('Debes seleccionar un turno.')
+      return
+    }
 
     if (nombreLimpio.length < 2 || nombreLimpio.length > 60) {
       setError('El nombre del turno debe tener entre 2 y 60 caracteres.')
@@ -144,17 +156,21 @@ export default function TurnoFormModal({
               <label htmlFor="turno-nombre">
                 Nombre del turno <span className="programacion-required">*</span>
               </label>
-              <input
-                type="text"
+              <select
                 id="turno-nombre"
                 name="nombre"
                 value={form.nombre}
                 onChange={handleChange}
-                maxLength={60}
                 required
                 disabled={guardando}
-                placeholder="Ej. Mañana, Tarde, Nocturno"
-              />
+              >
+                <option value="">Selecciona un turno</option>
+                {opcionesNombre.map((opcion) => (
+                  <option key={opcion} value={opcion}>
+                    {opcion}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="programacion-form-group">
