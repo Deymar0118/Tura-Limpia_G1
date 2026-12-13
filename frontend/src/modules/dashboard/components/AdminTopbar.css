@@ -1,6 +1,7 @@
 /* src/modules/dashboard/components/AdminTopbar.css */
 .tl-admin-topbar {
   height: 4.5rem;
+  flex: 0 0 4.5rem;
   padding: 0 1.75rem;
   background: var(--color-surface, #ffffff);
   border-bottom: 1px solid var(--color-border, #d7e5e9);

@@ -11,6 +11,7 @@ import EditarConductor from './modules/conductor/pages/EditarConductor.jsx'
 import UsuariosPage from './modules/usuario/pages/UsuariosPage'
 import RutasPage from './modules/rutas/pages/RutasPage'
 import BarriosRutaPage from './modules/rutas/pages/BarriosRutaPage'
+import TurnosProgramacionPage from './modules/turnos-programacion/pages/TurnosProgramacionPage'
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
           <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
           <Route path="/admin/usuarios" element={<UsuariosPage />} />
           <Route path="/admin/vehiculos" element={<VehiculosPage />} />
+          <Route path="/admin/turnos-programacion" element={<TurnosProgramacionPage />} />
           <Route path="/rutas" element={<RutasPage />} />
           <Route path="/admin/rutas" element={<RutasPage />} />
           <Route path="/admin/rutas/barrios" element={<BarriosRutaPage />} />
