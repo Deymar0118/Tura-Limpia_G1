@@ -6,7 +6,13 @@ import {
   registrarTurno,
 } from '../services/turnosService'
 
-const OPCIONES_NOMBRE_TURNO = ['Mañana', 'Tarde', 'Noche']
+const HORARIOS_SUGERIDOS_TURNO = {
+  Mañana: { hora_inicio: '07:00', hora_fin: '12:00' },
+  Tarde: { hora_inicio: '13:00', hora_fin: '18:00' },
+  Noche: { hora_inicio: '19:00', hora_fin: '23:59' },
+}
+
+const OPCIONES_NOMBRE_TURNO = Object.keys(HORARIOS_SUGERIDOS_TURNO)
 
 /**
  * Modal para crear o editar un turno operativo (nombre, hora inicio/fin y descripción).
@@ -34,7 +40,21 @@ export default function TurnoFormModal({
 
   const handleChange = (event) => {
     const { name, value } = event.target
-    setForm((prev) => ({ ...prev, [name]: value }))
+    setForm((prev) => {
+      // Al elegir un turno predefinido, autocompleta su rango horario manteniendo los campos editables
+      if (name === 'nombre') {
+        const horarioSugerido = HORARIOS_SUGERIDOS_TURNO[value]
+        if (horarioSugerido) {
+          return {
+            ...prev,
+            nombre: value,
+            hora_inicio: horarioSugerido.hora_inicio,
+            hora_fin: horarioSugerido.hora_fin,
+          }
+        }
+      }
+      return { ...prev, [name]: value }
+    })
     setError(null)
   }
 
