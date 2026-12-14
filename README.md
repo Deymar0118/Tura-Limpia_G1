@@ -264,3 +264,15 @@ La tabla se preparó contrastando los mensajes del chat del equipo con los commi
 5. Consultar los endpoints de barrios, rutas y dashboard en la [documentación de la API](https://tura-limpia-unipacifico-production.up.railway.app/docs).
 
 El [manual funcional](docs/manual-funcional.md), el [registro de evidencias](docs/evidencias-entregas.md) y los [aportes individuales de la entrega 3](docs/README.md#aportes-de-integrantes-entrega-3) contienen el detalle de operación, evidencias y referencias a los Pull Requests.
+
+## Entrega 4 — Turnos y programación de rutas (en preparación)
+
+> **Estado de publicación:** la documentación de cierre está en preparación. En la revisión del 14 de diciembre de 2026, el trabajo de turnos y programación está en la rama [`feat/turnos-programacion`](https://github.com/Deymar0118/Tura-Limpia_G1/tree/feat/turnos-programacion), no integrado en `main`; los endpoints nuevos todavía no aparecen en la API pública. Por eso esta sección no declara cumplida la entrega ni enlaza un release final.
+
+- **Repositorio:** [Tura-Limpia_G1](https://github.com/Deymar0118/Tura-Limpia_G1)
+- **Frontend público:** [Tura Limpia en Vercel](https://tura-limpia-unipacifico.vercel.app/)
+- **Backend público:** [Swagger UI en Railway](https://tura-limpia-unipacifico-production.up.railway.app/docs)
+- **Release semana-4:** pendiente de publicar después de integrar, desplegar y verificar los requisitos de la entrega.
+- **Credenciales de demostración:** las comparte el líder por Teams; no se guardan en GitHub.
+
+El detalle de arquitectura, variables de entorno, endpoints, verificación, pruebas, limitaciones y cierre se encuentra en [Documentación de la entrega 4](docs/entrega-4-cierre.md).
