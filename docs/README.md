@@ -25,6 +25,11 @@ Este directorio reúne la documentación técnica, funcional y de evidencias del
 - [Registro de evidencias — Entregas 1, 2 y 3](evidencias-entregas.md): lista de chequeo y evidencias visuales de la entrega 3.
 - [Release semana-3](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/semana-3): publicación y notas de la entrega 3.
 
+## Entrega 4 — Turnos y programación de rutas
+
+- [Documentación de cierre de la entrega 4](entrega-4-cierre.md): estado de publicación, arquitectura, variables de entorno, endpoints previstos, lista de comprobación, pruebas y aportes verificables.
+- El release `semana-4` queda pendiente hasta que las funciones estén integradas en `main`, desplegadas y comprobadas desde las URL públicas.
+
 ## Guías visuales del frontend
 
 - [Guía visual del frontend](../frontend/docs/guia-visual-frontend.md)
