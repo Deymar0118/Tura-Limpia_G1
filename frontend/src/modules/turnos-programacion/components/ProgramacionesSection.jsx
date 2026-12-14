@@ -1,11 +1,25 @@
+
 import { useCallback, useEffect, useState } from 'react'
 import { requiereRol, ROLES } from '../../../app/session'
+
 import {
   cambiarEstadoProgramacion,
   listarProgramaciones,
+  listarRutasActivas,
+  listarConductoresDisponibles,
+  listarVehiculosDisponibles,
   obtenerMensajeProgramacion,
 } from '../services/programacionesService'
+
+import {
+  obtenerRuta,
+  obtenerMensajeRuta,
+} from '../../rutas/services/rutasService'
+
+import RutaDetalleModal from '../../rutas/components/RutaDetalleModal'
 import ProgramacionFormModal from './ProgramacionFormModal'
+
+import './ProgramacionesSection.css'
 
 const DIAS_LABEL = {
   lunes: 'Lun',
@@ -17,137 +31,499 @@ const DIAS_LABEL = {
   domingo: 'Dom',
 }
 
+const FILTROS_INICIALES = {
+  fecha: '',
+  estado: '',
+  ruta_id: '',
+  conductor_id: '',
+  vehiculo_id: '',
+}
+
+function obtenerItems(respuesta) {
+  if (Array.isArray(respuesta)) return respuesta
+  return respuesta?.items || []
+}
+
 function formatearDias(dias = []) {
-  return dias.map((dia) => DIAS_LABEL[dia] || dia).join(', ')
+  if (!Array.isArray(dias) || dias.length === 0) {
+    return 'No especificados'
+  }
+
+  return dias
+    .map((dia) => DIAS_LABEL[String(dia).toLowerCase()] || dia)
+    .join(', ')
+}
+
+function formatearHora(hora) {
+  return hora ? String(hora).slice(0, 5) : '--:--'
+}
+
+function obtenerNombreConductor(conductor) {
+  return (
+    conductor.nombre_completo ||
+    conductor.nombre ||
+    [conductor.nombres, conductor.apellidos].filter(Boolean).join(' ') ||
+    conductor.documento ||
+    `Conductor ${conductor.id}`
+  )
 }
 
 export default function ProgramacionesSection() {
   const puedeGestionar = requiereRol([ROLES.ADMIN, ROLES.GERENTE])
+
   const [items, setItems] = useState([])
+
+  const [rutas, setRutas] = useState([])
+  const [conductores, setConductores] = useState([])
+  const [vehiculos, setVehiculos] = useState([])
+
+  const [filtros, setFiltros] = useState(FILTROS_INICIALES)
+  const [filtrosAplicados, setFiltrosAplicados] = useState(FILTROS_INICIALES)
+
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
+  const [errorCatalogos, setErrorCatalogos] = useState(null)
+
   const [modal, setModal] = useState(false)
   const [editando, setEditando] = useState(null)
+
+  const [rutaSeleccionada, setRutaSeleccionada] = useState(null)
+  const [cargandoMapa, setCargandoMapa] = useState(null)
+
   const [notificacion, setNotificacion] = useState(null)
 
-  const cargar = useCallback(async () => {
-    setCargando(true)
-    setError(null)
-    try {
-      const data = await listarProgramaciones({ offset: 0, limit: 50 })
-      setItems(data?.items || [])
-    } catch (err) {
-      setError(obtenerMensajeProgramacion(err))
-    } finally {
-      setCargando(false)
-    }
-  }, [])
+  // =========================================
+  // CARGAR CATÁLOGOS DE LOS FILTROS
+  // =========================================
 
   useEffect(() => {
     const controller = new AbortController()
-    listarProgramaciones(
-      { offset: 0, limit: 50 },
-      { signal: controller.signal },
-    )
-      .then((data) => setItems(data?.items || []))
-      .catch((err) => {
-        if (err.name !== 'AbortError') {
-          setError(obtenerMensajeProgramacion(err))
-        }
-      })
-      .finally(() => setCargando(false))
+
+    async function cargarCatalogos() {
+      const resultados = await Promise.allSettled([
+        listarRutasActivas({ signal: controller.signal }),
+        listarConductoresDisponibles({ signal: controller.signal }),
+        listarVehiculosDisponibles({ signal: controller.signal }),
+      ])
+
+      if (controller.signal.aborted) return
+
+      const [resultadoRutas, resultadoConductores, resultadoVehiculos] =
+        resultados
+
+      if (resultadoRutas.status === 'fulfilled') {
+        setRutas(obtenerItems(resultadoRutas.value))
+      }
+
+      if (resultadoConductores.status === 'fulfilled') {
+        setConductores(obtenerItems(resultadoConductores.value))
+      }
+
+      if (resultadoVehiculos.status === 'fulfilled') {
+        setVehiculos(obtenerItems(resultadoVehiculos.value))
+      }
+
+      if (resultados.some((resultado) => resultado.status === 'rejected')) {
+        setErrorCatalogos(
+          'No fue posible cargar todos los filtros. Verifica la conexión e inténtalo nuevamente.'
+        )
+      }
+    }
+
+    cargarCatalogos()
 
     return () => controller.abort()
   }, [])
 
-  const exito = (mensaje) => {
-    setNotificacion(mensaje)
+  // =========================================
+  // CARGAR PROGRAMACIONES
+  // =========================================
+
+  const cargar = useCallback(async (signal) => {
+    setCargando(true)
+    setError(null)
+
+    const params = {
+      offset: 0,
+      limit: 50,
+    }
+
+    Object.entries(filtrosAplicados).forEach(([clave, valor]) => {
+      if (valor !== '') {
+        params[clave] = valor
+      }
+    })
+
+    try {
+      const data = await listarProgramaciones(
+        params,
+        { signal }
+      )
+
+      if (signal?.aborted) return
+
+      setItems(data?.items || [])
+    } catch (err) {
+      if (signal?.aborted || err?.name === 'AbortError') return
+
+      setError(obtenerMensajeProgramacion(err))
+      setItems([])
+    } finally {
+      if (!signal?.aborted) {
+        setCargando(false)
+      }
+    }
+  }, [filtrosAplicados])
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    cargar(controller.signal)
+
+    return () => controller.abort()
+  }, [cargar])
+
+  // =========================================
+  // FILTROS
+  // =========================================
+
+  const actualizarFiltro = (campo, valor) => {
+    setFiltros((actuales) => ({
+      ...actuales,
+      [campo]: valor,
+    }))
+  }
+
+  const aplicarFiltros = (e) => {
+    e.preventDefault()
+    setFiltrosAplicados({ ...filtros })
+  }
+
+  const limpiarFiltros = () => {
+    setFiltros(FILTROS_INICIALES)
+    setFiltrosAplicados(FILTROS_INICIALES)
+  }
+
+  // =========================================
+  // REGISTRAR Y EDITAR
+  // =========================================
+
+  const abrirFormulario = (programacion = null) => {
+    setEditando(programacion)
+    setModal(true)
+  }
+
+  const cerrarFormulario = () => {
     setModal(false)
     setEditando(null)
-    cargar()
-    setTimeout(() => setNotificacion(null), 4000)
   }
+
+  const exito = (mensaje) => {
+    setNotificacion(mensaje)
+    cerrarFormulario()
+    cargar()
+
+    window.setTimeout(() => {
+      setNotificacion(null)
+    }, 4000)
+  }
+
+  // =========================================
+  // CAMBIAR ESTADO
+  // =========================================
 
   const cambiarEstado = async (programacion, estado) => {
     try {
       await cambiarEstadoProgramacion(programacion.id, estado)
-      exito(`Programación ${estado} correctamente`)
+
+      setNotificacion(
+        `Programación ${estado} correctamente`
+      )
+
+      window.setTimeout(() => {
+        setNotificacion(null)
+      }, 4000)
+
+      cargar()
     } catch (err) {
       setError(obtenerMensajeProgramacion(err))
     }
   }
 
+  // =========================================
+  // CONSULTAR MAPA DE LA RUTA
+  // =========================================
+
+  const verMapa = async (programacion) => {
+    if (!programacion.ruta_id) {
+      setError('Esta programación no tiene una ruta asociada.')
+      return
+    }
+
+    setCargandoMapa(programacion.id)
+    setError(null)
+
+    try {
+      const ruta = await obtenerRuta(programacion.ruta_id)
+      setRutaSeleccionada(ruta)
+    } catch (err) {
+      setError(obtenerMensajeRuta(err))
+    } finally {
+      setCargandoMapa(null)
+    }
+  }
+
+  // =========================================
+  // INTERFAZ
+  // =========================================
+
   return (
     <section className="programaciones-section">
+
+      {/* ENCABEZADO */}
       <div className="programaciones-section__heading">
         <div>
-          <span className="programacion-eyebrow">Operación diaria</span>
+          <span className="programacion-eyebrow">
+            Operación diaria
+          </span>
+
           <h2>Programación de rutas</h2>
+
           <p>
-            Consulta y registra las asignaciones de rutas, recursos y turnos.
+            Consulta y registra las asignaciones de rutas,
+            recursos y turnos.
           </p>
         </div>
+
         {puedeGestionar && (
           <button
             type="button"
             className="programacion-button programacion-button--primary"
-            onClick={() => setModal(true)}
+            onClick={() => abrirFormulario()}
           >
             ＋ Registrar programación
           </button>
         )}
       </div>
 
+      {/* NOTIFICACIONES */}
       {notificacion && (
-        <div className="programacion-alert programacion-alert--success" role="status">
+        <div
+          className="programacion-alert programacion-alert--success"
+          role="status"
+        >
           ✓ {notificacion}
         </div>
       )}
-      {error && (
-        <div className="programacion-alert programacion-alert--error" role="alert">
-          ⚠️ {error}
-          <button type="button" onClick={cargar}>Reintentar</button>
+
+      {errorCatalogos && (
+        <div
+          className="programacion-alert programacion-alert--error"
+          role="alert"
+        >
+          ⚠️ {errorCatalogos}
         </div>
       )}
 
+      {error && (
+        <div
+          className="programacion-alert programacion-alert--error"
+          role="alert"
+        >
+          ⚠️ {error}
+
+          <button
+            type="button"
+            onClick={() => cargar()}
+          >
+            Reintentar
+          </button>
+        </div>
+      )}
+
+      {/* FILTROS */}
+      <form
+        className="programaciones-filtros"
+        onSubmit={aplicarFiltros}
+      >
+        <div className="programaciones-filtros__heading">
+          <div>
+            <h3>
+              <span>⌕</span>
+              Filtrar programaciones
+            </h3>
+
+            <p>
+              Encuentra programaciones por fecha, ruta,
+              conductor, vehículo o estado.
+            </p>
+          </div>
+        </div>
+
+        <div className="programaciones-filtros__grid">
+
+          <label>
+            Fecha
+            <input
+              type="date"
+              value={filtros.fecha}
+              onChange={(e) =>
+                actualizarFiltro('fecha', e.target.value)
+              }
+            />
+          </label>
+
+          <label>
+            Ruta
+            <select
+              value={filtros.ruta_id}
+              onChange={(e) =>
+                actualizarFiltro('ruta_id', e.target.value)
+              }
+            >
+              <option value="">Todas las rutas</option>
+
+              {rutas.map((ruta) => (
+                <option key={ruta.id} value={ruta.id}>
+                  {ruta.codigo || ruta.codigo_ruta || ''}
+                  {(ruta.codigo || ruta.codigo_ruta) ? ' - ' : ''}
+                  {ruta.nombre || ruta.nombre_ruta || `Ruta ${ruta.id}`}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Conductor
+            <select
+              value={filtros.conductor_id}
+              onChange={(e) =>
+                actualizarFiltro('conductor_id', e.target.value)
+              }
+            >
+              <option value="">Todos los conductores</option>
+
+              {conductores.map((conductor) => (
+                <option key={conductor.id} value={conductor.id}>
+                  {obtenerNombreConductor(conductor)}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Vehículo
+            <select
+              value={filtros.vehiculo_id}
+              onChange={(e) =>
+                actualizarFiltro('vehiculo_id', e.target.value)
+              }
+            >
+              <option value="">Todos los vehículos</option>
+
+              {vehiculos.map((vehiculo) => (
+                <option key={vehiculo.id} value={vehiculo.id}>
+                  {vehiculo.placa || vehiculo.placa_vehiculo || `Vehículo ${vehiculo.id}`}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Estado
+            <select
+              value={filtros.estado}
+              onChange={(e) =>
+                actualizarFiltro('estado', e.target.value)
+              }
+            >
+              <option value="">Todos los estados</option>
+              <option value="activa">Activa</option>
+              <option value="cancelada">Cancelada</option>
+              <option value="desactivada">Desactivada</option>
+            </select>
+          </label>
+
+        </div>
+
+        <div className="programaciones-filtros__actions">
+          <button
+            type="button"
+            className="programaciones-filter-clear"
+            onClick={limpiarFiltros}
+          >
+            Limpiar filtros
+          </button>
+
+          <button
+            type="submit"
+            className="programacion-button programacion-button--primary"
+            disabled={cargando}
+          >
+            Aplicar filtros
+          </button>
+        </div>
+      </form>
+
+      {/* RESUMEN */}
+      <div className="programaciones-summary">
+        <strong>{items.length}</strong>
+
+        <span>
+          {items.length === 1
+            ? 'programación encontrada'
+            : 'programaciones encontradas'}
+        </span>
+      </div>
+
+      {/* TABLA */}
       <div className="programaciones-table-wrap">
         <table className="programaciones-table">
+
           <thead>
             <tr>
               <th>Programación</th>
               <th>Ruta</th>
-              <th>Fecha y días</th>
+              <th>Fecha</th>
+              <th>Días</th>
               <th>Turno</th>
+              <th>Horario</th>
               <th>Vehículo</th>
               <th>Conductor</th>
-              <th>Estado y acciones</th>
+              <th>Estado</th>
+              <th>Acciones</th>
             </tr>
           </thead>
+
           <tbody>
             {cargando ? (
               <tr>
-                <td colSpan="7">
+                <td colSpan="10">
                   <div className="programacion-empty">
                     <span className="programacion-empty__icon">▦</span>
-                    <strong>Cargando programaciones…</strong>
+                    <strong>Cargando programaciones...</strong>
                   </div>
                 </td>
               </tr>
             ) : items.length === 0 ? (
               <tr>
-                <td colSpan="7">
+                <td colSpan="10">
                   <div className="programacion-empty">
                     <span className="programacion-empty__icon">▦</span>
-                    <strong>Aún no hay programaciones registradas</strong>
+
+                    <strong>
+                      No se encontraron programaciones
+                    </strong>
+
                     <span>
-                      Organiza las próximas jornadas de recolección asignando rutas,
-                      vehículos, conductores y turnos.
+                      Cambia los filtros o registra una nueva programación.
                     </span>
+
                     {puedeGestionar && (
                       <button
                         type="button"
                         className="programacion-button programacion-button--primary"
-                        onClick={() => setModal(true)}
+                        onClick={() => abrirFormulario()}
                       >
                         Registrar programación
                       </button>
@@ -157,86 +533,144 @@ export default function ProgramacionesSection() {
               </tr>
             ) : (
               items.map((item) => (
-                  <tr key={item.id}>
-                    <td>
-                      <strong>{item.nombre}</strong>
-                    </td>
-                    <td>
-                      <strong>{item.codigo_ruta}</strong>
-                      <br />
-                      {item.nombre_ruta}
-                    </td>
-                    <td>
-                      {item.fecha}
-                      <br />
-                      <small>{formatearDias(item.dias)}</small>
-                    </td>
-                    <td>
-                      {item.nombre_turno}
-                      <br />
-                      <small>
-                        {String(item.hora_inicio).slice(0, 5)} —{' '}
-                        {String(item.hora_fin).slice(0, 5)}
-                      </small>
-                    </td>
-                    <td>
-                      <strong>{item.placa_vehiculo}</strong>
-                    </td>
-                    <td>{item.nombre_conductor}</td>
-                    <td>
-                      <span
-                        className={`programacion-status programacion-status--${item.estado}`}
+                <tr key={item.id}>
+
+                  <td>
+                    <strong className="programaciones-cell-title">
+                      {item.nombre || 'Sin nombre'}
+                    </strong>
+                  </td>
+
+                  <td>
+                    <strong>{item.codigo_ruta || '--'}</strong>
+                    <small>{item.nombre_ruta || 'Sin ruta'}</small>
+                  </td>
+
+                  <td>
+                    {item.fecha || '--'}
+                  </td>
+
+                  <td>
+                    <span className="programaciones-days">
+                      {formatearDias(item.dias)}
+                    </span>
+                  </td>
+
+                  <td>
+                    {item.nombre_turno || '--'}
+                  </td>
+
+                  <td>
+                    <span className="programaciones-time">
+                      {formatearHora(item.hora_inicio)}
+                      {' — '}
+                      {formatearHora(item.hora_fin)}
+                    </span>
+                  </td>
+
+                  <td>
+                    <strong>{item.placa_vehiculo || '--'}</strong>
+                  </td>
+
+                  <td>
+                    {item.nombre_conductor || '--'}
+                  </td>
+
+                  <td>
+                    <span
+                      className={`programacion-status programacion-status--${item.estado}`}
+                    >
+                      {item.estado || 'Sin estado'}
+                    </span>
+                  </td>
+
+                  {/* ACCIONES */}
+                  <td>
+                    <div className="programaciones-actions">
+
+                      <button
+                        type="button"
+                        className="programaciones-action-button programaciones-action-button--mapa"
+                        onClick={() => verMapa(item)}
+                        disabled={!item.ruta_id || cargandoMapa === item.id}
+                        title="Consultar recorrido de la ruta"
                       >
-                        {item.estado}
-                      </span>
+                        {cargandoMapa === item.id
+                          ? 'Cargando...'
+                          : '⌖ Ver mapa'}
+                      </button>
+
                       {puedeGestionar && (
-                        <div className="programacion-row-actions">
+                        <>
                           <button
                             type="button"
-                            onClick={() => {
-                              setEditando(item)
-                              setModal(true)
-                            }}
+                            className="programaciones-action-button programaciones-action-button--editar"
+                            onClick={() => abrirFormulario(item)}
                           >
                             Editar
                           </button>
-                          {item.estado === 'activa' && (
-                            <>
-                              <button
-                                type="button"
-                                onClick={() => cambiarEstado(item, 'cancelada')}
-                              >
-                                Cancelar
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => cambiarEstado(item, 'desactivada')}
-                              >
-                                Desactivar
-                              </button>
-                            </>
-                          )}
-                        </div>
+
+
+                      {item.estado === 'activa' ? (
+                        <>
+                          <button
+                            type="button"
+                            className="programaciones-action-button programaciones-action-button--cancelar"
+                            onClick={() => cambiarEstado(item, 'cancelada')}
+                          >
+                            Cancelar
+                          </button>
+
+                          <button
+                            type="button"
+                            className="programaciones-action-button programaciones-action-button--desactivar"
+                            onClick={() => cambiarEstado(item, 'desactivada')}
+                          >
+                            Desactivar
+                          </button>
+                        </>
+                      ) : item.estado === 'desactivada' ? (
+                        <button
+                          type="button"
+                          className="programaciones-action-button programaciones-action-button--activar"
+                          onClick={() => cambiarEstado(item, 'activa')}
+                        >
+                          Activar
+                        </button>
+                      ) : null}
+
+                        </>
                       )}
-                    </td>
-                  </tr>
-                ))
+
+                    </div>
+                  </td>
+
+                </tr>
+              ))
             )}
           </tbody>
+
         </table>
       </div>
 
+      {/* MODAL DE REGISTRO Y EDICIÓN */}
       {puedeGestionar && modal && (
         <ProgramacionFormModal
           abierto={modal}
           programacionAEditar={editando}
-          onCerrar={() => {
-            setModal(false)
-            setEditando(null)
-          }}
+          onCerrar={cerrarFormulario}
           onGuardadoExitoso={exito}
         />
       )}
+
+      {/* MODAL DE MAPA EN SOLO LECTURA */}
+      {rutaSeleccionada && (
+        <RutaDetalleModal
+          ruta={rutaSeleccionada}
+          onCerrar={() => setRutaSeleccionada(null)}
+        />
+      )}
+
     </section>
   )
 }

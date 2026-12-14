@@ -1,0 +1,682 @@
+
+    /* =====================================================
+    PROGRAMACIONES - TURA LIMPIA
+    Identidad visual de Gestión de Conductores
+    ===================================================== */
+
+    .programaciones-section {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--color-text-main, #0B2545);
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    }
+
+    /* =====================================================
+    TIPOGRAFÍA
+    ===================================================== */
+
+    .programaciones-section h2,
+    .programaciones-section h3,
+    .programaciones-section .programaciones-table th,
+    .programaciones-section .programacion-empty strong {
+    font-family: var(--font-display, 'Manrope', sans-serif);
+    }
+
+    .programaciones-section p,
+    .programaciones-section label,
+    .programaciones-section input,
+    .programaciones-section select,
+    .programaciones-section button,
+    .programaciones-section td,
+    .programaciones-section span {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    }
+
+    /* =====================================================
+    ENCABEZADO DE LA SECCIÓN
+    ===================================================== */
+
+    .programaciones-section__heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    }
+
+    .programaciones-section__heading > div {
+    min-width: 0;
+    }
+
+    .programaciones-section .programacion-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+    color: var(--color-tl-green-dark, #046d4f);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    }
+
+    .programaciones-section .programaciones-section__heading h2 {
+    margin: 0 0 0.3rem;
+    color: var(--color-text-main, #0B2545);
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    }
+
+    .programaciones-section .programaciones-section__heading p {
+    margin: 0;
+    color: var(--color-text-body, #086a83);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    }
+
+    /* Botón principal */
+    .programaciones-section .programacion-button--primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.62rem 1.15rem;
+    border: none;
+    border-radius: var(--radius-control, 0.75rem);
+    background: var(--color-btn-bg, #10b981);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .programaciones-section .programacion-button--primary:hover:not(:disabled) {
+    background: var(--color-btn-hover, #047857);
+    transform: translateY(-1px);
+    }
+
+    .programaciones-section .programacion-button--primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    }
+
+    /* =====================================================
+    NOTIFICACIONES
+    ===================================================== */
+
+    .programaciones-section .programacion-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--radius-control, 0.75rem);
+    font-size: 0.9rem;
+    font-weight: 600;
+    }
+
+    .programaciones-section .programacion-alert--success {
+    background: var(--color-success-bg, #ecfdf3);
+    color: var(--color-success, #067647);
+    border: 1px solid rgba(6, 118, 71, 0.25);
+    }
+
+    .programaciones-section .programacion-alert--error {
+    background: var(--color-error-bg, #fef3f2);
+    color: var(--color-error, #b42318);
+    border: 1px solid rgba(180, 35, 24, 0.25);
+    }
+
+    .programaciones-section .programacion-alert button {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: underline;
+    }
+
+    /* =====================================================
+    FILTROS
+    ===================================================== */
+
+    .programaciones-section .programaciones-filtros {
+    width: 100%;
+    margin: 0;
+    padding: 18px 20px;
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #d7e5e9);
+    border-radius: var(--radius-card, 1.25rem);
+    box-shadow: 0 5px 18px rgba(11, 37, 69, 0.035);
+    }
+
+    .programaciones-section .programaciones-filtros__heading {
+    margin-bottom: 16px;
+    }
+
+    .programaciones-section .programaciones-filtros__heading h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 5px;
+    color: var(--color-text-main, #0B2545);
+    font-size: 0.98rem;
+    font-weight: 800;
+    }
+
+    .programaciones-section .programaciones-filtros__heading h3 span {
+    color: var(--color-tl-blue-primary, #0077b6);
+    font-size: 1.25rem;
+    }
+
+    .programaciones-section .programaciones-filtros__heading p {
+    margin: 0;
+    color: var(--color-text-body, #086a83);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    }
+
+    /* Distribución de los filtros */
+    .programaciones-section .programaciones-filtros__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    }
+
+    .programaciones-section .programaciones-filtros__grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    color: var(--color-text-main, #0B2545);
+    font-size: 0.84rem;
+    font-weight: 700;
+    }
+
+    /* Campos */
+    .programaciones-section .programaciones-filtros__grid input,
+    .programaciones-section .programaciones-filtros__grid select {
+    width: 100%;
+    min-width: 0;
+    height: 2.55rem;
+    padding: 0 0.9rem;
+    border-radius: var(--radius-control, 0.75rem);
+    border: 1px solid var(--color-border, #d7e5e9);
+    background: var(--color-surface, #ffffff);
+    color: var(--color-text-main, #0B2545);
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .programaciones-section .programaciones-filtros__grid input:focus,
+    .programaciones-section .programaciones-filtros__grid select:focus {
+    border-color: var(--color-tl-blue-primary, #0077b6);
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1);
+    }
+
+    /* Botones de filtros */
+    .programaciones-section .programaciones-filtros__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 16px;
+    }
+
+    .programaciones-section .programaciones-filter-clear {
+    padding: 0.62rem 1.05rem;
+    border-radius: var(--radius-control, 0.75rem);
+    border: 1px solid #c5deed;
+    background: var(--color-surface, #ffffff);
+    color: var(--color-text-main, #0B2545);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .programaciones-section .programaciones-filter-clear:hover {
+    background: #f4fafe;
+    border-color: #93c5fd;
+    }
+
+    .programaciones-section .programaciones-filtros__actions .programacion-button {
+    min-height: 2.55rem;
+    }
+
+    /* =====================================================
+    RESUMEN
+    ===================================================== */
+
+    .programaciones-section .programaciones-summary {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    }
+
+    .programaciones-section .programaciones-summary strong {
+    color: var(--color-tl-blue-primary, #0077b6);
+    font-family: var(--font-display, 'Manrope', sans-serif);
+    font-size: 1.6rem;
+    font-weight: 800;
+    }
+
+    .programaciones-section .programaciones-summary span {
+    color: var(--color-text-body, #086a83);
+    font-size: 0.9rem;
+    }
+
+    /* =====================================================
+    TARJETA Y TABLA
+    ===================================================== */
+
+    .programaciones-section .programaciones-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #d7e5e9);
+    border-radius: var(--radius-card, 1.25rem);
+    box-shadow: 0 10px 28px rgba(11, 37, 69, 0.05);
+    scrollbar-width: thin;
+    scrollbar-color: #b9d3df #f1f5f9;
+    }
+
+    .programaciones-section .programaciones-table {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.88rem;
+    }
+
+    /* Encabezado */
+    .programaciones-section .programaciones-table thead tr {
+    background: #eff7fa;
+    border-bottom: 1px solid var(--color-border, #d7e5e9);
+    }
+
+    .programaciones-section .programaciones-table th {
+    padding: 1rem 1.1rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-tl-dark, #173B4D);
+    white-space: nowrap;
+    }
+
+    /* Celdas */
+    .programaciones-section .programaciones-table td {
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid var(--color-border, #d7e5e9);
+    color: var(--color-text-body, #086a83);
+    vertical-align: middle;
+    line-height: 1.5;
+    }
+
+    .programaciones-section .programaciones-table tbody tr:last-child td {
+    border-bottom: none;
+    }
+
+    .programaciones-section .programaciones-table tbody tr:hover {
+    background: #f8fcfd;
+    }
+
+    .programaciones-section .programaciones-table td strong {
+    color: var(--color-text-main, #0B2545);
+    font-weight: 700;
+    }
+
+    .programaciones-section .programaciones-table td small {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--color-text-body, #086a83);
+    font-size: 0.8rem;
+    }
+
+    /* Nombre de programación */
+    .programaciones-section .programaciones-cell-title {
+    display: block;
+    min-width: 140px;
+    font-size: 0.9rem;
+    }
+
+    /* Días */
+    .programaciones-section .programaciones-days {
+    display: inline-block;
+    max-width: 140px;
+    color: var(--color-text-body, #086a83);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    }
+
+    /* Horario */
+    .programaciones-section .programaciones-time {
+    display: inline-block;
+    color: var(--color-tl-blue-primary, #0077b6);
+    font-size: 0.86rem;
+    font-weight: 700;
+    white-space: nowrap;
+    }
+
+    /* =====================================================
+    ESTADOS
+    ===================================================== */
+
+    .programaciones-section .programacion-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    }
+
+    .programaciones-section .programacion-status::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: currentColor;
+    }
+
+    .programaciones-section .programacion-status--activa {
+    background: var(--color-success-bg, #ecfdf3);
+    color: var(--color-success, #067647);
+    }
+
+    .programaciones-section .programacion-status--cancelada {
+    background: var(--color-error-bg, #fef3f2);
+    color: var(--color-error, #b42318);
+    }
+
+    .programaciones-section .programacion-status--desactivada {
+    background: #f2f4f7;
+    color: #667085;
+    }
+
+    /* =====================================================
+    ACCIONES
+    ===================================================== */
+
+    .programaciones-section .programaciones-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    min-width: 260px;
+    }
+
+    .programaciones-section .programaciones-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0.45rem 0.7rem;
+    border-radius: var(--radius-control, 0.75rem);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    }
+
+    .programaciones-section .programaciones-action-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    }
+
+    /* Ver mapa */
+    .programaciones-section .programaciones-action-button--mapa {
+    background: var(--color-info-bg, #eff8ff);
+    color: var(--color-tl-blue-primary, #0077b6);
+    border: 1px solid #c5deed;
+    }
+
+    .programaciones-section .programaciones-action-button--mapa:hover:not(:disabled) {
+    background: #dff1fc;
+    border-color: var(--color-tl-blue-primary, #0077b6);
+    }
+
+    /* Editar */
+    .programaciones-section .programaciones-action-button--editar {
+    background: var(--color-surface, #ffffff);
+    color: var(--color-tl-blue-primary, #0077b6);
+    border: 1px solid var(--color-border, #d7e5e9);
+    }
+
+    .programaciones-section .programaciones-action-button--editar:hover:not(:disabled) {
+    background: var(--color-info-bg, #eff8ff);
+    border-color: var(--color-tl-blue-primary, #0077b6);
+    }
+
+    /* Cancelar y desactivar */
+    .programaciones-section .programaciones-action-button--cancelar,
+    .programaciones-section .programaciones-action-button--desactivar {
+    background: var(--color-error-bg, #fef3f2);
+    color: var(--color-error, #b42318);
+    border: 1px solid rgba(180, 35, 24, 0.25);
+    }
+
+    .programaciones-section .programaciones-action-button--cancelar:hover:not(:disabled),
+    .programaciones-section .programaciones-action-button--desactivar:hover:not(:disabled) {
+    background: var(--color-error, #b42318);
+    color: #ffffff;
+    }
+
+    /* =====================================================
+    CARGA Y ESTADO VACÍO
+    ===================================================== */
+
+    .programaciones-section .programacion-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 180px;
+    padding: 2rem 1.5rem;
+    color: var(--color-text-body, #086a83);
+    text-align: center;
+    }
+
+    .programaciones-section .programacion-empty strong {
+    color: var(--color-text-main, #0B2545);
+    font-size: 0.95rem;
+    font-weight: 800;
+    }
+
+    .programaciones-section .programacion-empty__icon {
+    color: var(--color-tl-blue-primary, #0077b6);
+    font-size: 1.8rem;
+    }
+
+    /* =====================================================
+    RESPONSIVE - TABLET
+    ===================================================== */
+
+    @media (max-width: 1100px) {
+    .programaciones-section .programaciones-filtros__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    }
+
+    /* =====================================================
+    RESPONSIVE - MÓVIL
+    ===================================================== */
+
+    @media (max-width: 768px) {
+    .programaciones-section .programaciones-section__heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .programaciones-section .programaciones-section__heading > button {
+        width: 100%;
+    }
+
+    .programaciones-section .programaciones-filtros {
+        padding: 16px;
+    }
+
+    .programaciones-section .programaciones-filtros__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .programaciones-section .programaciones-filtros__actions {
+        justify-content: stretch;
+    }
+
+    .programaciones-section .programaciones-filtros__actions button {
+        flex: 1;
+    }
+
+    .programaciones-section .programaciones-table {
+        min-width: 1250px;
+    }
+    }
+
+    @media (max-width: 480px) {
+    .programaciones-section .programaciones-filtros__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .programaciones-section .programaciones-filtros__actions {
+        flex-direction: column-reverse;
+    }
+
+    .programaciones-section .programaciones-filtros__actions button {
+        width: 100%;
+    }
+    }
+
+    /* =====================================================
+    UNIFICACIÓN VISUAL: TURNOS Y PROGRAMACIONES
+    ===================================================== */
+
+    .turnos-section,
+    .programaciones-section {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    color: var(--color-text-main, #0B2545);
+    }
+
+    /* Títulos principales */
+    .turnos-section .programaciones-section__heading h2,
+    .programaciones-section .programaciones-section__heading h2 {
+    margin: 0 0 0.3rem;
+    font-family: var(--font-display, 'Manrope', sans-serif);
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--color-text-main, #0B2545);
+    }
+
+    /* Etiquetas superiores */
+    .turnos-section .programacion-eyebrow,
+    .programaciones-section .programacion-eyebrow {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    }
+
+    /* Descripciones */
+    .turnos-section .programaciones-section__heading p,
+    .programaciones-section .programaciones-section__heading p {
+    margin: 0;
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.92rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text-body, #086a83);
+    }
+
+    /* Botones principales */
+    .turnos-section .programacion-button,
+    .programaciones-section .programacion-button {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.88rem;
+    font-weight: 700;
+    }
+
+    /* Notificaciones */
+    .turnos-section .programacion-alert,
+    .programaciones-section .programacion-alert {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+    }
+
+    /* Tablas */
+    .turnos-section .programaciones-table,
+    .programaciones-section .programaciones-table {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.88rem;
+    }
+
+    .turnos-section .programaciones-table th,
+    .programaciones-section .programaciones-table th {
+    font-family: var(--font-display, 'Manrope', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    }
+
+    .turnos-section .programaciones-table td,
+    .programaciones-section .programaciones-table td {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    }
+
+    /* Estados */
+    .turnos-section .programacion-status,
+    .programaciones-section .programacion-status {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    }
+
+    /* Acciones de turnos */
+    .turnos-section .programacion-row-actions button {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    }
+
+        /* Solo botón Registrar programación */
+    .programaciones-section__heading > div + button.programacion-button--primary {
+    background: #008fc7;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 143, 199, 0.22);
+    }
+
+    .programaciones-section__heading > div + button.programacion-button--primary:hover:not(:disabled) {
+    background: #0077b6;
+    }
+        .programaciones-section .programaciones-action-button--activar {
+    background: #ecfdf3;
+    color: #067647;
+    border: 1px solid #a6e4c3;
+    }
+
+    .programaciones-section .programaciones-action-button--activar:hover:not(:disabled) {
+    background: #067647;
+    color: #ffffff;
+    }
