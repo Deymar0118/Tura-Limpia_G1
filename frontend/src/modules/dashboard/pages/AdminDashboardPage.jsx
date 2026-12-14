@@ -29,12 +29,10 @@ function AdminDashboardPage() {
   useEffect(() => {
     let activo = true
 
-    setCargandoMetricas(true)
-    setErrorMetricas(false)
-
     cargarMetricasAdmin()
       .then((datos) => {
         if (!activo) return
+        setErrorMetricas(false)
         setMetricas(datos)
       })
       .catch(() => {
@@ -51,6 +49,12 @@ function AdminDashboardPage() {
       activo = false
     }
   }, [recarga])
+
+  const handleRecargarMetricas = () => {
+    setCargandoMetricas(true)
+    setErrorMetricas(false)
+    setRecarga((n) => n + 1)
+  }
 
   // Muestra puntos suspensivos durante la carga y una raya si no hay dato.
   const valor = (dato) => {
@@ -149,7 +153,7 @@ function AdminDashboardPage() {
               <button
                 type="button"
                 className="admin-stats-refresh"
-                onClick={() => setRecarga((n) => n + 1)}
+                onClick={handleRecargarMetricas}
                 disabled={cargandoMetricas}
               >
                 <RefreshCw size={16} aria-hidden="true" />

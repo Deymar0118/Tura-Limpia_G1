@@ -19,6 +19,7 @@ import {
 import RutaDetalleModal from '../../rutas/components/RutaDetalleModal'
 import ProgramacionFormModal from './ProgramacionFormModal'
 
+import '../../rutas/pages/RutasPage.css'
 import './ProgramacionesSection.css'
 
 const DIAS_LABEL = {
@@ -139,10 +140,7 @@ export default function ProgramacionesSection() {
   // CARGAR PROGRAMACIONES
   // =========================================
 
-  const cargar = useCallback(async (signal) => {
-    setCargando(true)
-    setError(null)
-
+  const construirParams = useCallback(() => {
     const params = {
       offset: 0,
       limit: 50,
@@ -154,9 +152,16 @@ export default function ProgramacionesSection() {
       }
     })
 
+    return params
+  }, [filtrosAplicados])
+
+  const cargar = useCallback(async (signal) => {
+    setCargando(true)
+    setError(null)
+
     try {
       const data = await listarProgramaciones(
-        params,
+        construirParams(),
         { signal }
       )
 
@@ -173,15 +178,30 @@ export default function ProgramacionesSection() {
         setCargando(false)
       }
     }
-  }, [filtrosAplicados])
+  }, [construirParams])
 
   useEffect(() => {
     const controller = new AbortController()
 
-    cargar(controller.signal)
+    listarProgramaciones(construirParams(), { signal: controller.signal })
+      .then((data) => {
+        if (controller.signal.aborted) return
+        setError(null)
+        setItems(data?.items || [])
+      })
+      .catch((err) => {
+        if (controller.signal.aborted || err?.name === 'AbortError') return
+        setError(obtenerMensajeProgramacion(err))
+        setItems([])
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setCargando(false)
+        }
+      })
 
     return () => controller.abort()
-  }, [cargar])
+  }, [construirParams])
 
   // =========================================
   // FILTROS
@@ -196,10 +216,14 @@ export default function ProgramacionesSection() {
 
   const aplicarFiltros = (e) => {
     e.preventDefault()
+    setError(null)
+    setCargando(true)
     setFiltrosAplicados({ ...filtros })
   }
 
   const limpiarFiltros = () => {
+    setError(null)
+    setCargando(true)
     setFiltros(FILTROS_INICIALES)
     setFiltrosAplicados(FILTROS_INICIALES)
   }
@@ -421,11 +445,14 @@ export default function ProgramacionesSection() {
             >
               <option value="">Todos los vehículos</option>
 
-              {vehiculos.map((vehiculo) => (
-                <option key={vehiculo.id} value={vehiculo.id}>
-                  {vehiculo.placa || vehiculo.placa_vehiculo || `Vehículo ${vehiculo.id}`}
-                </option>
-              ))}
+              {vehiculos.map((vehiculo) => {
+                const vehiculoId = vehiculo.id_vehiculo || vehiculo.id
+                return (
+                  <option key={vehiculoId} value={vehiculoId}>
+                    {vehiculo.placa || vehiculo.placa_vehiculo || `Vehículo ${vehiculoId}`}
+                  </option>
+                )
+              })}
             </select>
           </label>
 
