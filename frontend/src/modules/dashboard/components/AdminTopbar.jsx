@@ -10,6 +10,7 @@ const TITULOS_POR_RUTA = {
   '/admin/conductores': { seccion: 'Administración', titulo: 'Gestión de Conductores' },
   '/admin/conductores/registrar': { seccion: 'Conductores', titulo: 'Asignar Conductor' },
   '/admin/vehiculos': { seccion: 'Administración', titulo: 'Gestión de Vehículos' },
+  '/admin/turnos-programacion': { seccion: 'Operación', titulo: 'Turnos y Programación' },
   '/admin/rutas': { seccion: 'Operación', titulo: 'Territorio y Rutas' },
   '/admin/rutas/barrios': { seccion: 'Operación', titulo: 'Barrios y Sectores' },
   '/rutas': { seccion: 'Operación', titulo: 'Consulta de Rutas' },

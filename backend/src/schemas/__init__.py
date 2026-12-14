@@ -39,3 +39,28 @@ from .barrio import (
     BarrioResponse,
     BarrioPaginadoResponse,
 )
+
+from .vehiculo import (
+    VehiculoCreate, 
+    VehiculoUpdate,
+    VehiculoResponse,
+    VehiculoStatusUpdate,
+)
+
+from .turno import (
+    EstadoTurnoEnum,
+    TurnoCreate,
+    TurnoUpdate,
+    TurnoEstadoUpdate,
+    TurnoResponse,
+    TurnoPaginadoResponse,
+)
+
+from .programacion import (
+    EstadoProgramacionEnum,
+    ProgramacionCreate,
+    ProgramacionUpdate,
+    ProgramacionEstadoUpdate,
+    ProgramacionResponse,
+    ProgramacionPaginadaResponse,
+)
