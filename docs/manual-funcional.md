@@ -148,3 +148,61 @@ Desde **Territorio y Rutas → Gestionar barrios** (`/admin/rutas/barrios`, comp
 1. **Integración sin datos estáticos en módulos operativos:** `AdminDashboardPage.jsx`, `VehiculosPage.jsx`, `ConductoresPage.jsx`, `RutasPage.jsx` y `BarriosRutaPage.jsx` consumen la API desplegada mediante `apiClient.js` con renovación automática de `access_token` vía `/auth/refresh`.
 2. **Migraciones de base de datos:** El esquema en PostgreSQL se gestiona con Alembic hasta la revisión `9a4c7e2b1d80` (`crear_tablas_barrios_y_ruta_puntos`), pasando por `13d9a0e7864a` (`crear_tabla_rutas`).
 3. **Pruebas automatizadas:** En `backend/tests/test_ruta_sqlite_consecutivo.py` se verifica la asignación consecutiva de `numero`, la generación de UUIDs únicos y la restricción `UNIQUE(numero)` en la tabla `rutas`.
+
+---
+
+## 7. Módulo de Gestión de Turnos Operativos (Entrega 4)
+
+### 7.1. Operaciones disponibles y control de acceso
+
+Desde la ruta `/admin/turnos-programacion` (`TurnosProgramacionPage.jsx` -> `TurnosSection.jsx`), los roles **Administrador** (`admin`), **Gerente** (`gerente`) y **Planificador** (`planificador`) administran las franjas horarias de operación; los demás roles autenticados (`trabajador`, `ciudadano`) tienen acceso únicamente de lectura:
+
+- **Listar y filtrar turnos (`GET /turnos` y `GET /turnos/estado`):** Consulta paginada de turnos registrados con filtro por estado (`activo` / `inactivo`).
+- **Buscar turno por nombre o ID (`GET /turnos/buscar/nombre` y `GET /turnos/{turno_id}`):** Consulta puntual para validación y selección operativa.
+- **Crear turno (`POST /turnos`):** Abre el modal `TurnoFormModal` para registrar una jornada laboral indicando nombre, hora de inicio, hora de fin y descripción opcional.
+- **Editar turno (`PUT /turnos/{turno_id}`):** Permite modificar el nombre, rango horario o descripción de un turno existente.
+- **Activar o desactivar turno (`PATCH /turnos/{turno_id}/estado`):** Cambia el estado lógico (`is_active`) sin eliminar el registro ni afectar el historial de programaciones previas.
+
+### 7.2. Reglas de validación y errores en turnos
+
+| Campo / Regla                           | Tipo / Formato                         | Requerido  | Validación y Código HTTP                                                                                                   |
+| :-------------------------------------- | :------------------------------------- | :--------: | :------------------------------------------------------------------------------------------------------------------------- |
+| **Nombre (`nombre`)**                   | Texto (`2–60` caracteres)              |     Sí     | Se eliminan espacios extremos; si ya existe otro turno con el mismo nombre, el backend responde **HTTP `409 Conflict`**.   |
+| **Horario (`hora_inicio`, `hora_fin`)** | `HH:MM` (`time`)                       |     Sí     | `hora_fin` debe ser estrictamente mayor que `hora_inicio`; en caso contrario responde **HTTP `422 Unprocessable Entity`**. |
+| **Descripción (`descripcion`)**         | Texto (máx. `200` caracteres)          |     No     | Detalle operativo opcional de la jornada.                                                                                  |
+| **Estado (`is_active` / `estado`)**     | Booleano / Enum (`activo`, `inactivo`) | Automático | Todo turno inicia `activo` (`true`); intentar aplicar el mismo estado ya vigente devuelve **HTTP `409 Conflict`**.         |
+| **Límite de tasa (`Rate Limit`)**       | Por usuario / IP                       | Automático | Escritura (`POST`, `PUT`, `PATCH`) limitada a `10/minute` y lectura (`GET`) a `30/minute` (**HTTP `429`**).                |
+
+---
+
+## 8. Módulo de Programación de Rutas (Entrega 4)
+
+### 8.1. Operaciones disponibles y control de acceso
+
+Desde la sección **Programaciones** en `/admin/turnos-programacion` (`ProgramacionesSection.jsx`), los roles **Administrador** (`admin`) y **Gerente** (`gerente`) gestionan la asignación de recursos; los roles `planificador`, `trabajador` y `ciudadano` solo pueden consultar programaciones:
+
+- **Crear programación (`POST /programaciones`):** Mediante `ProgramacionFormModal`, asocia una ruta activa con trazado, un vehículo operativo, un conductor activo, un turno activo, una fecha de inicio (`YYYY-MM-DD`), los días de operación (`lunes` a `domingo`) y observaciones opcionales.
+- **Listar y filtrar (`GET /programaciones`):** Consulta paginada con filtros combinables por `fecha`, `estado` (`activa`, `cancelada`, `desactivada`), `ruta_id`, `conductor_id` y `vehiculo_id`.
+- **Consultar detalle y mapa (`GET /programaciones/{programacion_id}`):** Permite ver los datos completos de la asignación y abrir `RutaDetalleModal` para visualizar el recorrido trazado de la ruta asociada.
+- **Editar programación (`PUT /programaciones/{programacion_id}`):** Actualiza recursos asignados, fecha, días u observaciones revalidando disponibilidad y cruces horarios.
+- **Cambiar estado (`PATCH /programaciones/{programacion_id}/estado`):** Alterna el estado operativo entre `activa`, `cancelada` y `desactivada`.
+
+### 8.2. Validaciones de negocio y manejo de conflictos
+
+| Escenario Evaluado                                                              | Respuesta del Sistema                                                                                                                                                                                             |
+| :------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Recurso inexistente (`ruta_id`, `vehiculo_id`, `conductor_id` o `turno_id`)** | **HTTP `404 Not Found`:** Indica qué entidad asociada no fue encontrada.                                                                                                                                          |
+| **Vehículo no disponible**                                                      | **HTTP `400 Bad Request`:** Rechaza vehículos inactivos (`is_active = false`) o con `estado_operativo` distinto de `operativo` (por ejemplo, `mantenimiento`).                                                    |
+| **Conductor o usuario inactivo**                                                | **HTTP `400 Bad Request`:** Rechaza conductores con `is_active = false` o cuya cuenta de usuario asociada esté desactivada.                                                                                       |
+| **Ruta suspendida o sin trazado**                                               | **HTTP `400 Bad Request`:** Exige que la ruta esté en estado `activa` y tenga puntos de recorrido registrados en el mapa.                                                                                         |
+| **Turno inactivo o lista de días vacía**                                        | **HTTP `400` / `422`:** Exige un turno con `is_active = true` y al menos un día válido (`lunes` a `domingo`, normalizados sin tildes y ordenados cronológicamente).                                               |
+| **Solapamiento horario de vehículo o conductor**                                | **HTTP `409 Conflict`:** Bloquea el registro si el mismo vehículo o conductor ya tiene otra programación `activa` en la misma fecha o día de la semana con cruce en el rango `[hora_inicio, hora_fin)` del turno. |
+| **Rol sin permisos de escritura**                                               | **HTTP `403 Forbidden`:** Bloquea `POST`, `PUT` y `PATCH` para usuarios que no posean rol `admin` o `gerente`.                                                                                                    |
+
+---
+
+## 9. Persistencia, Migraciones y Dashboard Final (Entrega 4)
+
+1. **Esquema relacional y migraciones Alembic:** Las tablas `turnos`, `dias_semana`, `programaciones` y `programacion_dias` se gestionan mediante las revisiones de Alembic `c4e8a1f3b792` (`crear_tablas_turnos_dias_y_programaciones`) y `6b28158d0fb8` (`actualizar_programaciones_nombre_...`), con precarga automática de los siete días de la semana al iniciar la aplicación (`src/main.py`).
+2. **Resumen ejecutivo en Dashboard (`/dashboard`):** `AdminDashboardPage.jsx` consume `GET /dashboard/resumen` para presentar en tiempo real cuatro bloques operativos (**Usuarios**, **Vehículos**, **Conductores** y **Rutas**) con recarga manual y acceso directo a los módulos de gestión.
+3. **Verificación funcional:** Los escenarios de prueba `P01` a `P09` (creación, persistencia, edición, cancelación, filtros combinados, rechazo de recursos no disponibles, conflictos horarios `409` y permisos por rol `403`) están documentados en `docs/entrega-4-cierre.md`.
