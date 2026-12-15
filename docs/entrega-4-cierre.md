@@ -6,14 +6,14 @@ Este documento registra los requisitos de cierre de la entrega 4 (actividades 19
 
 La rama [`feat/turnos-programacion`](https://github.com/Deymar0118/Tura-Limpia_G1/tree/feat/turnos-programacion) contiene trabajo de turnos y programación, pero no está integrada en `main`. La API pública de Railway y el frontend de Vercel siguen disponibles, pero los endpoints de turnos/programaciones no aparecen en el OpenAPI público revisado. El release `semana-4` aún no existe en los tags locales revisados.
 
-| Actividad | Estado | Para cerrar |
-|---|---|---|
-| 19. Release final `semana-4` | Pendiente | Integrar y desplegar; ejecutar la revisión de esta guía; crear el release desde el commit aprobado de `main`. |
-| 20. README con URLs, instrucciones, arquitectura, endpoints y entorno | Documentación preparada; falta verificar el despliegue final | Confirmar que las URLs finales corresponden a la versión evaluada y actualizar el estado después del despliegue. |
-| 21. Limitaciones y trabajo pendiente | Documentado en esta página; falta revisión del equipo | Confirmar o corregir la lista de limitaciones antes del release. |
-| 22. Video corto de demostración | Pendiente de grabar y enlazar | Grabar el flujo desplegado, subirlo al release o a una ubicación aceptada por el curso y añadir aquí el enlace directo. |
-| 23. Datos de prueba y pruebas de flujos principales | Casos de prueba preparados abajo; ejecución/evidencia pendientes | Ejecutar los casos después del despliegue y guardar resultados; no usar datos personales reales. |
-| 24. Aportes verificables de cada integrante | Parcial; hay commits de la rama enlazados abajo | Añadir enlaces a PR/commits de cada aporte integrado y evidencia de tareas operativas cuando no generen código. |
+| Actividad                                                             | Estado                                                           | Para cerrar                                                                                                             |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 19. Release final `semana-4`                                          | Pendiente                                                        | Integrar y desplegar; ejecutar la revisión de esta guía; crear el release desde el commit aprobado de `main`.           |
+| 20. README con URLs, instrucciones, arquitectura, endpoints y entorno | Documentación preparada; falta verificar el despliegue final     | Confirmar que las URLs finales corresponden a la versión evaluada y actualizar el estado después del despliegue.        |
+| 21. Limitaciones y trabajo pendiente                                  | Documentado en esta página; falta revisión del equipo            | Confirmar o corregir la lista de limitaciones antes del release.                                                        |
+| 22. Video corto de demostración                                       | Pendiente de grabar y enlazar                                    | Grabar el flujo desplegado, subirlo al release o a una ubicación aceptada por el curso y añadir aquí el enlace directo. |
+| 23. Datos de prueba y pruebas de flujos principales                   | Casos de prueba preparados abajo; ejecución/evidencia pendientes | Ejecutar los casos después del despliegue y guardar resultados; no usar datos personales reales.                        |
+| 24. Aportes verificables de cada integrante                           | Parcial; hay commits de la rama enlazados abajo                  | Añadir enlaces a PR/commits de cada aporte integrado y evidencia de tareas operativas cuando no generen código.         |
 
 ## URLs e instrucciones de verificación
 
@@ -51,20 +51,20 @@ La configuración observada en código usa SQLite como valor por defecto local. 
 
 Los siguientes endpoints están definidos en la rama `feat/turnos-programacion`; deben contrastarse con Swagger después de desplegar la rama integrada. No afirmar que están publicados mientras no aparezcan en la API pública.
 
-| Método | Ruta | Uso |
-|---|---|---|
-| `POST` | `/turnos` | Crear turno. |
-| `GET` | `/turnos` | Listar turnos con filtros/paginación. |
-| `GET` | `/turnos/estado` | Filtrar turnos por estado activo. |
-| `GET` | `/turnos/buscar/nombre` | Buscar turno por nombre. |
-| `GET` | `/turnos/{turno_id}` | Consultar turno. |
-| `PUT` | `/turnos/{turno_id}` | Editar turno. |
-| `PATCH` | `/turnos/{turno_id}/estado` | Activar o desactivar turno. |
-| `POST` | `/programaciones` | Crear programación de ruta. |
-| `GET` | `/programaciones` | Listar y filtrar por fecha, estado, ruta, conductor y vehículo. |
-| `GET` | `/programaciones/{programacion_id}` | Consultar detalle. |
-| `PUT` | `/programaciones/{programacion_id}` | Editar programación. |
-| `PATCH` | `/programaciones/{programacion_id}/estado` | Cambiar estado (activar, cancelar o desactivar). |
+| Método  | Ruta                                       | Uso                                                             |
+| ------- | ------------------------------------------ | --------------------------------------------------------------- |
+| `POST`  | `/turnos`                                  | Crear turno.                                                    |
+| `GET`   | `/turnos`                                  | Listar turnos con filtros/paginación.                           |
+| `GET`   | `/turnos/estado`                           | Filtrar turnos por estado activo.                               |
+| `GET`   | `/turnos/buscar/nombre`                    | Buscar turno por nombre.                                        |
+| `GET`   | `/turnos/{turno_id}`                       | Consultar turno.                                                |
+| `PUT`   | `/turnos/{turno_id}`                       | Editar turno.                                                   |
+| `PATCH` | `/turnos/{turno_id}/estado`                | Activar o desactivar turno.                                     |
+| `POST`  | `/programaciones`                          | Crear programación de ruta.                                     |
+| `GET`   | `/programaciones`                          | Listar y filtrar por fecha, estado, ruta, conductor y vehículo. |
+| `GET`   | `/programaciones/{programacion_id}`        | Consultar detalle.                                              |
+| `PUT`   | `/programaciones/{programacion_id}`        | Editar programación.                                            |
+| `PATCH` | `/programaciones/{programacion_id}/estado` | Cambiar estado (activar, cancelar o desactivar).                |
 
 En la implementación revisada, la gestión de turnos requiere rol ADMIN, GERENTE o PLANIFICADOR; la creación/edición de programaciones requiere ADMIN o GERENTE. Confirmar en Swagger y con cuentas de prueba después del despliegue.
 
@@ -72,17 +72,17 @@ En la implementación revisada, la gestión de turnos requiere rol ADMIN, GERENT
 
 Usar únicamente registros ficticios identificables como `DEMO E4`; conservar una nota para borrarlos después. Seleccionar una ruta trazada, un conductor activo y un vehículo disponible creados para pruebas. No reutilizar datos personales o identificadores reales en evidencias públicas.
 
-| Caso | Acción | Resultado esperado | Estado |
-|---|---|---|---|
-| P01 | Crear programación con ruta trazada, conductor/vehículo válidos, turno activo y fecha/días | Se guarda y aparece al volver a consultar | Pendiente de ejecutar |
-| P02 | Recargar la aplicación y abrir la programación creada | Los datos permanecen y el mapa reconstruye el trazado | Pendiente de ejecutar |
-| P03 | Editar y después cancelar/desactivar una programación | Los cambios y el nuevo estado se reflejan en el listado | Pendiente de ejecutar |
-| P04 | Filtrar por fecha, ruta, conductor y vehículo | Cada filtro devuelve los registros correspondientes | Pendiente de ejecutar |
-| P05 | Intentar usar vehículo inactivo o en mantenimiento | La operación se rechaza con mensaje entendible | Pendiente de ejecutar |
-| P06 | Intentar usar conductor inactivo | La operación se rechaza con mensaje entendible | Pendiente de ejecutar |
-| P07 | Intentar una ruta suspendida o sin trazado | La operación se rechaza con mensaje entendible | Pendiente de ejecutar |
-| P08 | Crear solapamiento de horario para vehículo o conductor | El sistema detecta e informa el conflicto | Pendiente de ejecutar |
-| P09 | Acceder sin sesión y con rol no autorizado | Se deniega el acceso según las reglas de autorización | Pendiente de ejecutar |
+| Caso | Acción                                                                                     | Resultado esperado                                      | Estado                |
+| ---- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------- | --------------------- |
+| P01  | Crear programación con ruta trazada, conductor/vehículo válidos, turno activo y fecha/días | Se guarda y aparece al volver a consultar               | Pendiente de ejecutar |
+| P02  | Recargar la aplicación y abrir la programación creada                                      | Los datos permanecen y el mapa reconstruye el trazado   | Pendiente de ejecutar |
+| P03  | Editar y después cancelar/desactivar una programación                                      | Los cambios y el nuevo estado se reflejan en el listado | Pendiente de ejecutar |
+| P04  | Filtrar por fecha, ruta, conductor y vehículo                                              | Cada filtro devuelve los registros correspondientes     | Pendiente de ejecutar |
+| P05  | Intentar usar vehículo inactivo o en mantenimiento                                         | La operación se rechaza con mensaje entendible          | Pendiente de ejecutar |
+| P06  | Intentar usar conductor inactivo                                                           | La operación se rechaza con mensaje entendible          | Pendiente de ejecutar |
+| P07  | Intentar una ruta suspendida o sin trazado                                                 | La operación se rechaza con mensaje entendible          | Pendiente de ejecutar |
+| P08  | Crear solapamiento de horario para vehículo o conductor                                    | El sistema detecta e informa el conflicto               | Pendiente de ejecutar |
+| P09  | Acceder sin sesión y con rol no autorizado                                                 | Se deniega el acceso según las reglas de autorización   | Pendiente de ejecutar |
 
 En la rama `main` revisada hay una prueba automatizada de consecutivo de rutas; no se encontró una suite automatizada para los flujos de entrega 4. Este plan manual no cuenta como una prueba ejecutada ni como cobertura automatizada.
 
@@ -114,15 +114,16 @@ El video debe grabarse después de que las funciones estén disponibles en produ
 
 Los commits siguientes pertenecen a `feat/turnos-programacion`. Son referencias de trabajo en una rama; no demuestran por sí solos que el cambio esté integrado, desplegado o probado.
 
-| Integrante | Aporte visible en la rama | Evidencia |
-|---|---|---|
-| Ivan Arlex Buenaventura | Modelos y backend de turnos y programación | [commit `30697a2`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/30697a2) |
-| Harold Stewar Viveros | Backend, validaciones y endpoints de turnos/programación | [commit `c2e8f22`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/c2e8f22) |
-| Luis David Cabezas | Interfaz frontend de programación de rutas | [commit `cf5796c`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/cf5796c) |
-| Deymar Andres Ampudia Rivas | Gestión e integración frontend de turnos y programación | [commit `89eaa5c`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/89eaa5c), [ajustes `595db2f`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/595db2f), [ajustes `bf55365`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/bf55365) |
-| Viviana Hurtado | Filtros y reorganización del resumen del dashboard | [commit `b11c237`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/b11c237), [commit `f087762`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/f087762) |
-| Leonardo Javier Mercado | Documentación de cierre de entrega 4 | Este cambio deberá enlazarse al PR/commit de documentación una vez publicado. |
-| Frank Viveros Barros | Documentación y cierre (responsable compartido en la distribución) | Falta confirmar su aporte específico y enlazar su PR/commit o evidencia. |
+| Integrante                  | Aporte visible en la rama                                                                                                                                           | Evidencia                                                                                                                                                                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ivan Arlex Buenaventura     | Modelos y backend de turnos y programación                                                                                                                          | [commit `30697a2`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/30697a2)                                                                                                                                                                     |
+| Harold Stewar Viveros       | Backend, validaciones y endpoints de turnos/programación                                                                                                            | [commit `c2e8f22`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/c2e8f22)                                                                                                                                                                     |
+| Luis David Cabezas          | Interfaz frontend de programación de rutas                                                                                                                          | [commit `cf5796c`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/cf5796c)                                                                                                                                                                     |
+| Deymar Andres Ampudia Rivas | Gestión e integración frontend de turnos y programación                                                                                                             | [commit `89eaa5c`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/89eaa5c), [ajustes `595db2f`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/595db2f), [ajustes `bf55365`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/bf55365) |
+| Viviana Hurtado             | Filtros y reorganización del resumen del dashboard                                                                                                                  | [commit `b11c237`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/b11c237), [commit `f087762`](https://github.com/Deymar0118/Tura-Limpia_G1/commit/f087762)                                                                                    |
+| Leonardo Javier Mercado     | Documentación de cierre de entrega 4                                                                                                                                | Este cambio deberá enlazarse al PR/commit de documentación una vez publicado.                                                                                                                                                                       |
+| Frank Viveros Barros        | Documentación funcional de Entrega 4 (Secciones 7–9 de turnos, programación de rutas y dashboard), actualización del registro de evidencias y del índice documental | `docs/manual-funcional.md`, `docs/evidencias-entregas.md`, `docs/README.md`, `docs/entrega-4-cierre.md`                                                                                                                                             |
+
 | Santiago Andres Guarnizo | Acceso y despliegue, según distribución del equipo | Falta registrar el enlace a PR/commit o evidencia de la verificación operativa de entrega 4. |
 | Ildemar Molano Castillo | Dashboard final, según distribución del equipo | Falta confirmar y enlazar su PR/commit integrado. |
 | Jesus Edwuardo Zapata | Dashboard final, según distribución del equipo | Falta confirmar y enlazar su PR/commit integrado. |

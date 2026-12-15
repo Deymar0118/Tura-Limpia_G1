@@ -1,4 +1,4 @@
-# Registro de Evidencias — Entregas 1, 2 y 3
+# Registro de Evidencias — Entregas 1, 2, 3 y 4
 
 Este documento organiza las evidencias técnicas, capturas de pantalla (`docs/assets/evidencias/`) y enlaces de demostración en video del proyecto **Tura Limpia**, relacionando cada artefacto con los requisitos evaluados.
 
@@ -44,8 +44,19 @@ Este documento organiza las evidencias técnicas, capturas de pantalla (`docs/as
 
 ### 3.3. Dashboard Actualizado, Despliegue y Calidad
 
-| Requisito de la Lista de Chequeo                                                    | Evidencia Visual / Funcional                                                                 | Archivo / Enlace                                               |
-| :---------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- | :------------------------------------------------------------- |
-| Dashboard muestra Rutas Totales, Rutas Activas y Rutas Suspendidas con datos reales | Tarjetas en `AdminDashboardPage` actualizadas tras crear/suspender una ruta                  | ![Dashboard Rutas](./assets/evidencias/e3-dashboard-rutas.png) |
-| Migraciones Alembic hasta `9a4c7e2b1d80` y prueba de consecutivo                    | Ejecución de `alembic upgrade head` y `python backend/tests/test_ruta_sqlite_consecutivo.py` | ![Pruebas Rutas](./assets/evidencias/e3-pruebas-rutas.png)     |
+| Requisito de la Lista de Chequeo                                                    | Evidencia Visual / Funcional                                                                                     | Archivo / Enlace                                                                                                                                                                                                            |
+| :---------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dashboard muestra Rutas Totales, Rutas Activas y Rutas Suspendidas con datos reales | Tarjetas en `AdminDashboardPage` actualizadas tras crear/suspender una ruta                                      | ![Dashboard Rutas](./assets/evidencias/e3-dashboard-rutas.png)                                                                                                                                                              |
+| Migraciones Alembic hasta `9a4c7e2b1d80` y prueba de consecutivo                    | Ejecución de `alembic upgrade head` y `python backend/tests/test_ruta_sqlite_consecutivo.py`                     | ![Pruebas Rutas](./assets/evidencias/e3-pruebas-rutas.png)                                                                                                                                                                  |
 | Demostración E2E en producción                                                      | Frontend y Swagger respondieron HTTP 200 en la última revisión; falta verificar funcionalmente el flujo completo | [Frontend](https://tura-limpia-unipacifico.vercel.app/), [Swagger](https://tura-limpia-unipacifico-production.up.railway.app/docs), [Release semana-3](https://github.com/Deymar0118/Tura-Limpia_G1/releases/tag/semana-3). |
+
+---
+
+## 4. Entrega 4 — Turnos Operativos, Programación de Rutas y Dashboard Final
+
+| Requisito Evaluado                                                                       | Evidencia Técnica / Documental                                                          | Archivo / Enlace                                                                                                                                         |
+| :--------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Migraciones de `turnos`, `dias_semana`, `programaciones` y `programacion_dias`           | Revisiones Alembic `c4e8a1f3b792` y `6b28158d0fb8` integradas en `main`                 | `backend/alembic/versions/`                                                                                                                              |
+| CRUD de turnos operativos y validación de unicidad y rango horario (`/turnos`)           | Gestión en `/admin/turnos-programacion` y reglas HTTP `400` / `403` / `409` / `422`     | [Manual Funcional — Sección 7](./manual-funcional.md#7-módulo-de-gestión-de-turnos-operativos-entrega-4)                                                 |
+| Programación de rutas, filtros combinados y validación de conflictos (`/programaciones`) | Validación de vehículo operativo, conductor activo, ruta trazada y solapamiento (`409`) | [Manual Funcional — Sección 8](./manual-funcional.md#8-módulo-de-programación-de-rutas-entrega-4)                                                        |
+| Dashboard consolidado con indicadores reales y cierre técnico de Entrega 4               | Resumen operativo por bloques en `/dashboard` y matriz de pruebas `P01`–`P09`           | [Manual Funcional — Sección 9](./manual-funcional.md#9-persistencia-migraciones-y-dashboard-final-entrega-4) · [Cierre Entrega 4](./entrega-4-cierre.md) |
