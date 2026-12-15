@@ -91,8 +91,10 @@ export async function cargarMetricasAdmin() {
     conductoresTotal: resumen.conductores?.total,
     conductoresActivos: resumen.conductores?.activos,
 
-        rutasTotal: resumen.rutas?.total,
-        rutasActivas: resumen.rutas?.activas,
-        rutasSuspendidas: resumen.rutas?.suspendidas,
+            rutasTotal: resumen.rutas?.total,
+            rutasActivas: resumen.rutas?.activas,
+            rutasSuspendidas: resumen.rutas?.suspendidas,
+            rutasProgramadas: resumen.rutas?.programadas,
+            programacionesHoy: resumen.programaciones_hoy,
   }
 }
