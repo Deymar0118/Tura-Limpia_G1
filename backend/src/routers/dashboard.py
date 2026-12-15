@@ -33,7 +33,10 @@ router = APIRouter(
     "/resumen",
     response_model=DashboardResumenResponse,
     summary="Obtener resumen del Dashboard",
-    description="Retorna las métricas generales de usuarios, vehículos, conductores y rutas.",
+    description=(
+        "Retorna las métricas generales de usuarios, vehículos, conductores "
+        "y rutas, y las programaciones activas del día (hora de Colombia)."
+    ),
     responses={
         200: {"description": "Resumen obtenido correctamente"},
         401: {"description": "Token inválido o expirado"},
