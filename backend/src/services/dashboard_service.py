@@ -1,6 +1,11 @@
 
+from datetime import date, datetime, timedelta, timezone
+
 from src.repository import UsuarioRepository, VehiculoRepository
 from src.repository.dashboard_repository import DashboardRepository
+
+# Colombia no tiene horario de verano: siempre UTC-5.
+ZONA_COLOMBIA = timezone(timedelta(hours=-5))
 
 
 class DashboardService:
@@ -19,10 +24,33 @@ class DashboardService:
         vehiculos = await self.vehiculo_repository.get_resumen_dashboard()
         conductores = await self.usuario_repository.get_conductores_count()
         rutas = await self.dashboard_repository.get_rutas_resumen()
+        programaciones_hoy = await self._obtener_programaciones_hoy()
 
         return {
             **usuarios,
             "vehiculos": vehiculos,
             "conductores": conductores,
             "rutas": rutas,
+            "programaciones_hoy": programaciones_hoy,
         }
+
+    async def _obtener_programaciones_hoy(self) -> dict:
+        hoy: date = datetime.now(ZONA_COLOMBIA).date()
+        filas = await self.dashboard_repository.get_programaciones_del_dia(hoy)
+
+        items = [
+            {
+                "id": fila.id,
+                "ruta": f"Ruta {fila.ruta_numero:02d} - {fila.ruta_nombre}",
+                "tipo_servicio": fila.tipo_servicio,
+                "vehiculo": fila.vehiculo,
+                "conductor": fila.conductor,
+                "turno": fila.turno,
+                "hora_inicio": fila.hora_inicio,
+                "hora_fin": fila.hora_fin,
+                "estado": fila.estado,
+            }
+            for fila in filas
+        ]
+
+        return {"fecha": hoy, "total": len(items), "items": items}
